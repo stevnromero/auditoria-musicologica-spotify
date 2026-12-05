@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="image_Eb9-GT.png" alt="Logo TEMPO REAL - Pure Music Only" width="320" />
+  <img src="./logo.png" alt="Logo TEMPO REAL" width="260">
 </div>
 
 # Inteligencia Musical, Gestión del Ciclo Musical y Análisis DOFA
@@ -66,10 +66,9 @@ Para cuidar el ciclo musical de forma consciente, se aplican las siguientes cond
 Como síntesis visual y arquitectónica de los protocolos de curaduría, se plantea un espacio diseñado bajo el principio **"No Reggaeton • Pure Music Only"**, integrando acústica sinfónica, rock/pop clásico y control de ruido comercial:
 
 <div align="center">
-  <img src="image_Eb3__4.png" alt="Concepto Visual Club TEMPO REAL - Modo Tech Extremo" width="100%" />
-  <br />
-  <em>Figura 1. Diseño conceptual de espacio acústico bajo protocolos de prevención contra ruido comercial.</em>
+  <img src="./club.png" alt="Club TEMPO REAL Modo Tech" width="760">
 </div>
+
 
 ---
 
