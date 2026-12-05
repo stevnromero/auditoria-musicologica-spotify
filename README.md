@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./logo.png" alt="Logo TEMPO REAL" width="260">
+  <img src="logo.png" alt="Logo TEMPO REAL" width="260">
 </div>
 
 # Inteligencia Musical, Gestión del Ciclo Musical y Análisis DOFA
@@ -63,16 +63,18 @@ Para cuidar el ciclo musical de forma consciente, se aplican las siguientes cond
 
 ## 4. Aplicación Conceptual: Santuario Musical *TEMPO REAL*
 
-Como síntesis visual y arquitectónica de los protocolos de curaduría, se plantea un espacio diseñado bajo el principio **"No Reggaeton • Pure Music Only"**, integrando acústica sinfónica, rock/pop clásico y control de ruido comercial:
+Como síntesis visual y práctica de estos protocolos de curaduría y prevención contra la contaminación acústica comercial, se plantea el modelo conceptual **TEMPO REAL (*Pure Music Only*)**:
 
 <div align="center">
-  <img src="./club.png" alt="Club TEMPO REAL Modo Tech" width="760">
+  <img src="club.png" alt="Club TEMPO REAL Modo Tech Extremo" width="760">
+  <br>
+  <em>Representación conceptual de un espacio auditivo protegido con protocolos de seguridad acústica y filtrado de géneros comerciales.</em>
 </div>
-
 
 ---
 
 ## 5. Referencias
 
 * Gardner, H. (1983). *Frames of mind: The theory of multiple intelligences*. Basic Books.
-* Rentfrow, P. J., & Gosling, S. D. (2003). The do re mi's of everyday life: The structure and personality correlates of music preferences. *Journal of Personality and Social Psychology*, *84*(6), 1236–1256. https://doi.org/10.1037/0022-3514.84.6.1236
+* Rentfrow, P. J., & Gosling, S. D. (2003). The do re mi's of everyday life: The structure and personality correlates of music preferences. *Journal of Personality and Social Psychology*, *84*(6), 1236–1256. https://doi.org
+
