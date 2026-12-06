@@ -11,7 +11,7 @@ Original file is located at
 """auditor_musical.py
 
 Script oficial de auditoría musicológica, clasificación por Tier Lists (S+ a D)
-y depuración de catálogo para el proyecto Club TEMPO REAL / UNAD (1051 temas).
+y depuración de catálogo para el proyecto Club TEMPO REAL / UNAD (1085 temas).
 """
 
 import os
@@ -36,13 +36,18 @@ def asignar_tier(fila: pd.Series) -> str:
         "prince royce", "juan luis guerra", "sebastián yatra", "sebastian yatra",
         "kerli", "fools garden"
     ]
+
+
     # Excepción puntual: "Bendita Tu Luz" de Maná con Juan Luis Guerra es Rango B (no Rango D)
     if "bendita tu luz" in cancion and "maná" in artistas:
         return "B"
 
     if any(k in artistas for k in vetados) or ("work" in cancion and "rihanna" in artistas):
         return "D"
-    if "billo's" not in artistas and any(g in generos for g in ["reggaeton", "bachata", "guaracha", "champeta", "trap", "dembow", "merengue", "corridos", "música popular"]):
+    if "billo's" not in artistas and any(g in generos for g in [
+        "reggaeton", "bachata", "guaracha", "champeta", "trap",
+        "dembow", "merengue", "corridos", "música popular"
+    ]):
         return "D"
     if "shakira" in artistas and any(g in generos for g in ["urbano", "reggaeton", "trap"]):
         return "D"
@@ -52,10 +57,10 @@ def asignar_tier(fila: pd.Series) -> str:
         "kondo", "kenji yamamoto", "super mario 64", "gmb sound team",
         "hans zimmer", "john williams", "beethoven", "vivaldi", "bach",
         "wagner", "tchaikovsky", "michael jackson", "whitney houston",
-        "queen", "linkin park", "led zeppelin", "pink floyd", "daft punk", "stardust",
-        "thomas bangalter", "tiësto", "héctor lavoe", "willie colón",
-        "el gran combo", "grupo niche", "joe arroyo", "celia cruz",
-        "rubén blades", "richie ray", "bobby cruz"
+        "queen", "linkin park", "led zeppelin", "pink floyd", "the beatles",
+        "daft punk", "stardust", "thomas bangalter", "tiësto", "héctor lavoe",
+        "willie colón", "el gran combo", "grupo niche", "joe arroyo",
+        "celia cruz", "rubén blades", "richie ray", "bobby cruz"
     ]
     if any(k in artistas for k in s_plus_artistas):
         return "S+"
@@ -63,14 +68,14 @@ def asignar_tier(fila: pd.Series) -> str:
     # RANGO S: Épica Cinematográfica / Íconos Supremos / Titanes / Leyendas Trance / Salsa Brava
     s_artistas = [
         "alan silvestri", "carl orff", "rossini", "delibes", "michael hunter",
-        "justice", "madonna", "lady gaga", "cher", "céline dion", "adele",
-        "george michael", "abba", "kate bush", "ac/dc", "guns n' roses",
-        "the rolling stones", "nirvana", "evanescence", "system of a down",
-        "coldplay", "radiohead", "david bowie", "robert miles", "atb",
-        "darude", "gigi d'agostino", "moby", "sidewalks and skeletons",
-        "oscar d'león", "la dimensión latina", "fruko", "tito puente",
-        "frankie ruiz", "tito nieves", "eddie santiago", "gilberto santa rosa",
-        "ismael rivera", "cheo feliciano", "la-33"
+        "danny elfman", "al green", "justice", "madonna", "lady gaga", "cher",
+        "céline dion", "adele", "george michael", "abba", "kate bush", "ac/dc",
+        "guns n' roses", "the rolling stones", "nirvana", "evanescence",
+        "system of a down", "coldplay", "radiohead", "david bowie",
+        "robert miles", "atb", "darude", "gigi d'agostino", "moby",
+        "sidewalks and skeletons", "oscar d'león", "la dimensión latina",
+        "fruko", "tito puente", "frankie ruiz", "tito nieves", "eddie santiago",
+        "gilberto santa rosa", "ismael rivera", "cheo feliciano", "la-33"
     ]
     # Excepción: remix Club 69 de Madonna va a Rango A
     if "nothing really matters" in cancion and "peter rauhofer" in artistas:
@@ -87,12 +92,12 @@ def asignar_tier(fila: pd.Series) -> str:
         "crowded house", "green day", "bon jovi", "aerosmith",
         "red hot chili peppers", "scorpions", "black sabbath", "metallica",
         "iron maiden", "eagles", "toto", "lynyrd skynyrd", "muse",
-        "soda stereo", "heart", "avicii", "swedish house mafia",
-        "calvin harris", "bob sinclar", "eric prydz", "disclosure",
-        "alice deejay", "la bouche", "snap!", "corona", "patricia teherán",
-        "rafael orozco", "binomio de oro", "jerry rivera", "maelo ruiz",
-        "luis enrique", "víctor manuelle", "andy montañez", "sonora matancera",
-        "the latin brothers", "roberto roena", "tito rojas"
+        "soda stereo", "heart", "dead by sunrise", "avicii",
+        "swedish house mafia", "calvin harris", "bob sinclar", "eric prydz",
+        "disclosure", "alice deejay", "la bouche", "snap!", "corona",
+        "patricia teherán", "rafael orozco", "binomio de oro", "jerry rivera",
+        "maelo ruiz", "luis enrique", "víctor manuelle", "andy montañez",
+        "sonora matancera", "the latin brothers", "roberto roena", "tito rojas"
     ]
     if any(k in artistas for k in a_plus_artistas) or "eye of the tiger" in cancion:
         return "A+"
@@ -100,13 +105,14 @@ def asignar_tier(fila: pd.Series) -> str:
     # RANGO A: Cruces Épicos / Pop Sólido / Nu Metal & Britpop / Himnos de Pista / Leyendas Decembrinas
     a_artistas = [
         "eminem", "stan bush", "hombres g", "la unión", "los enanitos verdes",
-        "caifanes", "los prisioneros", "alejandro fernández", "the calling",
-        "bad wolves", "dua lipa", "kylie minogue", "sia", "christina aguilera",
-        "ariana grande", "onerepublic", "m83", "twenty one pilots",
-        "nelly furtado", "la oreja de van gogh", "desireless", "shakira",
-        "limp bizkit", "papa roach", "three days grace", "breaking benjamin",
-        "seether", "oasis", "the verve", "blur", "kiss", "ramones",
-        "depeche mode", "the cranberries", "dragonforce", "maná", "rata blanca",
+        "caifanes", "los prisioneros", "la ley", "juanes", "drowning pool",
+        "alejandro fernández", "the calling", "bad wolves", "dua lipa",
+        "kylie minogue", "sia", "christina aguilera", "ariana grande",
+        "onerepublic", "m83", "twenty one pilots", "nelly furtado",
+        "la oreja de van gogh", "desireless", "shakira", "limp bizkit",
+        "papa roach", "three days grace", "breaking benjamin", "seether",
+        "oasis", "the verve", "blur", "kiss", "ramones", "depeche mode",
+        "the cranberries", "dragonforce", "maná", "rata blanca",
         "david guetta", "martin garrix", "benny benassi", "alesso",
         "axwell", "madeon", "technotronic", "2 unlimited", "culture beat",
         "gala", "eiffel 65", "fancy", "pastor lopez", "rodolfo aicardi",
@@ -136,7 +142,9 @@ def asignar_tier(fila: pd.Series) -> str:
         "felipe peláez", "los 50 de joselito", "los tupamaros", "orquesta aragón",
         "willie gonzalez", "viti ruiz", "tony vega", "nelson y sus estrellas",
         "jennifer peña", "sabrina carpenter", "sonny & cher", "cascada",
-        "kelly rowland", "tove lo", "drake"
+        "kelly rowland", "tove lo", "drake", "laura pausini",
+        "natalie imbruglia", "the primitives", "b.j. thomas", "teriyaki boyz",
+        "ludacris", "sammy adams", "djo", "chad kroeger"
     ]
     if any(k in artistas for k in b_artistas):
         return "B"
@@ -149,29 +157,22 @@ def asignar_tier(fila: pd.Series) -> str:
 def clasificar_pista(fila: pd.Series) -> dict:
     """Clasifica cada pista del catálogo según criterios de curaduría musicológica (UNAD / TEMPO REAL)."""
     artistas = str(fila.get("Artist Name(s)", "")).lower()
-    cancion = str(fila.get("Track Name", "")).lower()
     generos = str(fila.get("Genres", "")).lower()
 
-
-    # 1. Pistas en revisión por etiquetas gruperas o fusiones puntuales
     pistas_en_revision = []
 
-    # 2. Núcleo Clásica, Ópera y Bandas Sonoras (Cine y Videojuegos)
     clasica_y_bandas_sonoras = [
         "bach", "wagner", "beethoven", "vivaldi", "tchaikovsky", "rossini",
         "delibes", "carl orff", "zimmer", "john williams", "alan silvestri",
-        "era", "sezon", "kondo", "rozen", "kenji yamamoto", "pontus hultgren",
-        "lionmight", "gaming world", "geek music", "jonnas heisenberg",
-        "gmb sound team", "michael hunter"
+        "danny elfman", "era", "sezon", "kondo", "rozen", "kenji yamamoto",
+        "pontus hultgren", "lionmight", "gaming world", "geek music",
+        "jonnas heisenberg", "gmb sound team", "michael hunter"
     ]
-
-
     generos_clasicos_validos = [
         "ópera", "barroca", "score", "banda sonora", "música de videojuegos",
         "piano clásico", "música orquestal", "ballet"
     ]
 
-    # 3. Excepciones Culturales y Memoria Formativa (Salsa, Vallenato, Tropical, Vicente y Rap de Infancia)
     excepciones_culturales_y_nostalgia = [
         "héctor lavoe", "willie colón", "el gran combo", "grupo niche",
         "joe arroyo", "celia cruz", "rubén blades", "richie ray", "bobby cruz",
@@ -205,88 +206,89 @@ def clasificar_pista(fila: pd.Series) -> dict:
         "nach", "crooked stilo"
     ]
 
-
-    # 4. Núcleo Principal: Pop, Rock, Metal y Electrónica Retro/Melódica
     nucleo_pop_rock_electronica = [
-        "lady gaga", "michael jackson", "pink floyd", "hombres g", "la unión",
-        "los enanitos verdes", "caifanes", "los prisioneros", "the calling",
-        "bad wolves", "sonny & cher", "sabrina carpenter", "teddybears",
-        "junior senior", "supermode", "kesha", "cascada", "gloria gaynor",
-        "belinda", "axel", "starship", "berlin", "baltimora", "whigfield",
-        "travie mccoy", "tove lo", "james brown", "dna", "tom odell", "kina",
-        "mark ronson", "silk city", "britney spears", "linkin park",
-        "adele", "daft punk", "stardust", "thomas bangalter", "009 sound system",
-        "evanescence", "green day", "the weeknd", "rihanna", "cher", "madonna",
-        "soda stereo", "coldplay", "gorillaz", "dua lipa", "bruno mars",
-        "bon jovi", "guns n' roses", "gigi d'agostino", "mauro picotto",
-        "guru josh", "dzeko & torres", "stan bush", "danekoo1", "julieta venegas",
-        "ana tijoux", "bob sinclar", "tony igy", "maná", "david guetta", "queen",
-        "ac/dc", "nirvana", "metallica", "iron maiden", "system of a down",
-        "skillet", "radiohead", "aerosmith", "depeche mode", "modern talking",
-        "robert miles", "avicii", "calvin harris", "journey", "earth, wind & fire",
-        "lipps inc.", "laura branigan", "irene cara", "sabrina", "vitamin c",
-        "jamie lynn spears", "abba", "ramones", "black sabbath", "technotronic",
-        "c & c music factory", "2 unlimited", "vengaboys", "house of pain",
-        "blur", "spin doctors", "gala", "papa roach", "richard marx",
-        "the outfield", "opus", "los abuelos de la nada", "michael sembello",
-        "joan jett", "vangelis", "kool & the gang", "chris brown", "culture beat",
-        "jonas blue", "black eyed peas", "disclosure", "scatman john",
-        "bronski beat", "kate bush", "miley cyrus", "pharrell williams", "atb",
+        "lady gaga", "michael jackson", "pink floyd", "the beatles",
+        "al green", "dead by sunrise", "juanes", "la ley", "drowning pool",
+        "laura pausini", "natalie imbruglia", "the primitives", "b.j. thomas",
+        "teriyaki boyz", "ludacris", "sammy adams", "djo", "chad kroeger",
+        "hombres g", "la unión", "los enanitos verdes", "caifanes",
+        "los prisioneros", "the calling", "bad wolves", "sonny & cher",
+        "sabrina carpenter", "teddybears", "junior senior", "supermode",
+        "kesha", "cascada", "gloria gaynor", "belinda", "axel", "starship",
+        "berlin", "baltimora", "whigfield", "travie mccoy", "tove lo",
+        "james brown", "dna", "tom odell", "kina", "mark ronson", "silk city",
+        "britney spears", "linkin park", "adele", "daft punk", "stardust",
+        "thomas bangalter", "009 sound system", "evanescence", "green day",
+        "the weeknd", "rihanna", "cher", "madonna", "soda stereo", "coldplay",
+        "gorillaz", "dua lipa", "bruno mars", "bon jovi", "guns n' roses",
+        "gigi d'agostino", "mauro picotto", "guru josh", "dzeko & torres",
+        "stan bush", "danekoo1", "julieta venegas", "ana tijoux",
+        "bob sinclar", "tony igy", "maná", "david guetta", "queen", "ac/dc",
+        "nirvana", "metallica", "iron maiden", "system of a down", "skillet",
+        "radiohead", "aerosmith", "depeche mode", "modern talking",
+        "robert miles", "avicii", "calvin harris", "journey",
+        "earth, wind & fire", "lipps inc.", "laura branigan", "irene cara",
+        "sabrina", "vitamin c", "jamie lynn spears", "abba", "ramones",
+        "black sabbath", "technotronic", "c & c music factory", "2 unlimited",
+        "vengaboys", "house of pain", "blur", "spin doctors", "gala",
+        "papa roach", "richard marx", "the outfield", "opus",
+        "los abuelos de la nada", "michael sembello", "joan jett", "vangelis",
+        "kool & the gang", "chris brown", "culture beat", "jonas blue",
+        "black eyed peas", "disclosure", "scatman john", "bronski beat",
+        "kate bush", "miley cyrus", "pharrell williams", "atb",
         "carla morrison", "powfu", "oliver tree", "carly rae jepsen", "m83",
         "bingo players", "saint motel", "kanye west", "crowded house", "fancy",
         "heart", "desireless", "kiss", "david bowie", "the cranberries",
         "sidewalks and skeletons", "led zeppelin", "royal gigolos", "tiësto",
         "post malone", "ace of base", "roxette", "sean paul", "living colour",
         "lynyrd skynyrd", "toto", "x-ecutioners", "chuck berry", "zarcort",
-        "flo rida", "aleks syntek", "jesse & joy", "the jacksons", "bonnie tyler",
-        "egzod", "whitney houston", "foreigner", "white town", "air supply",
-        "savage garden", "backstreet boys", "dido", "the strumbellas",
-        "carlos baute", "robin schulz", "justice", "yeah yeah yeahs", "duck sauce",
-        "darude", "a touch of class", "snap!", "new radicals", "corona",
-        "rata blanca", "elton john", "janji", "la bouche", "iyaz",
-        "enrique iglesias", "charlie puth", "lorde", "sombr", "nelly",
-        "vanessa carlton", "eric prydz", "robin s", "stromae", "swedish house mafia",
-        "edward maya", "jennifer lopez", "lewis capaldi", "sia",
-        "the rolling stones", "eagles", "céline dion", "survivor",
-        "louis armstrong", "wham!", "europe", "alok", "alesso", "ava max",
-        "christina aguilera", "moby", "vilma palma", "wos", "beyoncé",
-        "lifehouse", "canserbero", "24kgoldn", "magic!", "glass animals",
-        "miki matsubara", "bob marley", "will smith", "la oreja de van gogh",
-        "mgmt", "f.r. david", "ravyn lenae", "nelly furtado", "seal",
-        "september", "muse", "shakira", "katy perry", "red hot chili peppers",
-        "martin garrix", "oasis", "ariana grande", "bebe rexha", "jason derulo",
-        "mike posner", "selena gomez", "naughty boy", "cabas", "robin thicke",
-        "lilly wood", "videoclub", "ellie goulding", "haddaway", "daniel powter",
-        "george michael", "cutting crew", "billy ocean", "axwell", "rema",
-        "don diablo", "fun.", "spice girls", "john newman", "john lennon",
-        "a flock of seagulls", "new kids on the block", "the beach boys",
-        "poison", "imagine dragons", "zara larsson", "clean bandit",
-        "manuel medrano", "breaking benjamin", "3 doors down", "sum 41",
-        "crazy town", "the verve", "hoobastank", "the rasmus",
-        "alanis morissette", "eurythmics", "kygo", "the chainsmokers",
-        "remy zero", "maroon 5", "miranda!", "jack ü", "omi", "zayn",
-        "jordin sparks", "rockwell", "tevin campbell", "onerepublic",
-        "robbie williams", "b.o.b", "mc hammer", "yves larock",
-        "foster the people", "alicia keys", "alexandra stan", "yolanda be cool",
-        "arrows to athens", "christina perri", "passenger", "benson boone",
-        "shawn mendes", "alphaville", "taylor swift", "capital cities",
-        "rick astley", "jason mraz", "jessie j", "dan balan", "usher", "pitbull",
-        "neon trees", "scooter", "lmfao", "gym class heroes"
+        "flo rida", "aleks syntek", "jesse & joy", "the jacksons",
+        "bonnie tyler", "egzod", "whitney houston", "foreigner", "white town",
+        "air supply", "savage garden", "backstreet boys", "dido",
+        "the strumbellas", "carlos baute", "robin schulz", "justice",
+        "yeah yeah yeahs", "duck sauce", "darude", "a touch of class", "snap!",
+        "new radicals", "corona", "rata blanca", "elton john", "janji",
+        "la bouche", "iyaz", "enrique iglesias", "charlie puth", "lorde",
+        "sombr", "nelly", "vanessa carlton", "eric prydz", "robin s",
+        "stromae", "swedish house mafia", "edward maya", "jennifer lopez",
+        "lewis capaldi", "sia", "the rolling stones", "eagles", "céline dion",
+        "survivor", "louis armstrong", "wham!", "europe", "alok", "alesso",
+        "ava max", "christina aguilera", "moby", "vilma palma", "wos",
+        "beyoncé", "lifehouse", "canserbero", "24kgoldn", "magic!",
+        "glass animals", "miki matsubara", "bob marley", "will smith",
+        "la oreja de van gogh", "mgmt", "f.r. david", "ravyn lenae",
+        "nelly furtado", "seal", "september", "muse", "shakira", "katy perry",
+        "red hot chili peppers", "martin garrix", "oasis", "ariana grande",
+        "bebe rexha", "jason derulo", "mike posner", "selena gomez",
+        "naughty boy", "cabas", "robin thicke", "lilly wood", "videoclub",
+        "ellie goulding", "haddaway", "daniel powter", "george michael",
+        "cutting crew", "billy ocean", "axwell", "rema", "don diablo", "fun.",
+        "spice girls", "john newman", "john lennon", "a flock of seagulls",
+        "new kids on the block", "the beach boys", "poison", "imagine dragons",
+        "zara larsson", "clean bandit", "manuel medrano", "breaking benjamin",
+        "3 doors down", "sum 41", "crazy town", "the verve", "hoobastank",
+        "the rasmus", "alanis morissette", "eurythmics", "kygo",
+        "the chainsmokers", "remy zero", "maroon 5", "miranda!", "jack ü",
+        "omi", "zayn", "jordin sparks", "rockwell", "tevin campbell",
+        "onerepublic", "robbie williams", "b.o.b", "mc hammer", "yves larock",
+        "foster the people", "alicia keys", "alexandra stan",
+        "yolanda be cool", "arrows to athens", "christina perri", "passenger",
+        "benson boone", "shawn mendes", "alphaville", "taylor swift",
+        "capital cities", "rick astley", "jason mraz", "jessie j", "dan balan",
+        "usher", "pitbull", "neon trees", "scooter", "lmfao",
+        "gym class heroes"
     ]
 
     rango_tier = asignar_tier(fila)
 
-    # Evaluación jerárquica estricta
     if rango_tier == "D":
-
         return {
             "Categoria_Analisis": "Excluida (Géneros Vetados)",
-            "Criterio_Clasificacion": "Pertenece a circuitos urbanos comerciales, bachata, trap, guaracha o pop prefabricado.",
+            "Criterio_Clasificacion": "Pertenece a circuitos urbanos comerciales, bachata, merengue, trap, guaracha, champeta o pop prefabricado.",
             "Rango_Tier": "D"
         }
     elif any(k in artistas for k in pistas_en_revision):
-
-      return {
+        return {
             "Categoria_Analisis": "En Revisión (Fusión / Grupera)",
             "Criterio_Clasificacion": "Contiene etiquetas de ranchera/grupera externa o fusiones tropicales/urbanas.",
             "Rango_Tier": rango_tier
@@ -303,13 +305,14 @@ def clasificar_pista(fila: pd.Series) -> dict:
     elif any(k in artistas for k in excepciones_culturales_y_nostalgia):
         return {
             "Categoria_Analisis": "Excepción Cultural y Memoria Formativa",
-            "Criterio_Clasificacion": "Salsa/vallenato tradicional familiar, legado de Vicente Fernández o hip hop de infancia.",
+            "Criterio_Clasificacion": "Salsa/vallenato tradicional familiar, legado de Vicente Fernández, Jennifer Peña o hip hop de infancia.",
             "Rango_Tier": rango_tier
         }
     elif any(k in artistas for k in nucleo_pop_rock_electronica):
         return {
             "Categoria_Analisis": "Núcleo Principal (Pop, Rock y Electrónica)",
             "Criterio_Clasificacion": "Cohesión melódica, rock/metal clásico y electrónica retro/melódica.",
+
             "Rango_Tier": rango_tier
         }
     else:
@@ -326,8 +329,8 @@ def buscar_csv(ruta_sugerida: str) -> str:
         return ruta_sugerida
 
     posibles_rutas = [
-        "data/playlist_auditada_1051.csv",
-        "playlist_auditada_1051.csv",
+        "data/playlist_auditada_1085.csv",
+        "playlist_auditada_1085.csv",
         "data/Liked_Songs.csv",
         "Liked_Songs.csv"
     ]
@@ -342,8 +345,7 @@ def buscar_csv(ruta_sugerida: str) -> str:
     return csv_entrada[0] if csv_entrada else ""
 
 
-
-def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_1051.csv") -> None:
+def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_1085.csv") -> None:
     """Ejecuta el análisis exploratorio de datos (EDA) y exporta la versión depurada."""
     ruta_real = buscar_csv(ruta_csv)
 
@@ -355,7 +357,6 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_1051.csv") -> None
     df = pd.read_csv(ruta_real).drop_duplicates(subset=["Track URI"])
     resultados = df.apply(clasificar_pista, axis=1, result_type="expand")
 
-    # Reemplazar columnas previas de análisis si ya existían en el CSV
     cols_analisis = ["Categoria_Analisis", "Criterio_Clasificacion", "Rango_Tier"]
     df_limpio = df.drop(columns=[c for c in cols_analisis if c in df.columns])
     df_analizado = pd.concat([df_limpio, resultados], axis=1)
@@ -365,7 +366,7 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_1051.csv") -> None
 
     print("=" * 80)
     print(f"  AUDITORÍA MUSICOLÓGICA Y EDA — CLUB TEMPO REAL / UNAD (N = {len(df_analizado)} PISTAS)")
-    print("  Curador: Steven • Auditoría y Criterio: Jairo • Cierre Oficial (1051 Temas)")
+    print("  Curador: Steven • Auditoría y Criterio: Jairo • Cierre Oficial (1085 Temas)")
     print("=" * 80)
     print(f"Total de pistas activas analizadas : {len(df_analizado)}")
     print(f"Variables evaluadas por registro   : {df_analizado.shape}\n")
@@ -390,7 +391,6 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_1051.csv") -> None
     print(resumen_tier.to_string())
     print()
 
-    # Exportar el CSV depurado (excluyendo pistas vetadas o en revisión)
     df_depurado = df_analizado[
         ~df_analizado["Categoria_Analisis"].isin(["Excluida (Géneros Vetados)", "En Revisión (Fusión / Grupera)"])
     ]
@@ -407,5 +407,5 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_1051.csv") -> None
 
 
 if __name__ == "__main__":
-    ruta_arg = sys.argv[1] if len(sys.argv) > 1 else "data/playlist_auditada_1051.csv"
+    ruta_arg = sys.argv[1] if len(sys.argv) > 1 else "data/playlist_auditada_1085.csv"
     ejecutar_analisis(ruta_arg)
