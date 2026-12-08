@@ -5,8 +5,8 @@
 # Inteligencia Musical, Gestión del Ciclo Musical y Análisis DOFA
 
 **Autor:** Steven Romero  
-**Auditoría y Criterio Musical:** Jairo  
-**Proyecto Aplicado:** Curaduría Musical & Concepto Club *TEMPO REAL* (961 temas activos de 1,085 evaluados)  
+**Auditoría y Consenso Musical:** Jairo, Andrea & Bernard  
+**Proyecto Aplicado:** Curaduría Musical & Concepto Club *TEMPO REAL* (353 temas activos de 1,100 evaluados)  
 **Contexto:** Documento Académico — Primer Semestre (UNAD)  
 **Ubicación:** Bogotá D.C., Colombia  
 **Fecha:** Diciembre de 2026  
@@ -31,9 +31,9 @@ El **ciclo musical** comprende las etapas de creación artística, producción, 
 
 Para cuidar el ciclo musical de forma consciente, se aplican las siguientes conductas:
 
-1. **Curaduría activa frente al consumo pasivo:** Evitar depender exclusivamente de algoritmos de tendencias o listas hipercomerciales, construyendo bibliotecas auditadas y depuradas mediante análisis de datos (consolidando **961 temas activos** a partir de **1,085 pistas evaluadas** bajo el estándar *Pure Music Only*) basadas en criterios de calidad melódica y significado personal.
+1. **Curaduría activa frente al consumo pasivo:** Evitar depender exclusivamente de algoritmos de tendencias o listas hipercomerciales, construyendo bibliotecas auditadas y depuradas mediante análisis de datos (consolidando **353 temas activos** a partir de **1,100 pistas evaluadas** bajo el estándar *Pure Music Only*) basadas en criterios de calidad melódica y significado personal.
 2. **Preservación de la memoria histórica y generacional:** Mantener vigentes obras clásicas, bandas sonoras de cine y videojuegos, composiciones instrumentales y referentes históricos (décadas de los 60, 70, 80, 90 y 2000) junto con expresiones folclóricas tradicionales (como la salsa brava de orquesta o el vallenato tradicional).
-3. **Filtrado crítico y delimitación de géneros:** Establecer límites claros frente a contenidos que promueven la saturación rítmica o la monotonía sin aporte lírico o armónico (erradicando géneros de ruido comercial como el reguetón, la bachata, la guaracha, el merengue acelerado o el trap moderno), priorizando piezas que aporten bienestar mental y comodidad auditiva.
+3. **Filtrado crítico y delimitación de géneros:** Establecer límites claros frente a contenidos que promueven la saturación rítmica o la monotonía sin aporte lírico o armónico (erradicando géneros de ruido comercial como el reguetón, la bachata, los corridos bélicos, la guaracha, la champeta, el merengue acelerado o el trap moderno), priorizando piezas que aporten bienestar mental y comodidad auditiva.
 4. **Intercambio cultural y respeto social:** Compartir recomendaciones musicales argumentadas con pares (ejercicio de curaduría colaborativa) y respetar la diversidad de gustos en espacios compartidos sin imponer preferencias mediante ruido invasivo.
 
 ---
