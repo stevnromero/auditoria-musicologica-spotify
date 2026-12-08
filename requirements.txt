@@ -1,6 +1,8 @@
+# Dependencias Oficiales — Auditoría Musicológica Club TEMPO REAL / UNAD (353 Activos / 1,100 Evaluados)
 pandas>=2.0.0
 numpy>=1.24.0
 matplotlib>=3.7.0
 jupyter>=1.0.0
 ipykernel>=6.25.0
+
 
