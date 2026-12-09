@@ -69,6 +69,10 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         return "A"
     if "eye of the tiger" in cancion:
         return "A+"
+    if "work" in cancion and "rihanna" in artistas:
+        return "D"
+    if "shakira" in artistas and any(g in generos for g in ["urbano", "reggaeton", "trap"]):
+        return "D"
 
     # Erradicación inmediata cuando el género en Spotify es una sola palabra: "merengue" o "bachata"
     if generos.strip() in ["merengue", "bachata", "exótica", "guaracha", "Trap", " "]:
@@ -106,7 +110,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "faraón love shady", "faraon love shady", "dj victor cardenas", "victor cardenas",
         "fumaratto", "marcela reyes", "dj tiago", "juan magán", "juan magan",
         "osmani garcia", "gente de zona", "jacob forever", "el micha", "yilberking",
-        "sebastian roldan", "john arrubla", "feve", "axel house"
+        "sebastian roldan", "john arrubla", "axel house"
         # Bachata & Merengue Urbano/Mambo
         "romeo santos", "aventura", "prince royce", "juan luis guerra",
         "frank reyes", "antony santos", "luis vargas", "raulin rodriguez",
