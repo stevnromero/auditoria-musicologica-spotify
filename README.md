@@ -6,7 +6,7 @@
 
 **Autor:** Steven Romero  
 **Auditoría y Consenso Musical:** Jairo, Andrea & Bernard  
-**Proyecto Aplicado:** Curaduría Musical & Concepto Club *TEMPO REAL* (353 temas activos de 1,100 evaluados)  
+**Proyecto Aplicado:** Curaduría Musical & Concepto Club *TEMPO REAL* (358 temas activos de 1,105 evaluados)  
 **Contexto:** Documento Académico — Primer Semestre (UNAD)  
 **Ubicación:** Bogotá D.C., Colombia  
 **Fecha:** Diciembre de 2026  
