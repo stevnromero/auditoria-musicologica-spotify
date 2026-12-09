@@ -349,7 +349,6 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
 
 
 
-
 def clasificar_pista(fila: pd.Series, vetados_auto: set = None) -> dict:
     """Clasifica cada pista del catálogo según criterios de curaduría musicológica (UNAD / TEMPO REAL)."""
     artistas = str(fila.get("Artist Name(s)", "")).lower()
@@ -631,4 +630,4 @@ if __name__ == "__main__":
     ruta_arg = sys.argv[1] if len(sys.argv) > 1 else "data/playlist_auditada_358.csv"
     ejecutar_analisis(ruta_arg)
 
-#!rm -f *.csv
+!rm -f *.csv
