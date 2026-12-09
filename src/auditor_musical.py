@@ -14,12 +14,11 @@ Script oficial de auditoría musicológica, clasificación por Tier Lists (S+ a 
 y depuración dinámica de catálogos musicales — Club TEMPO REAL / UNAD.
 """
 
-
 import os
+import re
 import sys
 import glob
 import pandas as pd
-
 
 def obtener_artistas_vetados_auto(df: pd.DataFrame) -> set:
     """Detecta automáticamente cualquier artista asociado a géneros o álbumes odiados en todo el CSV."""
@@ -29,7 +28,8 @@ def obtener_artistas_vetados_auto(df: pd.DataFrame) -> set:
         "música popular", "musica popular", "ranchera", "mariachi", "banda",
         "despecho", "cantina", "k-pop", "korean pop", "boy band", "teen pop",
         "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
-        "hyperpop", "bubblegum", "perreo", "bellakeo", "tumbado", "bélico"
+        "hyperpop", "bubblegum", "perreo", "bellakeo", "tumbado", "bélico",
+        "belico", "malianteo", "cumbia villera", "exotica", "exótica"
     ]
     artistas_detectados = set()
 
@@ -39,7 +39,7 @@ def obtener_artistas_vetados_auto(df: pd.DataFrame) -> set:
         cancion = str(fila.get("Track Name", "")).lower()
 
         if any(p in generos or p in album or p in cancion for p in generos_y_palabras_odiadas):
-            for art in str(fila.get("Artist Name(s)", "")).lower().split(","):
+            for art in re.split(r"[,;]", str(fila.get("Artist Name(s)", "")).lower()):
                 art_limpio = art.strip()
                 if art_limpio:
                     artistas_detectados.add(art_limpio)
@@ -49,9 +49,18 @@ def obtener_artistas_vetados_auto(df: pd.DataFrame) -> set:
 
 def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
     """Asigna el rango jerárquico (S+ a D) con blindaje Whitelist y filtro anti-géneros en blanco."""
-    artistas = str(fila.get("Artist Name(s)", "")).lower()
-    cancion = str(fila.get("Track Name", "")).lower()
+    artistas_raw = fila.get("Artist Name(s)", "")
+    cancion_raw = fila.get("Track Name", "")
+    artistas = "" if pd.isna(artistas_raw) else str(artistas_raw).strip().lower()
+    cancion = "" if pd.isna(cancion_raw) else str(cancion_raw).strip().lower()
     generos = str(fila.get("Genres", "")).lower()
+    album = str(fila.get("Album Name", "")).lower()
+    sello = str(fila.get("Record Label", "")).lower()
+    duracion = pd.to_numeric(fila.get("Duration (ms)", 1), errors="coerce")
+
+    # 0. DETECCIÓN DE PISTAS CORRUPTAS O FANTASMA DE SPOTIFY (sin título, sin artista o duración 0)
+    if not cancion or cancion == "nan" or not artistas or artistas == "nan" or pd.isna(duracion) or duracion <= 0:
+        return "D"
 
     # 1. EXCEPCIONES PUNTUALES DE COLABORACIONES O TEMAS ESPECÍFICOS
     if "bendita tu luz" in cancion and "maná" in artistas:
@@ -61,19 +70,98 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
     if "eye of the tiger" in cancion:
         return "A+"
 
-    # Bloqueo automático si un artista aprobado colabora con ruido urbano/vetado
+    # Erradicación inmediata cuando el género en Spotify es una sola palabra: "merengue" o "bachata"
+    if generos.strip() in ["merengue", "bachata", "exótica", "guaracha", "Trap", " "]:
+        return "D"
+
+    # Bloqueo automático: artistas de géneros detestados (sin colisiones con artistas aprobados)
     contaminacion_externa = [
-        "feid", "karol g", "bad bunny", "j balvin", "maluma",
-        "anuel aa", "ozuna", "daddy yankee", "wisin", "yandel", "justin bieber",
-        "justin timberlake", "bts", "sebastián yatra", "sebastian yatra", "ivy queen"
+        # Reguetón, Trap Latino & Urbano Comercial
+        "feid", "karol g", "bad bunny", "j balvin", "maluma", "anuel aa", "ozuna",
+        "daddy yankee", "wisin", "yandel", "don omar", "jowell", "randy", "nicky jam",
+        "tego calderón", "tego calderon", "ivy queen", "arcángel", "arcangel",
+        "de la ghetto", "farruko", "rauw alejandro", "myke towers", "jhayco",
+        "jhay cortez", "sech", "dalex", "lenny tavárez", "lenny tavarez", "justin quiles",
+        "manuel turizo", "camilo", "sebastián yatra", "sebastian yatra", "piso 21",
+        "cnco", "nicki nicole", "bizarrap", "duki", "tiago pzk", "maria becerra",
+        "emilia mernes", "tini stoessel", "lali esposito", "quevedo", "rosalía", "rosalia",
+        "c. tangana", "plan b", "chencho corleone", "maldy", "zion & lennox",
+        "ñengo flow", "nengo flow", "cosculluela", "farina", "natti natasha", "becky g",
+        "anitta", "luísa sonza", "luisa sonza", "young miko", "gabriel mora", "tainy",
+        "bryant myers", "eladio carrión", "eladio carrion", "noriel", "darell",
+        "almighty", "jon z", "kendo kaponi", "baby rasta", "alexis y fido",
+        "trebol clan", "hector el father", "héctor el father", "tito el bambino",
+        "magnate y valentino", "rkm & ken-y", "rakim y ken-y",
+        "blessd", "ryan castro", "kris r", "pirlo", "dfzm", "westcol", "de la rose",
+        "beéle", "beele", "kapo", "boza", "danny ocean", "micro tdh",
+        "mau y ricky", "evaluna", "greeicy", "rafael pina", "lobo", "eddie o. cruz",
+        "kenny vazquez","mike bahía", "mike bahia", "llane", "chocquibtown",
+        "goyo", "tostao", "slow mike", "syko", "ñejo", "nejo", "dalmata",
+        "julio voltio", "jking", "jory boy", "yomo"
+        # Dembow Dominicano & Guaracha / Aleteo
+        "el alfa", "tokischa", "rochy rd", "chimbala", "bulin 47", "kiko el crazy",
+        "yailin", "la más viral", "la mas viral", "shadow blow", "mozart la para",
+        "lírico en la casa", "lirico en la casa", "haraca kiko", "braulio fogon",
+        "angel dior", "fetti031", "ceky viciny", "la insuperable", "dowba montana",
+        "faraón love shady", "faraon love shady", "dj victor cardenas", "victor cardenas",
+        "fumaratto", "marcela reyes", "dj tiago", "juan magán", "juan magan",
+        "osmani garcia", "gente de zona", "jacob forever", "el micha", "yilberking",
+        "sebastian roldan", "john arrubla", "feve", "axel house"
+        # Bachata & Merengue Urbano/Mambo
+        "romeo santos", "aventura", "prince royce", "juan luis guerra",
+        "frank reyes", "antony santos", "luis vargas", "raulin rodriguez",
+        "zacarias ferreira", "joe veras", "hector acosta", "el torito",
+        "toby love", "xtreme", "leslie grace", "dani j", "grupo extra",
+        "kewin cosmos", "pinto picasso", "elvis martinez",
+        "omega el fuerte", "ala jaza", "sujeto oro 24", "tulile",
+        "amara la negra", "silvio mora", "los hermanos rosario", "elvis crespo",
+        "olga tañón", "olga tanon", "eddy herrera", "sergio vargas",
+        "wilfrido vargas", "fernando villalona", "kinito méndez", "kinito mendez",
+        "rikarena", "oro sólido", "oro solido", "proyecto uno", "ilegales",
+        "fulanito", "sandy & papo", "miriam cruz", "milly quezada", "la makina",
+        "el sentir de la bachata", "merengue de amor", "fanny lu", "andrés cepeda", "andres cepeda"
+        # Corridos Bélicos, Tumbados, Banda & Norteño Moderno
+        "peso pluma", "natanael cano", "fuerza regida", "junior h", "eslabon armado",
+        "grupo frontera", "carin león", "carin leon", "christian nodal",
+        "luis r conriquez", "tito double p", "gabito ballesteros", "chino pacas",
+        "oscar maydon", "xavi", "marca mp", "marca registrada", "grupo firme",
+        "banda ms", "la arrolladora", "calibre 50", "los dos carnales",
+        "gerardo ortiz", "alfredo olivas", "julión álvarez", "julion alvarez",
+        "edén muñoz", "eden munoz", "espinosa paz", "intocable", "grupo pesado",
+        "diego herrera", "joss favela", "regulo caro", "el komander",
+        # Champeta & Música Popular / Despecho / Cantina
+        "mr. black", "mr black", "kevin florez", "kevin flórez", "twister el rey",
+        "young f", "bazurto all stars", "charles king", "louis towers",
+        "el sayayin", "el afinaito", "papo man", "koffe el kafetero",
+        "yeison jiménez", "yeison jimenez", "darío gómez", "dario gomez",
+        "charrito negro", "jessi uribe", "paola jara", "pipe bueno",
+        "luis alberto posada", "johnny rivera", "jhonny rivera", "alzate",
+        "francy", "arelys henao", "marbelle", "giovanny ayala", "uriel henao",
+        "el andariego", "hernán gómez", "hernan gomez", "luisito muñoz",
+        "jhon alex castaño", "jhon alex castano", "fernando burbano",
+        # Pop Adolescente, K-Pop & Vetados Oficiales
+        "justin bieber", "justin timberlake", "bts", "one direction", "psy",
+        "kerli", "fools garden", "taio cruz", "chino & nacho",
+        "blackpink", "twice", "stray kids", "exo", "seventeen",
+        "newjeans", "aespa", "le sserafim", "enhypen", "ateez",
+        "red velvet", "itzy", "got7", "monsta x", "bigbang", "2ne1",
+        "liam payne", "louis tomlinson", "niall horan",
+        "harry styles", "camila cabello", "olivia rodrigo", "billie eilish",
+        "meghan trainor", "austin mahone", "cody simpson", "jojo siwa",
+        "megan thee stallion", "doja cat", "ice spice", "lil nas x",
+        "6ix9ine", "lil pump", "lil xan", "xxxtentacion",
+        "juice wrld", "lil uzi vert", "travis scott",
+        "young thug", "gunna", "lil baby", "kodak black",
+        "tyga", "french montana", "dj khaled", "bad gyal"
     ]
-    if any(c in artistas for c in contaminacion_externa):
+
+    # Revisa artistas, nombre del álbum (ej. "Don Omar Presents...") y disquera (ej. "Dalmata & NEJO")
+    if any(c in artistas or c in album or c in sello for c in contaminacion_externa):
         return "D"
     if "work" in cancion and "rihanna" in artistas:
         return "D"
     if "shakira" in artistas and any(g in generos for g in ["urbano", "reggaeton", "trap"]):
         return "D"
-
 
 
     # 2. BLINDAJE WHITELIST (Tus artistas aprobados pasan directo aunque Genres esté en blanco)
@@ -227,15 +315,24 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
     album = str(fila.get("Album Name", "")).lower()
 
     palabras_odiadas = [
+        # Baladas melosas / románticas comerciales
+        "balada", "ballad", "latin ballad", "balada romántica", "romantic",
+        "cortavenas", "plancha", "música de plancha", "bolero moderno",
+        # Reguetón, Old School Reggaeton, Urbano y Trap
         "merengue", "bachata", "reggaeton", "regueton", "reguetón", "urbano",
-        "perreo", "bellakeo", "tumbado", "bélico", "belico", "malianteo",
-        "dembow", "guaracha", "champeta", "trap", "trap soul", "cumbia villera",
-        "música popular", "musica popular", "despecho", "cantina", "mariachi",
-        "banda", "corridos", "ranchera", "k-pop", "korean pop", "boy band",
-        "teen pop", "post-teen pop", "canadian pop", "latin pop", "hyperpop", "bubblegum"
+        "latin hip hop", "old school reggaeton", "perreo", "bellakeo", "tumbado",
+        "bélico", "belico", "malianteo", "dembow", "guaracha", "champeta",
+        "trap", "trap soul", "latin trap", "cumbia villera", "música popular",
+        "musica popular", "despecho", "cantina", "mariachi", "banda",
+        "corridos", "ranchera", "vallenato moderno", "nueva ola", "exotica", "exótica",
+        # Pop plástico, adolescente y comercial
+        "k-pop", "korean pop", "boy band", "girl group", "teen pop",
+        "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
+        "hyperpop", "bubblegum", "viral pop", "tiktok", "mainstream pop"
     ]
 
-    lista_artistas_fila = [a.strip() for a in artistas.split(",") if a.strip()]
+    lista_artistas_fila = [a.strip() for a in re.split(r"[,;]", artistas) if a.strip()]
+
 
     artista_vetado_auto: bool = any(a in vetados_auto for a in lista_artistas_fila)
     album_o_titulo_odiado: bool = any(p in album or p in cancion for p in palabras_odiadas)
@@ -529,3 +626,5 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_358.csv") -> None:
 if __name__ == "__main__":
     ruta_arg = sys.argv[1] if len(sys.argv) > 1 else "data/playlist_auditada_358.csv"
     ejecutar_analisis(ruta_arg)
+
+#!rm -f *.csv
