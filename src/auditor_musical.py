@@ -11,7 +11,7 @@ Original file is located at
 """auditor_musical.py
 
 Script oficial de auditoría musicológica, clasificación por Tier Lists (S+ a D)
-y depuración de catálogo para el proyecto Club TEMPO REAL / UNAD (1100 evaluados / 353 activos).
+y depuración de catálogo para el proyecto Club TEMPO REAL / UNAD (1100 evaluados / 358 activos).
 
 """
 
@@ -69,7 +69,7 @@ def asignar_tier(fila: pd.Series) -> str:
     # RANGO S: Épica Cinematográfica / Íconos Supremos / Titanes / Leyendas Trance / Salsa Brava
     s_artistas = [
         "alan silvestri", "carl orff", "rossini", "delibes", "michael hunter",
-        "danny elfman", "al green", "justice", "madonna", "lady gaga", "cher",
+        "danny elfman", "al green", "justice", "madonna", "lady gaga", "cher", "prince",
         "céline dion", "adele", "george michael", "abba", "kate bush", "ac/dc",
         "guns n' roses", "the rolling stones", "nirvana", "evanescence",
         "system of a down", "coldplay", "radiohead", "david bowie",
@@ -105,8 +105,8 @@ def asignar_tier(fila: pd.Series) -> str:
 
     # RANGO A: Cruces Épicos / Pop Sólido / Nu Metal & Britpop / Himnos de Pista / Leyendas Decembrinas
     a_artistas = [
-        "eminem", "stan bush", "paramore", "the white stripes",
-        "hombres g", "la unión", "los enanitos verdes",
+        "eminem", "stan bush", "paramore", "the white stripes", "kid cudi",
+        "ratatat", "hombres g", "la unión", "los enanitos verdes",
         "caifanes", "los prisioneros", "la ley", "juanes", "drowning pool",
         "alejandro fernández", "the calling", "bad wolves", "dua lipa",
         "kylie minogue", "sia", "christina aguilera", "ariana grande",
@@ -279,7 +279,7 @@ def clasificar_pista(fila: pd.Series) -> dict:
         "capital cities", "rick astley", "jason mraz", "jessie j", "dan balan",
         "usher", "pitbull", "neon trees", "scooter", "lmfao",
         "gym class heroes", "judas priest", "patrice rushen", "paramore",
-        "the white stripes", "4 non blondes"
+        "the white stripes", "4 non blondes", "prince", "kid cudi", "ratatat"
     ]
 
     rango_tier = asignar_tier(fila)
@@ -332,8 +332,8 @@ def buscar_csv(ruta_sugerida: str) -> str:
         return ruta_sugerida
 
     posibles_rutas = [
-        "data/playlist_auditada_385.csv",
-        "playlist_auditada_385.csv",
+        "data/playlist_auditada_358.csv",
+        "playlist_auditada_358.csv",
         "data/Liked_Songs.csv",
         "Liked_Songs.csv"
     ]
@@ -348,7 +348,7 @@ def buscar_csv(ruta_sugerida: str) -> str:
     return csv_entrada[0] if csv_entrada else ""
 
 
-def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_385.csv") -> None:
+def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_358.csv") -> None:
     """Ejecuta el análisis exploratorio de datos (EDA) y exporta la versión depurada."""
     ruta_real = buscar_csv(ruta_csv)
 
@@ -369,7 +369,7 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_385.csv") -> None:
 
     print("=" * 80)
     print(f"  AUDITORÍA MUSICOLÓGICA Y EDA — CLUB TEMPO REAL / UNAD (N = {len(df_analizado)} PISTAS)")
-    print("  Curador: Steven • Auditoría y Criterio: Jairo, Andrea & Bernard • Cierre Oficial (353 Activos / 1100 Evaluados)")
+    print("  Curador: Steven • Auditoría y Criterio: Jairo, Andrea & Bernard • Cierre Oficial (358 Activos / 1100 Evaluados)")
     print("=" * 80)
     print(f"Total de pistas activas analizadas : {len(df_analizado)}")
     print(f"Variables evaluadas por registro   : {df_analizado.shape}\n")
@@ -410,5 +410,5 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_385.csv") -> None:
 
 
 if __name__ == "__main__":
-    ruta_arg = sys.argv[1] if len(sys.argv) > 1 else "data/playlist_auditada_385.csv"
+    ruta_arg = sys.argv[1] if len(sys.argv) > 1 else "data/playlist_auditada_358.csv"
     ejecutar_analisis(ruta_arg)
