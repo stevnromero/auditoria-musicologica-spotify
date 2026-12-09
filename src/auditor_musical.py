@@ -11,7 +11,7 @@ Original file is located at
 """auditor_musical.py
 
 Script oficial de auditoría musicológica, clasificación por Tier Lists (S+ a D)
-y depuración de catálogo para el proyecto Club TEMPO REAL / UNAD (1100 evaluados / 358 activos).
+y depuración de catálogo para el proyecto Club TEMPO REAL / UNAD (1105 evaluados / 358 activos).
 
 """
 
@@ -369,7 +369,7 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_358.csv") -> None:
 
     print("=" * 80)
     print(f"  AUDITORÍA MUSICOLÓGICA Y EDA — CLUB TEMPO REAL / UNAD (N = {len(df_analizado)} PISTAS)")
-    print("  Curador: Steven • Auditoría y Criterio: Jairo, Andrea & Bernard • Cierre Oficial (358 Activos / 1100 Evaluados)")
+    print("  Curador: Steven • Auditoría y Criterio: Jairo, Andrea & Bernard • Cierre Oficial (358 Activos / 1105 Evaluados)")
     print("=" * 80)
     print(f"Total de pistas activas analizadas : {len(df_analizado)}")
     print(f"Variables evaluadas por registro   : {df_analizado.shape}\n")
