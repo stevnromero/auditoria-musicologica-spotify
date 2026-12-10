@@ -30,6 +30,10 @@ def obtener_artistas_vetados_auto(df: pd.DataFrame) -> set:
         "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
         "hyperpop", "bubblegum", "perreo", "bellakeo", "tumbado", "bélico",
         "belico", "malianteo", "cumbia villera", "exotica", "exótica"
+        # Veto automático de cualquier rap/hip hop externo
+        "hip hop", "hip-hop", "rap", "drill", "phonk", "boom bap", "grime",
+        "hip hop latino", "reggae en español", "urbano latino",
+        "hip hop mexicano","house latino","techengue","tech house", "tribal house"
     ]
     artistas_detectados = set()
 
@@ -73,14 +77,27 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         return "D"
     if "shakira" in artistas and any(g in generos for g in ["urbano", "reggaeton", "trap"]):
         return "D"
+    if "bebe rexha" in artistas and "nicki minaj" in artistas:
+        return "B"
+    if "bruno mars" in artistas and "cardi b" in artistas:
+        return "A+"
+    if "kylie minogue" in artistas:
+        return "A"
+    if "ariana grande" in artistas and "iggy azalea" in artistas:
+        return "A"
+    if "dua lipa" in artistas and "dababy" in artistas:
+        return "A"
+    if "the weeknd" in artistas and "playboi carti" in artistas:
+        return "A+"
+
 
     # Erradicación inmediata cuando el género en Spotify es una sola palabra: "merengue" o "bachata"
-    if generos.strip() in ["merengue", "bachata", "exótica", "guaracha", "Trap", " "]:
+    if generos.strip() in ["merengue", "bachata", "exótica", "guaracha", "Trap", "hip hop"]:
         return "D"
 
     # Bloqueo automático: artistas de géneros detestados (sin colisiones con artistas aprobados)
     contaminacion_externa = [
-        # Reguetón, Trap Latino & Urbano Comercial
+        # Reguetón, rap, Trap Latino & Urbano Comercial
         "feid", "karol g", "bad bunny", "j balvin", "maluma", "anuel aa", "ozuna",
         "daddy yankee", "wisin", "yandel", "don omar", "jowell", "randy", "nicky jam",
         "tego calderón", "tego calderon", "ivy queen", "arcángel", "arcangel",
@@ -101,7 +118,8 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "mau y ricky", "evaluna", "greeicy", "rafael pina", "lobo", "eddie o. cruz",
         "kenny vazquez","mike bahía", "mike bahia", "llane", "chocquibtown",
         "goyo", "tostao", "slow mike", "syko", "ñejo", "nejo", "dalmata",
-        "julio voltio", "jking", "jory boy", "yomo"
+        "julio voltio", "jking", "jory boy", "mc davo", "fatboi", "akapellah",
+        "dj maff", "snow tha product", "totoy el frio"
         # Dembow Dominicano & Guaracha / Aleteo
         "el alfa", "tokischa", "rochy rd", "chimbala", "bulin 47", "kiko el crazy",
         "yailin", "la más viral", "la mas viral", "shadow blow", "mozart la para",
@@ -154,9 +172,9 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "meghan trainor", "austin mahone", "cody simpson", "jojo siwa",
         "megan thee stallion", "doja cat", "ice spice", "lil nas x",
         "6ix9ine", "lil pump", "lil xan", "xxxtentacion",
-        "juice wrld", "lil uzi vert", "travis scott",
-        "young thug", "gunna", "lil baby", "kodak black",
-        "tyga", "french montana", "dj khaled", "bad gyal"
+        "juice wrld", "lil uzi vert", "travis scott", "nicki minaj", "nicky minaj",
+        "cardi b", "young thug", "gunna", "lil baby", "kodak black",
+        "tyga", "french montana", "dj khaled", "bad gyal", "iggy azalea"
     ]
 
     # Revisa artistas, nombre del álbum (ej. "Don Omar Presents...") y disquera (ej. "Dalmata & NEJO")
@@ -307,7 +325,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "pilot", "remy zero", "arrows to athens", "crooked stilo",
         "the chainsmokers", "alok", "felix jaehn", "seeb", "bingo players",
         "tony igy", "yolanda be cool", "jack ü", "skrillex", "david may",
-        "janji", "miway"
+        "janji", "miway", "kanye west"
     ]
     if any(k in artistas for k in c_artistas):
         return "C"
@@ -319,21 +337,29 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
     album = str(fila.get("Album Name", "")).lower()
 
     palabras_odiadas = [
-        # Baladas melosas / románticas comerciales
-        "balada", "ballad", "latin ballad", "balada romántica", "romantic",
-        "cortavenas", "plancha", "música de plancha", "bolero moderno",
-        # Reguetón, Old School Reggaeton, Urbano y Trap
-        "merengue", "bachata", "reggaeton", "regueton", "reguetón", "urbano",
-        "latin hip hop", "old school reggaeton", "perreo", "bellakeo", "tumbado",
-        "bélico", "belico", "malianteo", "dembow", "guaracha", "champeta",
-        "trap", "trap soul", "latin trap", "cumbia villera", "música popular",
-        "musica popular", "despecho", "cantina", "mariachi", "banda",
-        "corridos", "ranchera", "vallenato moderno", "nueva ola", "exotica", "exótica",
-        # Pop plástico, adolescente y comercial
-        "k-pop", "korean pop", "boy band", "girl group", "teen pop",
-        "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
-        "hyperpop", "bubblegum", "viral pop", "tiktok", "mainstream pop"
+      # Veto automático a cualquier otro rapero o pista de hip hop fuera de la Whitelist
+      "hip hop", "hip-hop", "rap", "gangsta rap", "southern hip hop",
+      "melodic rap", "atl hip hop", "chicago rap", "uk hip hop",
+      "drill", "uk drill", "grime", "phonk", "cloud rap", "emo rap",
+      "mumble rap", "boom bap", "underground hip hop", "latin hip hop",
+      "hip hop latino", "reggae en español", "hip hop mexicano", "urbano latino",
+      "hip hop mexicano","house latino","techengue","tech house", "tribal house"
+      # Baladas melosas / románticas comerciales
+      "balada", "ballad", "latin ballad", "balada romántica", "romantic",
+      "cortavenas", "plancha", "música de plancha", "bolero moderno",
+      # Reguetón, Old School Reggaeton, Urbano y Trap
+      "merengue", "bachata", "reggaeton", "regueton", "reguetón", "urbano",
+      "old school reggaeton", "perreo", "bellakeo", "tumbado",
+      "bélico", "belico", "malianteo", "dembow", "guaracha", "champeta",
+      "trap", "trap soul", "latin trap", "cumbia villera", "música popular",
+      "musica popular", "despecho", "cantina", "mariachi", "banda",
+      "corridos", "ranchera", "vallenato moderno", "nueva ola", "exotica", "exótica",
+      # Pop plástico, adolescente y comercial
+      "k-pop", "korean pop", "boy band", "girl group", "teen pop",
+      "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
+      "hyperpop", "bubblegum", "viral pop", "tiktok", "mainstream pop"
     ]
+
 
     lista_artistas_fila = [a.strip() for a in re.split(r"[,;]", artistas) if a.strip()]
 
