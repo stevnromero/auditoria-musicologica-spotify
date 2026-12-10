@@ -107,7 +107,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
 
 
     # Erradicación inmediata cuando el género en Spotify es una sola palabra: "merengue" o "bachata"
-    if generos.strip() in ["merengue", "bachata", "exótica", "guaracha", "trap", "hip hop", "champeta", "mariachi", "corridos bélicos", "corrido"]:
+    if generos.strip() in ["merengue", "bachata", "exótica", "guaracha", "trap", "hip hop", "champeta", "mariachi", "corridos bélicos", "corrido""ranchera", "mariachi", "música popular", "música campesina"]:
         return "D"
 
 
