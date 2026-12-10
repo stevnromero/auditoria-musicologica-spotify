@@ -310,7 +310,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "sabrina carpenter", "sonny & cher", "cascada", "kelly rowland",
         "tove lo", "drake", "laura pausini", "natalie imbruglia",
         "the primitives", "b.j. thomas", "teriyaki boyz", "ludacris",
-        "sammy adams", "djo", "chad kroeger"
+        "sammy adams", "djo", "chad kroeger", "wiz khalifa"
     ]
     if any(k in artistas for k in b_artistas):
         return "B"
