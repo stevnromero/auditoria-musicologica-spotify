@@ -29,11 +29,15 @@ def obtener_artistas_vetados_auto(df: pd.DataFrame) -> set:
         "despecho", "cantina", "k-pop", "korean pop", "boy band", "teen pop",
         "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
         "hyperpop", "bubblegum", "perreo", "bellakeo", "tumbado", "bélico",
-        "belico", "malianteo", "cumbia villera", "exotica", "exótica"
+        "belico", "malianteo", "cumbia villera", "exotica", "exótica", "vallenato",
+        "vallenato moderno", "nueva ola", "balada", "ballad", "latin ballad",
+        "balada romántica", "romantic", "cortavenas", "plancha", "música de plancha",
+        "música campesina", "bolero moderno", "old school reggaeton", "hip hop",
         # Veto automático de cualquier rap/hip hop externo
         "hip hop", "hip-hop", "rap", "drill", "phonk", "boom bap", "grime",
-        "hip hop latino", "reggae en español", "urbano latino",
-        "hip hop mexicano","house latino","techengue","tech house", "tribal house"
+        "hip hop latino", "reggae en español", "urbano latino", "hip hop mexicano",
+        "house latino","techengue","tech house", "tribal house", "rkt", "turreo",
+        "trap argentino",
     ]
     artistas_detectados = set()
 
@@ -66,6 +70,8 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
     if not cancion or cancion == "nan" or not artistas or artistas == "nan" or pd.isna(duracion) or duracion <= 0:
         return "D"
 
+
+
     # 1. EXCEPCIONES PUNTUALES DE COLABORACIONES O TEMAS ESPECÍFICOS
     if "bendita tu luz" in cancion and "maná" in artistas:
         return "B"
@@ -89,11 +95,21 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         return "A"
     if "the weeknd" in artistas and "playboi carti" in artistas:
         return "A+"
+    if "jesús manuel" in artistas:
+        return "A"
+    if "justin bieber" in artistas:
+        return "D"
+    if "the chainsmokers" in artistas:
+        return "A"
+    if "vicente fernández" in artistas:
+        return "A"
+
 
 
     # Erradicación inmediata cuando el género en Spotify es una sola palabra: "merengue" o "bachata"
-    if generos.strip() in ["merengue", "bachata", "exótica", "guaracha", "Trap", "hip hop"]:
+    if generos.strip() in ["merengue", "bachata", "exótica", "guaracha", "trap", "hip hop"]:
         return "D"
+
 
     # Bloqueo automático: artistas de géneros detestados (sin colisiones con artistas aprobados)
     contaminacion_externa = [
@@ -112,14 +128,14 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "bryant myers", "eladio carrión", "eladio carrion", "noriel", "darell",
         "almighty", "jon z", "kendo kaponi", "baby rasta", "alexis y fido",
         "trebol clan", "hector el father", "héctor el father", "tito el bambino",
-        "magnate y valentino", "rkm & ken-y", "rakim y ken-y",
+        "magnate y valentino", "rkm & ken-y", "rakim y ken-y", "mishelle master boys",
         "blessd", "ryan castro", "kris r", "pirlo", "dfzm", "westcol", "de la rose",
         "beéle", "beele", "kapo", "boza", "danny ocean", "micro tdh",
         "mau y ricky", "evaluna", "greeicy", "rafael pina", "lobo", "eddie o. cruz",
         "kenny vazquez","mike bahía", "mike bahia", "llane", "chocquibtown",
         "goyo", "tostao", "slow mike", "syko", "ñejo", "nejo", "dalmata",
         "julio voltio", "jking", "jory boy", "mc davo", "fatboi", "akapellah",
-        "dj maff", "snow tha product", "totoy el frio"
+        "dj maff", "snow tha product", "totoy el frio", "fetty wap", "300 entertainment",
         # Dembow Dominicano & Guaracha / Aleteo
         "el alfa", "tokischa", "rochy rd", "chimbala", "bulin 47", "kiko el crazy",
         "yailin", "la más viral", "la mas viral", "shadow blow", "mozart la para",
@@ -128,7 +144,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "faraón love shady", "faraon love shady", "dj victor cardenas", "victor cardenas",
         "fumaratto", "marcela reyes", "dj tiago", "juan magán", "juan magan",
         "osmani garcia", "gente de zona", "jacob forever", "el micha", "yilberking",
-        "sebastian roldan", "john arrubla", "axel house"
+        "sebastian roldan", "john arrubla", "axel house", "Mesita", "bandido",
         # Bachata & Merengue Urbano/Mambo
         "romeo santos", "aventura", "prince royce", "juan luis guerra",
         "frank reyes", "antony santos", "luis vargas", "raulin rodriguez",
@@ -141,7 +157,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "wilfrido vargas", "fernando villalona", "kinito méndez", "kinito mendez",
         "rikarena", "oro sólido", "oro solido", "proyecto uno", "ilegales",
         "fulanito", "sandy & papo", "miriam cruz", "milly quezada", "la makina",
-        "el sentir de la bachata", "merengue de amor", "fanny lu", "andrés cepeda", "andres cepeda"
+        "el sentir de la bachata", "merengue de amor", "fanny lu",
         # Corridos Bélicos, Tumbados, Banda & Norteño Moderno
         "peso pluma", "natanael cano", "fuerza regida", "junior h", "eslabon armado",
         "grupo frontera", "carin león", "carin leon", "christian nodal",
@@ -161,20 +177,28 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "francy", "arelys henao", "marbelle", "giovanny ayala", "uriel henao",
         "el andariego", "hernán gómez", "hernan gomez", "luisito muñoz",
         "jhon alex castaño", "jhon alex castano", "fernando burbano",
+        "andrés cepeda", "andres cepeda", "k-ramones", "mariachi", "ranchenato", "alfonso assia",
         # Pop Adolescente, K-Pop & Vetados Oficiales
         "justin bieber", "justin timberlake", "bts", "one direction", "psy",
         "kerli", "fools garden", "taio cruz", "chino & nacho",
         "blackpink", "twice", "stray kids", "exo", "seventeen",
         "newjeans", "aespa", "le sserafim", "enhypen", "ateez",
         "red velvet", "itzy", "got7", "monsta x", "bigbang", "2ne1",
-        "liam payne", "louis tomlinson", "niall horan",
+        "liam payne", "louis tomlinson", "niall horan", "2 chainz",
         "harry styles", "camila cabello", "olivia rodrigo", "billie eilish",
         "meghan trainor", "austin mahone", "cody simpson", "jojo siwa",
         "megan thee stallion", "doja cat", "ice spice", "lil nas x",
-        "6ix9ine", "lil pump", "lil xan", "xxxtentacion",
+        "6ix9ine", "lil pump", "lil xan", "xxxtentacion", "doja cat", "ty dolla $ign",
         "juice wrld", "lil uzi vert", "travis scott", "nicki minaj", "nicky minaj",
         "cardi b", "young thug", "gunna", "lil baby", "kodak black",
-        "tyga", "french montana", "dj khaled", "bad gyal", "iggy azalea"
+        "tyga", "french montana", "dj khaled", "bad gyal", "iggy azalea",
+
+        # Vallenato Moderno, Nueva Ola & Vallenato Urbano Vetado (solo pasan los clásicos)
+        "peter manjarres", "peter manjarrés", "martin elias", "silvestre dangond",
+        "martín elías", "churo diaz", "churo díaz", "mono zabaleta", "elder dayan",
+        "elder dayán", "luifer cuello", "kvras", "cayito dangond", "orlando liñan",
+        "orlando liñán", "ana del castillo", "diego daza", "karen lizarazo",
+        "carlos vives", "fonseca", "bacilos", "morat", "juan palau"
     ]
 
     # Revisa artistas, nombre del álbum (ej. "Don Omar Presents...") y disquera (ej. "Dalmata & NEJO")
@@ -184,6 +208,8 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         return "D"
     if "shakira" in artistas and any(g in generos for g in ["urbano", "reggaeton", "trap"]):
         return "D"
+
+
 
 
     # 2. BLINDAJE WHITELIST (Tus artistas aprobados pasan directo aunque Genres esté en blanco)
@@ -272,8 +298,23 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "los bukis", "rey ruiz", "david pabon", "david pabón", "lebrón brothers",
         "los hijos de puerto rico", "orquesta los adolecente", "galy galiano",
         "billo's", "dr. dre", "snoop dogg", "50 cent", "ice cube", "jay-z",
-        "jaÿ-z", "fort minor", "nach"
+        "jaÿ-z", "fort minor", "nach",
+        # Vallenato Clásico, Limpio y Suave (Nuevos — sin duplicados)
+        "miguel morales", "los diablitos", "jesús manuel estrada", "jesus manuel estrada",
+        "los inquietos del vallenato", "nelson velasquez", "nelson velásquez",
+        "los chiches del vallenato", "los gigantes del vallenato", "hebert vargas",
+        "diomedes díaz", "diomedes diaz", "otto serge", "los hermanos zuleta",
+        "silvio brito", "ivan villazon", "iván villazón", "beto zabaleta", "sagitario",
+        "victor nain", "jesús manuel",
+        # Vallenato Clásico Tradicional Adicional (Juglares y Románticos)
+        "omar geles", "jean carlos centeno", "jorge oñate", "jorge onate",
+        "alejo durán", "alejo duran", "escalona", "rafael escalona",
+        "leandro díaz", "leandro diaz", "calixto ochoa", "emiliano zuleta",
+        "poncho zuleta", "los betos", "farid ortiz", "adanies díaz", "adanies diaz",
+        "marcos díaz", "marcos diaz", "armando mendoza", "el caballero gaucho",
+        "los playas", "románticos del vallenato", "romanticos del vallenato"
     ]
+
     if any(k in artistas for k in a_artistas):
         return "A"
 
@@ -310,7 +351,9 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "sabrina carpenter", "sonny & cher", "cascada", "kelly rowland",
         "tove lo", "drake", "laura pausini", "natalie imbruglia",
         "the primitives", "b.j. thomas", "teriyaki boyz", "ludacris",
-        "sammy adams", "djo", "chad kroeger", "wiz khalifa"
+        "sammy adams", "djo", "chad kroeger", "wiz khalifa", "alan walker",
+        "vitamin c", "animi", "artificial fear", "seal", "nelly", "jennifer lopez",
+        "pitbull", "akon", "travie mccoy", "b.o.b", "jordin sparks"
     ]
     if any(k in artistas for k in b_artistas):
         return "B"
@@ -325,11 +368,10 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "pilot", "remy zero", "arrows to athens", "crooked stilo",
         "the chainsmokers", "alok", "felix jaehn", "seeb", "bingo players",
         "tony igy", "yolanda be cool", "jack ü", "skrillex", "david may",
-        "janji", "miway", "kanye west"
+        "janji", "miway", "kanye west", "kaleth morales"
     ]
     if any(k in artistas for k in c_artistas):
         return "C"
-
 
 
     # 3. VETO AUTOMÁTICO POR ARTISTA DETECTADO, ÁLBUM O GÉNERO ODIADO (TRUE / FALSE)
@@ -343,17 +385,19 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
       "drill", "uk drill", "grime", "phonk", "cloud rap", "emo rap",
       "mumble rap", "boom bap", "underground hip hop", "latin hip hop",
       "hip hop latino", "reggae en español", "hip hop mexicano", "urbano latino",
-      "hip hop mexicano","house latino","techengue","tech house", "tribal house"
+      "hip hop mexicano","house latino","techengue","tech house", "tribal house",
       # Baladas melosas / románticas comerciales
       "balada", "ballad", "latin ballad", "balada romántica", "romantic",
       "cortavenas", "plancha", "música de plancha", "bolero moderno",
+      "música campesina",
       # Reguetón, Old School Reggaeton, Urbano y Trap
       "merengue", "bachata", "reggaeton", "regueton", "reguetón", "urbano",
-      "old school reggaeton", "perreo", "bellakeo", "tumbado",
-      "bélico", "belico", "malianteo", "dembow", "guaracha", "champeta",
-      "trap", "trap soul", "latin trap", "cumbia villera", "música popular",
-      "musica popular", "despecho", "cantina", "mariachi", "banda",
+      "old school reggaeton", "perreo", "bellakeo", "tumbado", "vallenato",
+      "vallenato moderno", "nueva ola","bélico", "belico", "malianteo", "dembow",
+      "guaracha", "champeta", "trap", "trap soul", "latin trap", "cumbia villera",
+      "música popular", "musica popular", "despecho", "cantina", "mariachi", "banda",
       "corridos", "ranchera", "vallenato moderno", "nueva ola", "exotica", "exótica",
+      "rkt", "turreo", "trap argentino",
       # Pop plástico, adolescente y comercial
       "k-pop", "korean pop", "boy band", "girl group", "teen pop",
       "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
@@ -362,8 +406,6 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
 
 
     lista_artistas_fila = [a.strip() for a in re.split(r"[,;]", artistas) if a.strip()]
-
-
     artista_vetado_auto: bool = any(a in vetados_auto for a in lista_artistas_fila)
     album_o_titulo_odiado: bool = any(p in album or p in cancion for p in palabras_odiadas)
     genero_odiado: bool = any(p in generos for p in palabras_odiadas)
@@ -372,6 +414,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         return "D"
 
     return "C"
+
 
 
 
@@ -414,7 +457,7 @@ def clasificar_pista(fila: pd.Series, vetados_auto: set = None) -> dict:
         "pastor lopez", "rodolfo aicardi", "corraleros de majagual",
         "lisandro meza", "alfredo gutierrez", "afrosound", "miway",
         "billo's caracas boys", "binomio de oro", "rafael orozco",
-        "patricia teherán", "jorge celedón", "felipe peláez",
+        "patricia teherán", "jorge celedón", "felipe peláez", "beto zabaleta",
         "los 50 de joselito", "los tupamaros", "jose muñoz", "leonel ospina",
         "el combo de las estrellas", "armando hernandez", "los melódicos",
         "adolfo echeverria", "joaquin bedoya", "lucho y rafa", "hernan dario",
@@ -424,7 +467,19 @@ def clasificar_pista(fila: pd.Series, vetados_auto: set = None) -> dict:
         "la suprema corte", "hansel y raul", "la sonora dinamita",
         "los embajadores vallenatos", "eminem", "dr. dre", "snoop dogg",
         "50 cent", "coolio", "ice cube", "wiz khalifa", "fort minor",
-        "nach", "crooked stilo"
+        "nach", "crooked stilo", "kaleth morales", "miguel morales", "los diablitos",
+        "jesús manuel estrada", "jesus manuel estrada", "sagitario", "victor nain",
+        "los inquietos del vallenato", "nelson velasquez", "nelson velásquez",
+        "los chiches del vallenato", "los gigantes del vallenato", "hebert vargas",
+        "diomedes díaz", "diomedes diaz", "otto serge", "los hermanos zuleta",
+        "victor nain", "jesús manuel", "silvio brito", "ivan villazon", "iván villazón",
+        # Vallenato Clásico Tradicional Adicional (Juglares y Románticos)
+        "omar geles", "jean carlos centeno", "jorge oñate", "jorge onate",
+        "alejo durán", "alejo duran", "escalona", "rafael escalona",
+        "leandro díaz", "leandro diaz", "calixto ochoa", "emiliano zuleta",
+        "poncho zuleta", "los betos", "farid ortiz", "adanies díaz", "adanies diaz",
+        "marcos díaz", "marcos diaz", "armando mendoza", "el caballero gaucho",
+        "los playas", "románticos del vallenato", "romanticos del vallenato"
     ]
 
     nucleo_pop_rock_electronica = [
@@ -496,7 +551,7 @@ def clasificar_pista(fila: pd.Series, vetados_auto: set = None) -> dict:
         "yolanda be cool", "arrows to athens", "christina perri", "passenger",
         "benson boone", "shawn mendes", "alphaville", "taylor swift",
         "capital cities", "rick astley", "jason mraz", "jessie j", "dan balan",
-        "usher", "pitbull", "neon trees", "scooter", "lmfao",
+        "usher", "pitbull", "neon trees", "scooter", "lmfao", "skrillex",
         "gym class heroes", "judas priest", "patrice rushen", "paramore",
         "the white stripes", "4 non blondes", "prince", "kid cudi", "ratatat"
     ]
@@ -580,7 +635,9 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_358.csv") -> None:
 
     print(f"[OK] Archivo cargado correctamente: {ruta_real}\n")
     df = pd.read_csv(ruta_real).drop_duplicates(subset=["Track URI"])
-    resultados = df.apply(clasificar_pista, axis=1, result_type="expand")
+    vetados_auto = obtener_artistas_vetados_auto(df)
+    resultados = df.apply(lambda f: clasificar_pista(f, vetados_auto), axis=1, result_type="expand")
+
 
     cols_analisis = ["Categoria_Analisis", "Criterio_Clasificacion", "Rango_Tier"]
     df_limpio = df.drop(columns=[c for c in cols_analisis if c in df.columns])
