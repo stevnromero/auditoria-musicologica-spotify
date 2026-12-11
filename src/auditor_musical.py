@@ -65,6 +65,9 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
     album = str(fila.get("Album Name", "")).lower()
     sello = str(fila.get("Record Label", "")).lower()
     duracion = pd.to_numeric(fila.get("Duration (ms)", 1), errors="coerce")
+    fecha_raw = str(fila.get("Release Date", ""))
+    anio_match = re.search(r"\d{4}", fecha_raw)
+    anio = int(anio_match.group()) if anio_match else 2020
 
     # 0. DETECCIÓN DE PISTAS CORRUPTAS O FANTASMA DE SPOTIFY (sin título, sin artista o duración 0)
     if not cancion or cancion == "nan" or not artistas or artistas == "nan" or pd.isna(duracion) or duracion <= 0:
@@ -74,44 +77,44 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
 
     # 1. EXCEPCIONES PUNTUALES DE COLABORACIONES O TEMAS ESPECÍFICOS
     if "bendita tu luz" in cancion and "maná" in artistas:
-        return "B"
+        return "B", "Manual (Lista)"
     if "nothing really matters" in cancion and "peter rauhofer" in artistas:
-        return "A"
+        return "A", "Manual (Lista)"
     if "eye of the tiger" in cancion:
-        return "A+"
+        return "A+", "Manual (Lista)"
     if "work" in cancion and "rihanna" in artistas:
-        return "D"
+        return "D", "Manual (Lista)"
     if "shakira" in artistas and any(g in generos for g in ["urbano", "reggaeton", "trap"]):
-        return "D"
+        return "D", "Manual (Lista)"
     if "bebe rexha" in artistas and "nicki minaj" in artistas:
-        return "B"
+        return "B", "Manual (Lista)"
     if "bruno mars" in artistas and "cardi b" in artistas:
-        return "A+"
+        return "A+", "Manual (Lista)"
     if "kylie minogue" in artistas:
-        return "A"
+        return "A", "Manual (Lista)"
     if "ariana grande" in artistas and "iggy azalea" in artistas:
-        return "A"
+        return "A", "Manual (Lista)"
     if "dua lipa" in artistas and "dababy" in artistas:
-        return "A"
+        return "A", "Manual (Lista)"
     if "the weeknd" in artistas and "playboi carti" in artistas:
-        return "A+"
+        return "A+", "Manual (Lista)"
     if "jesús manuel" in artistas:
-        return "A"
+        return "A", "Manual (Lista)"
     if "justin bieber" in artistas:
-        return "D"
+        return "D", "Manual (Lista)"
     if "the chainsmokers" in artistas:
-        return "A"
+        return "A", "Manual (Lista)"
     if "vicente fernández" in artistas:
-        return "A"
+        return "A", "Manual (Lista)"
     if "miway" in artistas:
-        return "C"
+        return "C", "Manual (Lista)"
 
 
     # Erradicación inmediata cuando el género en Spotify es una sola palabra: "merengue" o "bachata"
     if generos.strip() in ["merengue", "bachata", "exótica", "guaracha", "trap", "hip hop",
                            "champeta", "corridos bélicos", "corrido", "ranchera", "mariachi",
                            "música popular", "música campesina", "cumbia", "electrocumbia", "chicha"]:
-        return "D"
+        return "D" , "Vetado"
 
 
     # Bloqueo automático: artistas de géneros detestados (sin colisiones con artistas aprobados)
@@ -148,12 +151,12 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "fumaratto", "marcela reyes", "dj tiago", "juan magán", "juan magan",
         "osmani garcia", "gente de zona", "jacob forever", "el micha", "yilberking",
         "sebastian roldan", "john arrubla", "axel house", "Mesita", "bandido", "j rodis",
-        "Aleteo Beatz", "Cornetto", "Daniel Parranda", "David Valencia", "Dayvi", "Dimelo Yssa", "DJ Dasten", 
-        "DJ Fellon", "DJ Goozo", "DJ Monkey White", "DJ Pereira", "DJ Rocka", "Dylan Moreno", "Ed Martínez", 
-        "Fercho Pargas", "Fumaratto", "Griimpa", "Jacobo Palacio", "Javier Aguirre", "JC Arcila", 
-        "Jhondiez", "Jilbertin Mundo", "Joseph Qas", "Karen Méndez", "Kelly Ruiz", "Las Ratas", 
-        "LEEB", "Linares", "Lozvan", "Manco The Sound", "Manguito", "Marcela Reyes", "Martinwhite", 
-        "Massianello", "Michael Ortiz", "MR JEISON", "Nati G", "Nico Parga", "PAPUXXX", "Revelo", "Samanta Duque", 
+        "Aleteo Beatz", "Cornetto", "Daniel Parranda", "David Valencia", "Dayvi", "Dimelo Yssa", "DJ Dasten",
+        "DJ Fellon", "DJ Goozo", "DJ Monkey White", "DJ Pereira", "DJ Rocka", "Dylan Moreno", "Ed Martínez",
+        "Fercho Pargas", "Fumaratto", "Griimpa", "Jacobo Palacio", "Javier Aguirre", "JC Arcila",
+        "Jhondiez", "Jilbertin Mundo", "Joseph Qas", "Karen Méndez", "Kelly Ruiz", "Las Ratas",
+        "LEEB", "Linares", "Lozvan", "Manco The Sound", "Manguito", "Marcela Reyes", "Martinwhite",
+        "Massianello", "Michael Ortiz", "MR JEISON", "Nati G", "Nico Parga", "PAPUXXX", "Revelo", "Samanta Duque",
         "Santiago Cardona", "Sergio Acosta", "Shaeli", "Susan Díaz", "Victor Cardenas", "Yilberking",
         # Bachata & Merengue Urbano/Mambo
         "romeo santos", "aventura", "prince royce", "juan luis guerra",
@@ -213,11 +216,11 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
 
     # Revisa artistas, nombre del álbum (ej. "Don Omar Presents...") y disquera (ej. "Dalmata & NEJO")
     if any(c in artistas or c in album or c in sello for c in contaminacion_externa):
-        return "D"
+        return "D", "Vetado"
     if "work" in cancion and "rihanna" in artistas:
-        return "D"
+        return "D", "Vetado"
     if "shakira" in artistas and any(g in generos for g in ["urbano", "reggaeton", "trap"]):
-        return "D"
+        return "D", "Vetado"
 
 
 
@@ -235,7 +238,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "rubén blades", "ruben blades", "richie ray", "bobby cruz"
     ]
     if any(k in artistas for k in s_plus_artistas):
-        return "S+"
+        return "S+", "Manual (Lista)"
 
     s_artistas = [
         "alan silvestri", "carl orff", "rossini", "delibes", "era", "michael hunter",
@@ -251,7 +254,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "cheo feliciano", "mon rivera", "adalberto santiago", "la-33"
     ]
     if any(k in artistas for k in s_artistas):
-        return "S"
+        return "S", "Manual (Lista)"
 
 
     a_plus_artistas = [
@@ -282,7 +285,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
 
 
     if any(k in artistas for k in a_plus_artistas):
-        return "A+"
+        return "A+", "Manual (Lista)"
 
     a_artistas = [
         "eminem", "coolio", "stan bush", "paramore", "the white stripes",
@@ -326,7 +329,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
     ]
 
     if any(k in artistas for k in a_artistas):
-        return "A"
+        return "A", "Manual (Lista)"
 
     b_artistas = [
         "4 non blondes", "zarcort", "itowngameplay", "jamie lynn spears",
@@ -366,7 +369,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "pitbull", "akon", "travie mccoy", "b.o.b", "jordin sparks"
     ]
     if any(k in artistas for k in b_artistas):
-        return "B"
+        return "B", "Manual (Lista)"
 
     c_artistas = [
         "flo rida", "sean paul", "lmfao", "jason derulo", "chris brown",
@@ -381,54 +384,97 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "janji", "miway", "kanye west", "kaleth morales"
     ]
     if any(k in artistas for k in c_artistas):
-        return "C"
+        return "C", "Manual (Lista)"
 
 
-    # 3. VETO AUTOMÁTICO POR ARTISTA DETECTADO, ÁLBUM O GÉNERO ODIADO (TRUE / FALSE)
-    vetados_auto = vetados_auto or set()
-    album = str(fila.get("Album Name", "")).lower()
-
+    # 3. ERRADICACIÓN DE GÉNEROS ODIADOS (SIEMPRE A 'D', SIN CASTIGAR CASILLAS EN BLANCO)
     palabras_odiadas = [
-      # Veto automático a cualquier otro rapero o pista de hip hop fuera de la Whitelist
-      "hip hop", "hip-hop", "rap", "gangsta rap", "southern hip hop",
-      "melodic rap", "atl hip hop", "chicago rap", "uk hip hop",
-      "drill", "uk drill", "grime", "phonk", "cloud rap", "emo rap",
-      "mumble rap", "boom bap", "underground hip hop", "latin hip hop",
-      "hip hop latino", "reggae en español", "hip hop mexicano", "urbano latino",
-      "hip hop mexicano","house latino","techengue","tech house", "tribal house",
-      # Baladas melosas / románticas comerciales
-      "balada", "ballad", "latin ballad", "balada romántica", "romantic",
-      "cortavenas", "plancha", "música de plancha", "bolero moderno",
-      "música campesina", "chicha",
-      # Reguetón, Old School Reggaeton, Urbano y Trap
-      "merengue", "bachata", "reggaeton", "regueton", "reguetón", "urbano",
-      "old school reggaeton", "perreo", "bellakeo", "tumbado", "vallenato",
-      "vallenato moderno", "nueva ola","bélico", "belico", "malianteo", "dembow",
-      "guaracha", "champeta", "trap", "trap soul", "latin trap", "cumbia villera",
-      "música popular", "musica popular", "despecho", "cantina", "mariachi", "banda",
-      "corridos", "ranchera", "vallenato moderno", "nueva ola", "exotica", "exótica",
-      "rkt", "turreo", "trap argentino", "cumbia", "electrocumbia",
-      # Pop plástico, adolescente y comercial
-      "k-pop", "korean pop", "boy band", "girl group", "teen pop",
-      "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
-      "hyperpop", "bubblegum", "viral pop", "tiktok", "mainstream pop"
+        "hip hop", "hip-hop", "rap", "gangsta rap", "southern hip hop",
+        "melodic rap", "atl hip hop", "chicago rap", "uk hip hop",
+        "drill", "uk drill", "grime", "phonk", "cloud rap", "emo rap",
+        "mumble rap", "boom bap", "underground hip hop", "latin hip hop",
+        "hip hop latino", "reggae en español", "hip hop mexicano", "urbano latino",
+        "house latino", "techengue", "tech house", "tribal house",
+        "balada", "ballad", "latin ballad", "balada romántica", "romantic",
+        "cortavenas", "plancha", "música de plancha", "bolero moderno",
+        "música campesina", "chicha",
+        "merengue", "bachata", "reggaeton", "regueton", "reguetón", "urbano",
+        "old school reggaeton", "perreo", "bellakeo", "tumbado", "vallenato",
+        "vallenato moderno", "nueva ola", "bélico", "belico", "malianteo", "dembow",
+        "guaracha", "champeta", "trap", "trap soul", "latin trap", "cumbia villera",
+        "música popular", "musica popular", "despecho", "cantina", "mariachi", "banda",
+        "corridos", "ranchera", "exotica", "exótica", "rkt", "turreo", "trap argentino",
+        "cumbia", "electrocumbia",
+        "k-pop", "korean pop", "boy band", "girl group", "teen pop",
+        "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
+        "hyperpop", "bubblegum", "viral pop", "tiktok", "mainstream pop"
     ]
 
+    if any(p in album or p in cancion for p in palabras_odiadas) or any(p in generos for p in palabras_odiadas):
+        return "D", "Vetado"
 
-    lista_artistas_fila = [a.strip() for a in re.split(r"[,;]", artistas) if a.strip()]
-    artista_vetado_auto: bool = any(a in vetados_auto for a in lista_artistas_fila)
-    album_o_titulo_odiado: bool = any(p in album or p in cancion for p in palabras_odiadas)
-    genero_odiado: bool = any(p in generos for p in palabras_odiadas)
+    # 4. EVALUACIÓN AUTOMÁTICA EXCLUSIVA PARA ARTISTAS NUEVOS (FUERA DE LISTAS)
+    puntaje = 50
 
-    if (artista_vetado_auto is True) or (album_o_titulo_odiado is True) or (genero_odiado is True):
-        return "D"
+    generos_elite = [
+        "orchestral", "soundtrack", "video game", "score", "baroque", "opera",
+        "symphonic", "classical", "classic rock", "progressive rock",
+        "salsa dura", "uplifting trance", "vocal trance", "art pop", "chamber pop"
+    ]
+    generos_solidos = [
+        "edm", "electro house", "progressive house", "trance", "eurodance",
+        "synthpop", "new wave", "rock", "metal", "alternative", "indie",
+        "salsa", "tropical", "disco", "funk", "soul", "jazz", "chillwave",
+        "electropop", "dance pop", "pop rock"
+    ]
 
-    return "C"
+    if any(g in generos for g in generos_elite):
+        puntaje += 30
+    elif any(g in generos for g in generos_solidos):
+        puntaje += 15
+
+    energia = pd.to_numeric(fila.get("Energy", 0), errors="coerce")
+    instrumental = pd.to_numeric(fila.get("Instrumentalness", 0), errors="coerce")
+    acustica = pd.to_numeric(fila.get("Acousticness", 0), errors="coerce")
+    hablado = pd.to_numeric(fila.get("Speechiness", 0), errors="coerce")
+    popularidad = pd.to_numeric(fila.get("Popularity", 0), errors="coerce")
+
+    if anio <= 2005:
+        puntaje += 15
+    elif anio <= 2015:
+        puntaje += 5
+
+    if pd.notna(instrumental) and instrumental >= 0.60:
+        puntaje += 15
+    elif pd.notna(acustica) and acustica >= 0.70 and (pd.isna(hablado) or hablado < 0.12):
+        puntaje += 15
+
+    if pd.notna(energia) and energia >= 0.72:
+        puntaje += 10
+
+    if pd.notna(popularidad) and popularidad >= 68:
+        puntaje += 10
+
+    if pd.notna(hablado) and hablado >= 0.18:
+        puntaje -= 15
+
+    if puntaje >= 105:
+        return "S+", "Automático (Algoritmo)"
+    elif puntaje >= 95:
+        return "S", "Automático (Algoritmo)"
+    elif puntaje >= 85:
+        return "A+", "Automático (Algoritmo)"
+    elif puntaje >= 75:
+        return "A", "Automático (Algoritmo)"
+    elif puntaje >= 65:
+        return "B", "Automático (Algoritmo)"
+    else:
+        return "C", "Automático (Algoritmo)"
 
 
 
 
-def clasificar_pista(fila: pd.Series, vetados_auto: set = None) -> dict:
+def clasificar_pista(fila: pd.Series) -> dict:
     """Clasifica cada pista del catálogo según criterios de curaduría musicológica (UNAD / TEMPO REAL)."""
     artistas = str(fila.get("Artist Name(s)", "")).lower()
     generos = str(fila.get("Genres", "")).lower()
@@ -566,20 +612,28 @@ def clasificar_pista(fila: pd.Series, vetados_auto: set = None) -> dict:
         "the white stripes", "4 non blondes", "prince", "kid cudi", "ratatat"
     ]
 
-    rango_tier = asignar_tier(fila, vetados_auto)
+    resultado_tier = asignar_tier(fila)
+    if isinstance(resultado_tier, tuple):
+        rango_tier, origen_tier = resultado_tier
+    else:
+        rango_tier = resultado_tier
+        origen_tier = "Vetado" if rango_tier == "D" else "Manual (Lista)"
+
 
 
     if rango_tier == "D":
         return {
             "Categoria_Analisis": "Excluida (Géneros Vetados)",
             "Criterio_Clasificacion": "Pertenece a circuitos urbanos comerciales, bachata, merengue, trap, guaracha, champeta o pop prefabricado.",
-            "Rango_Tier": "D"
+            "Rango_Tier": "D",
+            "Origen_Rango": origen_tier
         }
     elif any(k in artistas for k in pistas_en_revision):
         return {
             "Categoria_Analisis": "En Revisión (Fusión / Grupera)",
             "Criterio_Clasificacion": "Contiene etiquetas de ranchera/grupera externa o fusiones tropicales/urbanas.",
-            "Rango_Tier": rango_tier
+            "Rango_Tier": rango_tier,
+            "Origen_Rango": origen_tier
         }
     elif any(k in artistas for k in clasica_y_bandas_sonoras) or (
         ("música clásica" in generos and "electrónica" not in generos)
@@ -588,26 +642,29 @@ def clasificar_pista(fila: pd.Series, vetados_auto: set = None) -> dict:
         return {
             "Categoria_Analisis": "Núcleo Principal (Clásica y Bandas Sonoras)",
             "Criterio_Clasificacion": "Composición instrumental y orquestal pura (cine, videojuegos y obras clásicas).",
-            "Rango_Tier": rango_tier
+            "Rango_Tier": rango_tier,
+            "Origen_Rango": origen_tier
         }
     elif any(k in artistas for k in excepciones_culturales_y_nostalgia):
         return {
             "Categoria_Analisis": "Excepción Cultural y Memoria Formativa",
             "Criterio_Clasificacion": "Salsa/vallenato tradicional familiar, legado de Vicente Fernández, Jennifer Peña o hip hop de infancia.",
-            "Rango_Tier": rango_tier
+            "Rango_Tier": rango_tier,
+            "Origen_Rango": origen_tier
         }
     elif any(k in artistas for k in nucleo_pop_rock_electronica):
         return {
             "Categoria_Analisis": "Núcleo Principal (Pop, Rock y Electrónica)",
             "Criterio_Clasificacion": "Cohesión melódica, rock/metal clásico y electrónica retro/melódica.",
-
-            "Rango_Tier": rango_tier
+            "Rango_Tier": rango_tier,
+            "Origen_Rango": origen_tier
         }
     else:
         return {
             "Categoria_Analisis": "Núcleo Principal (Catálogo Consolidado)",
             "Criterio_Clasificacion": "Obra validada por afinidad melódica e histórica sin presencia urbana.",
-            "Rango_Tier": rango_tier
+            "Rango_Tier": rango_tier,
+            "Origen_Rango": origen_tier
         }
 
 
@@ -635,6 +692,55 @@ def buscar_csv(ruta_sugerida: str) -> str:
 
 
 
+def consolidar_rangos_por_artista(df_analizado: pd.DataFrame) -> pd.DataFrame:
+    """Evalúa la trayectoria individual de artistas nuevos fuera de listas sin tocar el criterio manual."""
+    mapa_puntos = {"S+": 110, "S": 100, "A+": 90, "A": 80, "B": 70, "C": 55, "D": 0}
+
+    def puntos_a_tier(prom: float) -> str:
+        if prom >= 105: return "S+"
+        elif prom >= 95: return "S"
+        elif prom >= 85: return "A+"
+        elif prom >= 75: return "A"
+        elif prom >= 65: return "B"
+        elif prom > 0: return "C"
+        else: return "D"
+
+    registros_individuales = []
+    for _, fila in df_analizado.iterrows():
+        artistas_lista = [a.strip() for a in re.split(r"[,;]", str(fila.get("Artist Name(s)", ""))) if a.strip()]
+        pts = mapa_puntos.get(fila["Rango_Tier"], 55)
+        for art in artistas_lista:
+            registros_individuales.append({
+                "artista_unico": art.lower(),
+                "puntos": pts
+            })
+
+    df_ind = pd.DataFrame(registros_individuales)
+    if df_ind.empty:
+        return df_analizado
+
+    carrera_artista = (
+        df_ind.groupby("artista_unico")["puntos"]
+        .mean()
+        .apply(puntos_a_tier)
+        .to_dict()
+    )
+
+    # Candado: solo actualiza artistas nuevos evaluados automáticamente
+    for idx, fila in df_analizado.iterrows():
+        if fila["Origen_Rango"] == "Automático (Algoritmo)":
+            artistas_fila = [a.strip().lower() for a in re.split(r"[,;]", str(fila.get("Artist Name(s)", ""))) if a.strip()]
+            rangos_carrera = [carrera_artista[a] for a in artistas_fila if a in carrera_artista]
+            if rangos_carrera:
+                prom_pista = sum(mapa_puntos[r] for r in rangos_carrera) / len(rangos_carrera)
+                df_analizado.at[idx, "Rango_Tier"] = puntos_a_tier(prom_pista)
+
+    return df_analizado
+
+
+
+
+
 def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_358.csv") -> None:
     """Ejecuta el análisis exploratorio de datos (EDA) y exporta la versión depurada."""
     ruta_real = buscar_csv(ruta_csv)
@@ -645,13 +751,13 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_358.csv") -> None:
 
     print(f"[OK] Archivo cargado correctamente: {ruta_real}\n")
     df = pd.read_csv(ruta_real).drop_duplicates(subset=["Track URI"])
-    vetados_auto = obtener_artistas_vetados_auto(df)
-    resultados = df.apply(lambda f: clasificar_pista(f, vetados_auto), axis=1, result_type="expand")
+    resultados = df.apply(clasificar_pista, axis=1, result_type="expand")
 
 
-    cols_analisis = ["Categoria_Analisis", "Criterio_Clasificacion", "Rango_Tier"]
+    cols_analisis = ["Categoria_Analisis", "Criterio_Clasificacion", "Rango_Tier", "Origen_Rango"]
     df_limpio = df.drop(columns=[c for c in cols_analisis if c in df.columns])
     df_analizado = pd.concat([df_limpio, resultados], axis=1)
+    df_analizado = consolidar_rangos_por_artista(df_analizado)
 
     metricas = ["Danceability", "Energy", "Acousticness", "Instrumentalness", "Valence", "Tempo"]
     metricas_disponibles = [col for col in metricas if col in df_analizado.columns]
@@ -704,19 +810,263 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_358.csv") -> None:
     print(f"• Archivo depurado generado      : '{archivo_salida}' ({len(df_depurado)} pistas activas)")
 
     if not pistas_borradas.empty:
-        print("\n=== DETALLE DE PISTAS ELIMINADAS EN ESTA EJECUCIÓN ===")
+        print(f"\n=== CANCIONES ERRADICADAS ({len(pistas_borradas)} PISTAS) ===")
         for idx, (_, fila_b) in enumerate(pistas_borradas.iterrows(), start=1):
             cancion_b = fila_b.get("Track Name", "Desconocida")
             artista_b = fila_b.get("Artist Name(s)", "Desconocido")
-            genero_b = fila_b.get("Genres", "Sin género")
-            if pd.isna(genero_b) or str(genero_b).strip() == "":
-                genero_b = "En blanco"
-            print(f"  {idx}. {cancion_b} — {artista_b} [Géneros: {genero_b}]")
+            motivo_b = fila_b.get("Criterio_Clasificacion", "Género o artista vetado")
+            print(f"  {idx}. {cancion_b} — {artista_b} [Motivo: {motivo_b}]")
     else:
-        print("\n=== DETALLE DE PISTAS ELIMINADAS ===")
+        print("\n=== CANCIONES ERRADICADAS (0 PISTAS) ===")
         print("  • 0 pistas eliminadas. Todo tu catálogo está blindado e intacto.")
 
+
+    # <--- AQUÍ PEGAS EL REPORTE DEFINITIVO DE ARTISTAS --->
+    print("\n=== TRAYECTORIA DEFINITIVA POR ARTISTA ===")
+    df_trayectoria = df_analizado.assign(
+        Artista=df_analizado["Artist Name(s)"].astype(str).str.split(r"[,;]")
+    ).explode("Artista")
+    df_trayectoria["Artista"] = df_trayectoria["Artista"].str.strip()
+    df_trayectoria = df_trayectoria[df_trayectoria["Artista"] != ""]
+
+    df_trayectoria["_clave"] = df_trayectoria["Artista"].str.lower()
+    df_trayectoria["Rango_Tier"] = pd.Categorical(
+        df_trayectoria["Rango_Tier"], categories=orden_tiers, ordered=True
+    )
+
+    resumen_trayectoria = (
+        df_trayectoria.sort_values(["Rango_Tier", "Artista"])
+        .drop_duplicates(subset=["_clave"])
+    )
+
+ # Construir columnas de izquierda a derecha (S+ hasta D)
+    columnas_tier = {}
+    max_filas = 0
+    for tier in orden_tiers:
+        grupo = resumen_trayectoria[resumen_trayectoria["Rango_Tier"] == tier]
+        lista_celdas = [
+            f"{fila_a['Artista']} ({'Manual' if 'Manual' in fila_a['Origen_Rango'] else ('Auto' if 'Automático' in fila_a['Origen_Rango'] else 'Vetado')})"
+            for _, fila_a in grupo.iterrows()
+        ]
+        columnas_tier[f"RANGO {tier} ({len(lista_celdas)})"] = lista_celdas
+        if len(lista_celdas) > max_filas:
+            max_filas = len(lista_celdas)
+
+    # Rellenar espacios vacíos para que todas las columnas tengan el mismo alto
+    for col in columnas_tier:
+        columnas_tier[col] += [""] * (max_filas - len(columnas_tier[col]))
+
+
+    from IPython.display import display, HTML
+
+    # Colores oficiales de la columna izquierda (idénticos a tu Informe Maestro PDF)
+    estilos_badge = {
+        "S+": ("#D97706", "#FFFFFF", "Obras Maestras / Intocables", "Cúspide Compositiva y Vocal"),
+        "S":  ("#15803D", "#FFFFFF", "Arquitectas e Íconos Supremos", "Legado, Potencia y Vanguardia"),
+        "A+": ("#22C55E", "#000000", "Realeza Moderna y Clásicos", "Solidez Melódica y Virtuosismo"),
+        "A":  ("#0284C7", "#FFFFFF", "Pop Sólido, Rock y Pista", "Identidad Sonora Definida"),
+        "B":  ("#3B82F6", "#FFFFFF", "Fiesta Limpia y Nostalgia", "Energía Sin Ruido Urbano"),
+        "C":  ("#64748B", "#FFFFFF", "Excepciones Puntuales", "Aprobados por Pieza Específica"),
+        "D":  ("#DC2626", "#FFFFFF", "Erradicados / Cero Tolerancia", "Vetados o Fuera de Lista")
+    }
+
+    html = """
+    <div id="hoja-word-tier" style="background-color: #FFFFFF; color: #1E293B; font-family: Arial, Helvetica, sans-serif; padding: 28px; border: 1px solid #CBD5E1; border-radius: 6px; max-width: 980px; margin: 15px auto; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+
+        <!-- ENCABEZADO ESTILO DOCUMENTO WORD / INFORME OFICIAL -->
+        <div style="border-bottom: 3px solid #0F172A; padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <div style="font-size: 11px; color: #64748B; font-weight: bold; letter-spacing: 0.5px;">TEMPO REAL • INFORME OFICIAL DE CURADURÍA MUSICAL</div>
+                <h2 style="margin: 4px 0 0 0; font-size: 20px; color: #0F172A; font-weight: 800;">TRAYECTORIA DEFINITIVA POR ARTISTA</h2>
+            </div>
+            <div style="background-color: #0F172A; color: #F59E0B; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: bold; border: 1px solid #F59E0B;">
+                AUTO-AUDIT PURE MUSIC
+            </div>
+        </div>
+
+        <!-- BOTONES DE FILTRO POR LETRA -->
+        <div style="margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+            <span style="font-size: 12px; font-weight: bold; color: #475569; margin-right: 4px;">Filtrar por rango:</span>
+            <button onclick="filtrarFilaWord('TODOS')" style="background-color: #0F172A; color: #FFFFFF; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 12px;">
+                TODOS
+            </button>
+    """
+
+    cols_lista = list(columnas_tier.keys())
+    for idx_col, tier in enumerate(orden_tiers):
+        col_nombre = cols_lista[idx_col]
+        artistas_validos = [a for a in columnas_tier[col_nombre] if a.strip() != ""]
+        if not artistas_validos:
+            continue
+        bg, fg, _, _ = estilos_badge.get(tier, ("#334155", "#FFFFFF", "", ""))
+        html += f"""
+            <button onclick="filtrarFilaWord('{tier}')" style="background-color: {bg}; color: {fg}; border: 1px solid #1E293B; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 12px;">
+                {tier} ({len(artistas_validos)})
+            </button>
+        """
+
+    html += """
+        </div>
+
+        <!-- TABLA ESTILO TIER LIST EN HOJA EN BLANCO -->
+        <table style="border-collapse: collapse; width: 100%; font-size: 13px; text-align: left; border: 1px solid #CBD5E1;">
+            <thead>
+                <tr style="background-color: #0F172A; color: #FFFFFF;">
+                    <th style="padding: 10px; border: 1px solid #334155; width: 70px; text-align: center;">Rango</th>
+                    <th style="padding: 10px; border: 1px solid #334155; width: 220px;">Categoría / Nivel</th>
+                    <th style="padding: 10px; border: 1px solid #334155;">Artistas Evaluados (Trayectoria Definitiva)</th>
+                </tr>
+            </thead>
+            <tbody>
+    """
+
+    for idx_col, tier in enumerate(orden_tiers):
+        col_nombre = cols_lista[idx_col]
+        artistas_validos = [a for a in columnas_tier[col_nombre] if a.strip() != ""]
+        if not artistas_validos:
+            continue
+
+        bg, fg, titulo_cat, subtitulo_cat = estilos_badge.get(tier, ("#334155", "#FFFFFF", "Nivel", ""))
+        bg_fila = "#F8FAFC" if idx_col % 2 == 1 else "#FFFFFF"
+        lista_texto = ", ".join(artistas_validos)
+
+        html += f"""
+            <tr class="fila-word-tier" data-tier="{tier}" style="background-color: {bg_fila};">
+                <td style="background-color: {bg}; color: {fg}; font-size: 16px; font-weight: 800; text-align: center; vertical-align: middle; padding: 12px 8px; border: 1px solid #CBD5E1;">
+                    {tier}
+                </td>
+                <td style="padding: 10px 12px; border: 1px solid #CBD5E1; vertical-align: top;">
+                    <div style="font-weight: bold; color: #0F172A; font-size: 13px;">{titulo_cat}</div>
+                    <div style="color: #64748B; font-size: 11px; margin-top: 3px;">{subtitulo_cat}</div>
+                    <div style="color: #0284C7; font-size: 11px; font-weight: bold; margin-top: 5px;">Total: {len(artistas_validos)} artistas</div>
+                </td>
+                <td style="padding: 10px 14px; border: 1px solid #CBD5E1; color: #1E293B; line-height: 1.55; vertical-align: middle;">
+                    {lista_texto}
+                </td>
+            </tr>
+        """
+
+    html += """
+            </tbody>
+        </table>
+    </div>
+    <script>
+        function filtrarFilaWord(rango) {
+            const filas = document.querySelectorAll('#hoja-word-tier tbody tr.fila-word-tier');
+            filas.forEach(fila => {
+                if (rango === 'TODOS' || fila.getAttribute('data-tier') === rango) {
+                    fila.style.display = 'table-row';
+                } else {
+                    fila.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    """
+
+    display(HTML(html))
+
+        # Feedback cercano por cada Rango (S+ a D) + Veredicto Final Dinámico
+    print("\n" + "=" * 80)
+    print("  REVISIÓN POR RANGO Y VEREDICTO FINAL — TU MENTOR MUSICAL (TEMPO REAL)")
     print("=" * 80)
+
+    total_pistas = len(df_analizado)
+
+    for tier in ["S+", "S", "A+", "A", "B", "C", "D"]:
+        cantidad = (df_analizado["Rango_Tier"] == tier).sum()
+        porcentaje = (cantidad / total_pistas * 100) if total_pistas > 0 else 0.0
+
+        if tier == "S+":
+            comentario = (
+                f"¡Brutal! Tienes {cantidad} joyas inmortales ({porcentaje:.1f}%). Esa es la columna vertebral de pura calidad."
+                if cantidad > 0 else
+                "Ojo aquí, bro: no tienes obras maestras en S+ todavía. Métele algo de Hans Zimmer, Nintendo o Queen para darle esa cúspide."
+            )
+        elif tier == "S":
+            comentario = (
+                f"Muy sólido ({cantidad} pistas, {porcentaje:.1f}%). Aquí está la vanguardia y la potencia que le da respeto a tu lista."
+                if cantidad > 0 else
+                "Faltan íconos supremos en S. Un par de temas de Madonna, Adele o salsa brava clásica te equilibran esto de una."
+            )
+        elif tier == "A+":
+            comentario = (
+                f"Excelente base ({cantidad} pistas, {porcentaje:.1f}%). Muy buena solidez melódica y riffs clásicos sin caer en lo comercial."
+                if cantidad > 0 else
+                "Este escalón quedó vacío; podrías sumar algo de eurodance clásico, heavy metal o salsa tradicional."
+            )
+        elif tier == "A":
+            if porcentaje >= 35:
+                comentario = f"Este es el corazón de tu playlist ({cantidad} pistas, {porcentaje:.1f}%). Tienes un sonido muy bien definido y consistente."
+            elif cantidad > 0:
+                comentario = f"Buen soporte en A ({cantidad} pistas, {porcentaje:.1f}%), mantiene el ritmo sin perder identidad."
+            else:
+                comentario = "Sin temas en A por ahora; aquí es donde suele brillar el synthpop y el rock alternativo."
+        elif tier == "B":
+            if porcentaje >= 30:
+                comentario = f"Cuidado ahí, parce: tienes bastante peso en B ({cantidad} pistas, {porcentaje:.1f}%). Está bueno para fiesta limpia, pero no dejes que opaque tus rangos S y A."
+            elif cantidad > 0:
+                comentario = f"Buen toque de nostalgia y energía ligera ({cantidad} pistas, {porcentaje:.1f}%). Cumple perfecto su papel."
+            else:
+                comentario = "Cero relleno ligero en B; fuiste directo por pesos pesados en este archivo."
+        elif tier == "C":
+            comentario = (
+                f"Tienes {cantidad} excepciones puntuales ({porcentaje:.1f}%). Están ahí porque pasan raspando o por cariño, ¡pero no abuses de este nivel!"
+                if cantidad > 0 else
+                "Ni una sola excepción raspando en C. Todo lo que dejaste pasó con nota alta."
+            )
+        elif tier == "D":
+            comentario = (
+                f"¡Bien ahí! El filtro atrapó y sacó {cantidad} pistas ({porcentaje:.1f}%) de ruido comercial o urbano que no iban con tu esencia."
+                if cantidad > 0 else
+                "Impecable, bro: 0 canciones vetadas en D. Tu catálogo entró 100% limpio."
+            )
+
+        print(f"\n🎧 Rango {tier}: {comentario}")
+
+    # --- CÁLCULO AUTOMÁTICO DE NOTA Y VEREDICTO FINAL ---
+    activas_df = df_analizado[df_analizado["Rango_Tier"] != "D"]
+    total_activas = len(activas_df)
+    total_vetadas = (df_analizado["Rango_Tier"] == "D").sum()
+    elite_count = activas_df["Rango_Tier"].isin(["S+", "S", "A+"]).sum()
+    c_count = (activas_df["Rango_Tier"] == "C").sum()
+
+    if total_activas > 0:
+        prop_elite = elite_count / total_activas
+        prop_c = c_count / total_activas
+        nota = min(10.0, max(5.0, round(7.5 + (prop_elite * 3.0) - (prop_c * 2.0), 1)))
+    else:
+        nota = 0.0
+
+    print("\n" + "-" * 80)
+    print(f"🏆 VEREDICTO FINAL DEL MENTOR (Calificación del Catálogo: {nota} / 10.0)")
+    print("-" * 80)
+
+    if total_activas == 0:
+        veredicto = "Parce, este archivo estaba 100% contaminado y el filtro lo barrió entero. ¡Toca armar una playlist nueva con pura música real!"
+    elif nota >= 9.0:
+        veredicto = (
+            f"¡Obra maestra, bro! De {total_pistas} canciones, dejaste {total_activas} joyas activas con una concentración brutal en S+, S y A+ ({elite_count} temas). "
+            f"{'Se purgaron ' + str(total_vetadas) + ' pistas comerciales a tiempo. ' if total_vetadas > 0 else 'Entró 100% limpia sin una sola baja. '}"
+            "Este archivo está listo para sonar en el club TEMPO REAL con total autoridad."
+        )
+    elif nota >= 7.8:
+        veredicto = (
+            f"Muy buen trabajo, parce. Te quedaron {total_activas} canciones firmes y bien equilibradas"
+            f"{' tras sacar ' + str(total_vetadas) + ' pistas de relleno urbano/comercial.' if total_vetadas > 0 else '.'} "
+            "Tiene excelente ritmo y cero contaminación; si quieres subirla a 9.5+, métele un par más de clásicos orquestales o rock eterno en S+."
+        )
+    else:
+        veredicto = (
+            f"Pasó la prueba, hermano ({total_activas} pistas limpias), pero quedó bastante cargada hacia rangos medios (B y C). "
+            "Mi consejo de profesor y amigo: recorta un poco las excepciones de C y súbele el nivel con más leyendas de S y A+."
+        )
+
+    print(f"💬 \"{veredicto}\"")
+    print("=" * 80)
+
+
+    print("\n" + "=" * 80)
 
 
 if __name__ == "__main__":
