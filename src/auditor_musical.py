@@ -24,20 +24,20 @@ def obtener_artistas_vetados_auto(df: pd.DataFrame) -> set:
     """Detecta automáticamente cualquier artista asociado a géneros o álbumes odiados en todo el CSV."""
     generos_y_palabras_odiadas = [
         "reggaeton", "regueton", "reguetón", "urbano", "bachata", "guaracha",
-        "champeta", "trap", "trap soul", "dembow", "merengue", "corridos",
+        "champeta", "trap", "trap soul", "dembow", "merengue", "corridos", "chicha",
         "música popular", "musica popular", "ranchera", "mariachi", "banda",
         "despecho", "cantina", "k-pop", "korean pop", "boy band", "teen pop",
-        "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
+        "post-teen pop", "canadian pop", "latin pop", "pop reggaeton", "electrocumbia",
         "hyperpop", "bubblegum", "perreo", "bellakeo", "tumbado", "bélico",
         "belico", "malianteo", "cumbia villera", "exotica", "exótica", "vallenato",
         "vallenato moderno", "nueva ola", "balada", "ballad", "latin ballad",
         "balada romántica", "romantic", "cortavenas", "plancha", "música de plancha",
-        "música campesina", "bolero moderno", "old school reggaeton", "hip hop",
+        "música campesina", "bolero moderno", "old school reggaeton", "hip hop", "cumbia",
         # Veto automático de cualquier rap/hip hop externo
         "hip hop", "hip-hop", "rap", "drill", "phonk", "boom bap", "grime",
         "hip hop latino", "reggae en español", "urbano latino", "hip hop mexicano",
         "house latino","techengue","tech house", "tribal house", "rkt", "turreo",
-        "trap argentino",
+        "trap argentino"
     ]
     artistas_detectados = set()
 
@@ -103,11 +103,14 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         return "A"
     if "vicente fernández" in artistas:
         return "A"
-
+    if "miway" in artistas:
+        return "C"
 
 
     # Erradicación inmediata cuando el género en Spotify es una sola palabra: "merengue" o "bachata"
-    if generos.strip() in ["merengue", "bachata", "exótica", "guaracha", "trap", "hip hop", "champeta", "mariachi", "corridos bélicos", "corrido""ranchera", "mariachi", "música popular", "música campesina"]:
+    if generos.strip() in ["merengue", "bachata", "exótica", "guaracha", "trap", "hip hop",
+                           "champeta", "corridos bélicos", "corrido", "ranchera", "mariachi",
+                           "música popular", "música campesina", "cumbia", "electrocumbia", "chicha"]:
         return "D"
 
 
@@ -157,7 +160,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "wilfrido vargas", "fernando villalona", "kinito méndez", "kinito mendez",
         "rikarena", "oro sólido", "oro solido", "proyecto uno", "ilegales",
         "fulanito", "sandy & papo", "miriam cruz", "milly quezada", "la makina",
-        "el sentir de la bachata", "merengue de amor", "fanny lu",
+        "el sentir de la bachata", "merengue de amor", "fanny lu", "arce cumbia", "victor benachí",
         # Corridos Bélicos, Tumbados, Banda & Norteño Moderno
         "peso pluma", "natanael cano", "fuerza regida", "junior h", "eslabon armado",
         "grupo frontera", "carin león", "carin leon", "christian nodal",
@@ -172,7 +175,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "young f", "bazurto all stars", "charles king", "louis towers",
         "el sayayin", "el afinaito", "papo man", "koffe el kafetero",
         "yeison jiménez", "yeison jimenez", "darío gómez", "dario gomez",
-        "charrito negro", "jessi uribe", "paola jara", "pipe bueno",
+        "charrito negro", "jessi uribe", "paola jara", "pipe bueno", "dj jailton",
         "luis alberto posada", "johnny rivera", "jhonny rivera", "alzate",
         "francy", "arelys henao", "marbelle", "giovanny ayala", "uriel henao",
         "el andariego", "hernán gómez", "hernan gomez", "luisito muñoz",
@@ -389,7 +392,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
       # Baladas melosas / románticas comerciales
       "balada", "ballad", "latin ballad", "balada romántica", "romantic",
       "cortavenas", "plancha", "música de plancha", "bolero moderno",
-      "música campesina",
+      "música campesina", "chicha",
       # Reguetón, Old School Reggaeton, Urbano y Trap
       "merengue", "bachata", "reggaeton", "regueton", "reguetón", "urbano",
       "old school reggaeton", "perreo", "bellakeo", "tumbado", "vallenato",
@@ -397,7 +400,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
       "guaracha", "champeta", "trap", "trap soul", "latin trap", "cumbia villera",
       "música popular", "musica popular", "despecho", "cantina", "mariachi", "banda",
       "corridos", "ranchera", "vallenato moderno", "nueva ola", "exotica", "exótica",
-      "rkt", "turreo", "trap argentino",
+      "rkt", "turreo", "trap argentino", "cumbia", "electrocumbia",
       # Pop plástico, adolescente y comercial
       "k-pop", "korean pop", "boy band", "girl group", "teen pop",
       "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
