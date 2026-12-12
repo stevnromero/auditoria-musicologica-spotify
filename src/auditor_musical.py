@@ -141,7 +141,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "trebol clan", "hector el father", "héctor el father", "tito el bambino",
         "magnate y valentino", "rkm & ken-y", "rakim y ken-y", "mishelle master boys",
         "blessd", "ryan castro", "kris r", "pirlo", "dfzm", "westcol", "de la rose",
-        "beéle", "beele", "kapo", "boza", "danny ocean", "micro tdh",
+        "beéle", "beele", "kapo", "boza", "danny ocean", "micro tdh", "jiggy drama",
         "mau y ricky", "evaluna", "greeicy", "rafael pina", "lobo", "eddie o. cruz",
         "kenny vazquez","mike bahía", "mike bahia", "llane", "chocquibtown",
         "goyo", "tostao", "slow mike", "syko", "ñejo", "nejo", "dalmata",
@@ -1136,7 +1136,7 @@ def evaluar_mensaje(texto: str) -> str:
         "yeison jimenez", "dario gomez", "jessi uribe", "paola jara", "pipe bueno",
         "justin bieber", "justin timberlake", "one direction", "nicki minaj", "cardi b",
         "silvestre dangond", "carlos vives", "camilo", "sebastian yatra", "morat",
-        "chino & nacho", "kerli", "fools garden", "taio cruz", "psy"
+        "chino & nacho", "kerli", "fools garden", "taio cruz", "psy", "jiggy drama"
     ]
     detectados = [p for p in palabras_prohibidas if p in txt]
     if detectados:
