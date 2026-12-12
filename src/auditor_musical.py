@@ -285,7 +285,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "edgar joel", "ray de la paz", "alfredo linares", "tnt band",
         "sexteto juventud", "charanga america", "wayne gorbea",
         "original de manzanillo", "los satélites", "los satelites",
-        "los jovenes del hierro", "cheo andujar"
+        "los jovenes del hierro", "cheo andujar", "avenged sevenfold", "cyndi lauper"
     ]
 
 
@@ -616,7 +616,8 @@ def clasificar_pista(fila: pd.Series) -> dict:
         "capital cities", "rick astley", "jason mraz", "jessie j", "dan balan",
         "usher", "pitbull", "neon trees", "scooter", "lmfao", "skrillex",
         "gym class heroes", "judas priest", "patrice rushen", "paramore",
-        "the white stripes", "4 non blondes", "prince", "kid cudi", "ratatat"
+        "the white stripes", "4 non blondes", "prince", "kid cudi", "ratatat",
+        "avenged sevenfold", "cyndi lauper"
     ]
 
     resultado_tier = asignar_tier(fila)
