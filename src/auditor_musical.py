@@ -168,7 +168,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "frank reyes", "antony santos", "luis vargas", "raulin rodriguez",
         "zacarias ferreira", "joe veras", "hector acosta", "el torito",
         "toby love", "xtreme", "leslie grace", "dani j", "grupo extra",
-        "kewin cosmos", "pinto picasso", "elvis martinez",
+        "kewin cosmos", "pinto picasso", "elvis martinez", "ricky martin",
         "omega el fuerte", "ala jaza", "sujeto oro 24", "tulile",
         "amara la negra", "silvio mora", "los hermanos rosario", "elvis crespo",
         "olga tañón", "olga tanon", "eddy herrera", "sergio vargas",
@@ -253,7 +253,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "guns n' roses", "the rolling stones", "nirvana", "evanescence",
         "system of a down", "coldplay", "radiohead", "david bowie", "bob marley",
         "robert miles", "atb", "darude", "gigi d'agostino", "moby",
-        "sidewalks and skeletons", "oscar d'león", "oscar d'leon",
+        "sidewalks and skeletons", "oscar d'león", "oscar d'leon", "cyndi lauper"
         "la dimensión latina", "fruko", "tito puente", "frankie ruiz",
         "tito nieves", "eddie santiago", "gilberto santa rosa", "ismael rivera",
         "cheo feliciano", "mon rivera", "adalberto santiago", "la-33"
@@ -285,7 +285,7 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
         "edgar joel", "ray de la paz", "alfredo linares", "tnt band",
         "sexteto juventud", "charanga america", "wayne gorbea",
         "original de manzanillo", "los satélites", "los satelites",
-        "los jovenes del hierro", "cheo andujar", "avenged sevenfold", "cyndi lauper"
+        "los jovenes del hierro", "cheo andujar", "avenged sevenfold"
     ]
 
 
