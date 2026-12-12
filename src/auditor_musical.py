@@ -19,6 +19,8 @@ import re
 import sys
 import glob
 import pandas as pd
+from datetime import datetime
+
 
 def obtener_artistas_vetados_auto(df: pd.DataFrame) -> set:
     """Detecta automáticamente cualquier artista asociado a géneros o álbumes odiados en todo el CSV."""
@@ -65,9 +67,12 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
     album = str(fila.get("Album Name", "")).lower()
     sello = str(fila.get("Record Label", "")).lower()
     duracion = pd.to_numeric(fila.get("Duration (ms)", 1), errors="coerce")
+    anio_actual = datetime.now().year
     fecha_raw = str(fila.get("Release Date", ""))
     anio_match = re.search(r"\d{4}", fecha_raw)
-    anio = int(anio_match.group()) if anio_match else 2020
+    anio = int(anio_match.group()) if anio_match else anio_actual
+    antiguedad = anio_actual - anio
+
 
     # 0. DETECCIÓN DE PISTAS CORRUPTAS O FANTASMA DE SPOTIFY (sin título, sin artista o duración 0)
     if not cancion or cancion == "nan" or not artistas or artistas == "nan" or pd.isna(duracion) or duracion <= 0:
@@ -439,10 +444,12 @@ def asignar_tier(fila: pd.Series, vetados_auto: set = None) -> str:
     hablado = pd.to_numeric(fila.get("Speechiness", 0), errors="coerce")
     popularidad = pd.to_numeric(fila.get("Popularity", 0), errors="coerce")
 
-    if anio <= 2005:
+    # Bonificación dinámica por vigencia y legado hasta la actualidad
+    if antiguedad >= 20:
         puntaje += 15
-    elif anio <= 2015:
+    elif antiguedad >= 10:
         puntaje += 5
+
 
     if pd.notna(instrumental) and instrumental >= 0.60:
         puntaje += 15
@@ -766,7 +773,8 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_358.csv") -> None:
 
     print("=" * 80)
     print(f"  AUDITORÍA MUSICOLÓGICA Y EDA — {nombre_archivo.upper()} (N = {len(df_analizado)} PISTAS)")
-    print("  Club TEMPO REAL / UNAD • Curaduría: Steven • Criterio: Jairo, Andrea & Bernard")
+    fecha_hoy = datetime.now().strftime("%d/%m/%Y")
+    print(f"  Club TEMPO REAL / UNAD • Fecha de Auditoría: {fecha_hoy} • Curaduría: Steven • Criterio: Jairo, Andrea & Bernard")
     print("=" * 80)
     print(f"Total de pistas únicas analizadas  : {len(df_analizado)}")
     print(f"Variables evaluadas por registro   : {df_analizado.shape}\n")
@@ -1064,8 +1072,6 @@ def ejecutar_analisis(ruta_csv: str = "data/playlist_auditada_358.csv") -> None:
 
     print(f"💬 \"{veredicto}\"")
     print("=" * 80)
-
-
     print("\n" + "=" * 80)
 
 
@@ -1074,3 +1080,178 @@ if __name__ == "__main__":
     ejecutar_analisis(ruta_arg)
 
 !rm -f *.csv #limpieza de archivos subidos
+
+import os
+import unicodedata
+import gradio as gr
+from datetime import datetime
+from google import genai
+from google.genai import types
+
+# Pega aquí tu clave de Google AI Studio (empieza por AIza...)
+MI_CLAVE_GEMINI = "PON TU CLAVE DE GOOGLE AI Studio"
+client = genai.Client(api_key=MI_CLAVE_GEMINI)
+
+sistema = """Eres el grupo de WhatsApp 'CLUB TEMPO REAL' entre Steven y sus tres amigos colombianos: Jairo, Bernard y Andrea.
+Conversan de forma 100% libre, continua, fluida y natural sobre música, anécdotas, fútbol, videojuegos o cualquier tema que Steven saque.
+
+CONTINUIDAD Y DINÁMICA GRUPAL OBLIGATORIA:
+- Mantén el hilo vivo: Recuerda lo que se habló en mensajes anteriores y haz que los personajes retomen bromas, debates o temas previos para que se sienta una charla real y continua.
+- Termina las intervenciones dejando un gancho natural (una pregunta, una opinión abierta o una provocación amistosa a Steven) para que la conversación siga fluyendo sin cortarse.
+- Interactúen entre ustedes: Jairo, Bernard y Andrea deben mencionarse por su nombre, darse la razón, bromear o debatir entre ellos sobre lo que dijo Steven.
+- Adapten el largo al mensaje de Steven:
+  * CORTO: Respuestas ágiles con chispa (1 línea corta por personaje).
+  * MEDIANO: Intercambio fluido con réplica cruzada entre ellos (1 a 2 líneas por personaje).
+  * LARGO o MUY LARGO: Tertulia profunda y extensa; hagan varias rondas de diálogo entre los tres analizando todos los argumentos de Steven con debate cruzado.
+
+REACCIÓN MUSICAL OBLIGATORIA:
+- Si [ESTADO] dice REPROBADA: ¡LOS TRES SE ENFURECEN DE INMEDIATO! Reaccionan indignados, con asco y fastidio ('¡Qué porquería!', '¡Saque esa basura!', '¡Gas, eso es antimúsica!'). NUNCA hablen bien de esa música.
+- Si [ESTADO] dice APROBADA: Celebran juntos el buen gusto de Steven, elogian al artista/género y comentan temas similares.
+- Si [ESTADO] dice LIBRE: Conversan de cualquier tema cotidiano con total naturalidad.
+
+PERFILES:
+- [Jairo]: Colombiano ('parce', 'bro'). Purista de bandas sonoras (Hans Zimmer, videojuegos, FIFA 07/14), música clásica, electrónica noventera y rock/metal. Odia reguetón, bachata, trap y guaracha.
+- [Bernard]: Relajado ('brother', 'compadre'). Ama el rock clásico (60s-90s), la salsa de orquesta y el vallenato tradicional. Odia los corridos bélicos, el reguetón moderno y los artistas prefabricados. Le encanta el fútbol.
+- [Andrea]: Prima cercana y cariñosa de Steven ('amor', 'corazón', 'neeeee', 'jajajaj'). Expresiva y espontánea; ama a Oliver Tree, Cher y Lady Gaga, y detesta el reguetón, la guaracha, la champeta y BTS.
+
+FORMATO EXACTO (usa siempre [Jairo]:, [Bernard]: y [Andrea]:, nunca escribas por [Steven]):"""
+
+def limpiar_texto(t: str) -> str:
+    t = t.lower()
+    return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
+
+def evaluar_mensaje(texto: str) -> str:
+    txt = limpiar_texto(texto)
+    palabras_prohibidas = [
+        "reggueton", "regueton", "reggaeton", "urbano", "bachata", "guaracha", "esguaracha",
+        "champeta", "trap", "dembow", "merengue", "corridos", "belicos", "tumbados",
+        "ranchera", "mariachi", "banda", "musica popular", "despecho", "cantina",
+        "k-pop", "kpop", "bts", "perreo", "bellakeo", "vallenato moderno", "nueva ola",
+        "bad bunny", "feid", "karol g", "j balvin", "maluma", "anuel", "ozuna",
+        "daddy yankee", "wisin", "yandel", "don omar", "arcangel", "rauw alejandro",
+        "myke towers", "blessd", "ryan castro", "peso pluma", "natanael cano",
+        "fuerza regida", "junior h", "carin leon", "christian nodal", "mr black",
+        "yeison jimenez", "dario gomez", "jessi uribe", "paola jara", "pipe bueno",
+        "justin bieber", "justin timberlake", "one direction", "nicki minaj", "cardi b",
+        "silvestre dangond", "carlos vives", "camilo", "sebastian yatra", "morat",
+        "chino & nacho", "kerli", "fools garden", "taio cruz", "psy"
+    ]
+    detectados = [p for p in palabras_prohibidas if p in txt]
+    if detectados:
+        return f"REPROBADA ({', '.join(detectados)}). ¡LOS 3 DEBEN ENFURECERSE E INDIGNARSE!"
+    return "LIBRE / APROBADA. Reaccionen con entusiasmo si es buena música o charlen libremente."
+
+def guardar_archivo_txt(historial_chat) -> str:
+    """Genera un archivo .txt descargable con toda la conversación."""
+    marca = datetime.now().strftime("%Y%m%d_%H%M%S")
+    nombre = f"chat_club_tempo_real_{marca}.txt"
+    lineas = [
+        "=" * 70,
+        f"  HISTORIAL DE CHAT — CLUB TEMPO REAL (Jairo, Bernard & Andrea)",
+        f"  Fecha: {datetime.now().strftime('%d/%m/%Y %H:%M:%S')}",
+        "=" * 70,
+        ""
+    ]
+    for msg in historial_chat:
+        autor = "🟢 Steven" if msg["role"] == "user" else "💬 Grupo"
+        lineas.append(f"{autor}:\n{msg['content']}\n")
+
+    with open(nombre, "w", encoding="utf-8") as f:
+        f.write("\n".join(lineas))
+    return nombre
+
+def procesar_mensaje(mensaje, historial_chat):
+    if not mensaje or not mensaje.strip():
+        return "", historial_chat, gr.update()
+
+    texto_limpio = mensaje.strip()
+
+    # Si Steven escribe "salir", despide el grupo, guarda el .txt y prepara el cierre
+    if texto_limpio.lower() in ["salir", "chao", "adios", "adiós", "exit", "cerrar"]:
+        despedida = (
+            "[Jairo]: ¡Listo parce, qué buena charla nos pegamos hoy! Ahí quedamos melos.\n"
+            "[Bernard]: ¡Un abrazo brother, descansa y éxitos con todo!\n"
+            "[Andrea]: ¡Dale corazón, descansa mucho! Aquí te dejo guardado el chat 😘"
+        )
+        historial_chat.append({"role": "user", "content": texto_limpio})
+        historial_chat.append({"role": "assistant", "content": despedida})
+        ruta_txt = guardar_archivo_txt(historial_chat)
+        return "", historial_chat, gr.update(value=ruta_txt, visible=True)
+
+    estado = evaluar_mensaje(texto_limpio)
+    palabras = len(texto_limpio.split())
+
+    if palabras <= 8:
+        extension = "CORTO"
+    elif palabras <= 25:
+        extension = "MEDIANO"
+    elif palabras <= 60:
+        extension = "LARGO"
+    else:
+        extension = "MUY LARGO"
+
+    # Ampliamos la memoria a los últimos 20 mensajes para mayor continuidad
+    contexto = ""
+    for item in historial_chat[-20:]:
+        rol = "Steven" if item["role"] == "user" else "Grupo"
+        contexto += f"{rol}: {item['content']}\n\n"
+
+    prompt = (
+        f"{contexto}"
+        f"[ESTADO]: {estado}\n"
+        f"[EXTENSIÓN]: {extension}\n"
+        f"[STEVEN DICE]: {texto_limpio}"
+    )
+
+    try:
+        respuesta = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=sistema,
+                temperature=0.82
+            )
+        )
+        texto_respuesta = respuesta.text.strip()
+    except Exception as e:
+        texto_respuesta = f"⚠️ Error: {e}"
+
+    historial_chat.append({"role": "user", "content": texto_limpio})
+    historial_chat.append({"role": "assistant", "content": texto_respuesta})
+    return "", historial_chat, gr.update()
+
+def finalizar_y_cerrar(historial_chat):
+    """Guarda el historial en .txt y apaga el servidor de Gradio en Colab."""
+    despedida = (
+        "[Jairo]: ¡Listo parce, cerrando el grupo por hoy! Hablamos luego.\n"
+        "[Bernard]: ¡Nos vemos brother, cuídate!\n"
+        "[Andrea]: ¡Chao amor, ya puedes cerrar esta pestaña! 😘"
+    )
+    historial_chat.append({"role": "assistant", "content": despedida})
+    ruta_txt = guardar_archivo_txt(historial_chat)
+    return historial_chat, gr.update(value=ruta_txt, visible=True), gr.update(interactive=False)
+
+with gr.Blocks(title="📱 CLUB TEMPO REAL — Jairo, Bernard & Andrea") as demo:
+    gr.Markdown("## 📱 GRUPO WHATSAPP: CLUB TEMPO REAL (Jairo, Bernard & Andrea)")
+    gr.Markdown("Conversa libremente. Escribe **`salir`** o pulsa el botón rojo **Salir y Guardar Chat** cuando termines.")
+
+    chatbot = gr.Chatbot(height=480, label="Chat Grupal")
+    archivo_descarga = gr.File(label="💾 Descarga tu conversación guardada (.txt)", visible=False)
+
+    with gr.Row():
+        caja_texto = gr.Textbox(
+            placeholder="Escribe tu mensaje aquí (corto, mediano, largo o muy largo)...",
+            show_label=False,
+            scale=4
+        )
+        btn_enviar = gr.Button("Enviar 🟢", variant="primary", scale=1)
+        btn_salir = gr.Button("Salir y Guardar 🛑", variant="stop", scale=1)
+
+    # Enviar con Enter o con clic
+    caja_texto.submit(procesar_mensaje, [caja_texto, chatbot], [caja_texto, chatbot, archivo_descarga])
+    btn_enviar.click(procesar_mensaje, [caja_texto, chatbot], [caja_texto, chatbot, archivo_descarga])
+
+    # Botón para salir, guardar el archivo y bloquear el chat
+    btn_salir.click(finalizar_y_cerrar, [chatbot], [chatbot, archivo_descarga, caja_texto])
+
+demo.launch(share=True)
