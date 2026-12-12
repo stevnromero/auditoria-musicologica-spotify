@@ -1080,7 +1080,7 @@ if __name__ == "__main__":
     ejecutar_analisis(ruta_arg)
 
 !rm -f *.csv #limpieza de archivos subidos
-#!pip install -q -U google-genai gradio // Instalacion de Genai API 
+#!pip install -q -U google-genai gradio // Instalacion de Genai API
 
 import os
 import unicodedata
