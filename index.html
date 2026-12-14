@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎂 Regalo Navidad • Consola Oficial Auto-DJ — Club TEMPO REAL</title>
+    <title>🎄 Feliz Navidad • Consola Oficial Auto-DJ — Club TEMPO REAL</title>
     <script src="https://cloudflare.com"></script>
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -58,11 +58,7 @@
         .eq-bar:nth-child(4) { animation-delay: 0.1s; }
     </style>
 </head>
-
-
-
-
-  <body>
+<body>
 <div class="container">
     <div class="banner">
         <div style="color:#ffd700; font-size:12px; font-weight:bold; letter-spacing:1.5px;">🎄 ¡FELIZ NAVIDAD! • EDICIÓN ESPECIAL DE REGALO CLUB TEMPO REAL 🎅🎧</div>
@@ -70,7 +66,9 @@
         <div style="color:#80deea; font-size:13px;">Música real aprobada por consenso • Cero ruido comercial • 100% Permanente en GitHub Pages</div>
     </div>
 
-    <div class="grid-filtros">
+
+
+	    <div class="grid-filtros">
         <div class="card-panel">
             <label>⚡ Modo de Transmisión</label>
             <div class="radio-group" id="modo_grupo">
@@ -105,9 +103,7 @@
 
     <div id="tarjeta_artista"></div>
 
-
-
-      <div class="fila-reproduccion">
+    <div class="fila-reproduccion">
         <select id="cancion_dd" onchange="construirReproductor()"></select>
         <button class="btn-rand" id="btn_aleatoria_3d" onclick="cancionAleatoria()">🎲 Siguiente Aleatoria</button>
         <button class="btn-reparar" onclick="repararCancion()">🔧 Reparar Enlace</button>
@@ -117,11 +113,7 @@
     <div id="estado_curaduria" style="margin-bottom:10px;"></div>
     <div id="visor_reproductor"></div>
 
-
-
-
-
-      <details class="curaduria">
+    <details class="curaduria">
         <summary>➕ Curar Catálogo: Seleccionar y Añadir Música (Aprobar Géneros Adorados / Reprobar Detestados)</summary>
         <p style="font-size:13px; color:#80deea; margin:10px 0;">
             Añade nuevas joyas al catálogo. El motor musicológico <b>aprobará</b> los géneros que adoramos y <b>reprobará (vetará)</b> automáticamente cualquier género o artista detestado.
@@ -166,12 +158,8 @@
 
 
 
-
-
-    <script>
+	<script>
     let dfRep = [];
-    let cacheCuradoJson = {};
-    let cacheVideosYt = {};
     let cacheFotos = {};
     let cacheLyrics = {};
     let modoActual = "audio";
@@ -215,18 +203,11 @@
     }
 
     function guardarEstadoLocal() {
-        try {
-            localStorage.setItem("club_tempo_real_df", JSON.stringify(dfRep));
-        } catch (e) {}
+        try { localStorage.setItem("club_tempo_real_json_v1", JSON.stringify(dfRep)); } catch (e) {}
     }
 
     async function cargarDatosIniciales() {
-        try {
-            const resJson = await fetch("playlist_curada.json");
-            if (resJson.ok) cacheCuradoJson = await resJson.json();
-        } catch (e) {}
-
-        const guardado = localStorage.getItem("club_tempo_real_df");
+        const guardado = localStorage.getItem("club_tempo_real_json_v1");
         if (guardado) {
             try {
                 const parsed = JSON.parse(guardado);
@@ -238,44 +219,45 @@
             } catch (e) {}
         }
 
-        Papa.parse("playlist_depurada_unad.csv", {
-            download: true,
-            header: true,
-            skipEmptyLines: true,
-            complete: function(results) {
-                dfRep = results.data.map((row, idx) => ({
-                    ...row,
+        try {
+            const resp = await fetch("playlist_aprobada.json");
+            if (resp.ok) {
+                const data = await resp.json();
+                const lista = data.pistas || (Array.isArray(data) ? data : []);
+                dfRep = lista.map((p, idx) => ({
                     _id: idx,
-                    Rango_Tier: row["Rango_Tier"] || "A",
-                    Track_ID: extraerTrackId(row["Track URI"])
+                    titulo: p.titulo || p["Track Name"] || "Sin título",
+                    artista: p.artista || p["Artist Name(s)"] || "Desconocido",
+                    genero: p.genero || p["Genres"] || "",
+                    rango_tier: p.rango_tier || p["Rango_Tier"] || "A",
+                    track_id: extraerTrackId(p.spotify_uri || p["Track URI"]),
+                    yt_audio: Array.isArray(p.youtube_audio_ids) ? p.youtube_audio_ids : [],
+                    yt_video: Array.isArray(p.youtube_video_ids) ? p.youtube_video_ids : []
                 }));
                 inicializarInterfaz();
-            },
-            error: function() {
-                dfRep = [{
-                    _id: 0,
-                    "Track Name": "Bohemian Rhapsody",
-                    "Artist Name(s)": "Queen",
-                    "Album Name": "A Night at the Opera",
-                    "Genres": "classic rock, rock",
-                    "Rango_Tier": "S+",
-                    "Track_ID": "4u7EnebtmKWzUH433cf5Qv"
-                }];
-                inicializarInterfaz();
+                return;
             }
-        });
+        } catch (e) {}
+
+        dfRep = [{
+            _id: 0,
+            titulo: "Bohemian Rhapsody",
+            artista: "Queen",
+            genero: "classic rock, rock",
+            rango_tier: "S+",
+            track_id: "4u7EnebtmKWzUH433cf5Qv",
+            yt_audio: ["fJ9rUzIMcZQ"],
+            yt_video: ["fJ9rUzIMcZQ"]
+        }];
+        inicializarInterfaz();
     }
 
-
-
-
-
-          function actualizarSelectorArtistas() {
+    function actualizarSelectorArtistas() {
         const sel = document.getElementById("artista_dd");
         const actual = sel.value;
         const setArt = new Set();
-        dfRep.filter(r => r.Rango_Tier !== "D").forEach(r => {
-            String(r["Artist Name(s)"] || "").split(";").forEach(a => {
+        dfRep.filter(r => r.rango_tier !== "D").forEach(r => {
+            String(r.artista || "").split(";").forEach(a => {
                 if (a.trim()) setArt.add(a.trim());
             });
         });
@@ -290,12 +272,12 @@
         const busq = document.getElementById("busqueda_tb").value.trim().toLowerCase();
 
         return dfRep.filter(r => {
-            if (r.Rango_Tier === "D") return false;
-            if (rango !== "TODOS" && r.Rango_Tier !== rango) return false;
-            if (artista !== "TODOS" && !String(r["Artist Name(s)"] || "").toLowerCase().includes(artista.toLowerCase())) return false;
+            if (r.rango_tier === "D") return false;
+            if (rango !== "TODOS" && r.rango_tier !== rango) return false;
+            if (artista !== "TODOS" && !String(r.artista || "").toLowerCase().includes(artista.toLowerCase())) return false;
             if (busq) {
-                const t = String(r["Track Name"] || "").toLowerCase();
-                const a = String(r["Artist Name(s)"] || "").toLowerCase();
+                const t = String(r.titulo || "").toLowerCase();
+                const a = String(r.artista || "").toLowerCase();
                 if (!t.includes(busq) && !a.includes(busq)) return false;
             }
             return true;
@@ -306,7 +288,7 @@
         const lista = obtenerFiltradas();
         const sel = document.getElementById("cancion_dd");
         sel.innerHTML = lista.map(r =>
-            `<option value="${r._id}">[${r.Rango_Tier}] ${r["Track Name"]} — ${r["Artist Name(s)"]}</option>`
+            `<option value="${r._id}">[${r.rango_tier}] ${r.titulo} — ${r.artista}</option>`
         ).join("");
         if (reproducir) construirReproductor();
     }
@@ -322,7 +304,7 @@
     async function actualizarFichaArtista() {
         const artista = document.getElementById("artista_dd").value;
         const box = document.getElementById("tarjeta_artista");
-        const activas = dfRep.filter(r => r.Rango_Tier !== "D");
+        const activas = dfRep.filter(r => r.rango_tier !== "D");
 
         if (!artista || artista === "TODOS") {
             box.innerHTML = `
@@ -336,15 +318,17 @@
             return;
         }
 
-        const sub = activas.filter(r => String(r["Artist Name(s)"] || "").toLowerCase().includes(artista.toLowerCase()));
-        const rangos = [...new Set(sub.map(r => r.Rango_Tier))].sort().join(", ");
-        const generos = sub.length ? String(sub[0]["Genres"] || "Curaduría Club") : "Curaduría Club";
+        const sub = activas.filter(r => String(r.artista || "").toLowerCase().includes(artista.toLowerCase()));
+        const rangos = [...new Set(sub.map(r => r.rango_tier))].sort().join(", ");
+        const generos = sub.length ? String(sub[0].genero || "Curaduría Club") : "Curaduría Club";
         const artLimpio = artista.split(";")[0].split(",")[0].trim();
 
         let foto = cacheFotos[artLimpio] || "";
         if (!foto && !(artLimpio in cacheFotos)) {
             try {
-                const resp = await fetch(`https://deezer.com{encodeURIComponent(artLimpio)}&limit=1`);
+                const s = String.fromCharCode(47);
+                const dom = "api" + "." + "deezer" + "." + "com";
+                const resp = await fetch(`https:${s}${s}${dom}${s}search${s}artist?q=${encodeURIComponent(artLimpio)}&limit=1`);
                 const data = await resp.json();
                 foto = (data.data && data.data[0] && data.data[0].picture_medium) ? data.data[0].picture_medium : "";
                 cacheFotos[artLimpio] = foto;
@@ -366,14 +350,18 @@
         </div>`;
     }
 
-    function alCambiarArtista() {
+
+
+
+
+		    function alCambiarArtista() {
         const artista = document.getElementById("artista_dd").value;
         const rangoSel = document.getElementById("rango_dd");
         if (artista === "TODOS") {
             rangoSel.value = "S+";
         } else {
-            const sub = dfRep.filter(r => r.Rango_Tier !== "D" && String(r["Artist Name(s)"] || "").toLowerCase().includes(artista.toLowerCase()));
-            const tiers = [...new Set(sub.map(r => r.Rango_Tier))];
+            const sub = dfRep.filter(r => r.rango_tier !== "D" && String(r.artista || "").toLowerCase().includes(artista.toLowerCase()));
+            const tiers = [...new Set(sub.map(r => r.rango_tier))];
             rangoSel.value = tiers.length === 1 ? tiers[0] : "TODOS";
         }
         actualizarFichaArtista();
@@ -412,12 +400,13 @@
 
         dfRep.push({
             _id: nuevoId,
-            "Track Name": c,
-            "Artist Name(s)": a,
-            "Album Name": "Regalo Especial Navidad",
-            "Genres": g,
-            "Rango_Tier": t,
-            "Track_ID": extraerTrackId(sp)
+            titulo: c,
+            artista: a,
+            genero: g,
+            rango_tier: t,
+            track_id: extraerTrackId(sp),
+            yt_audio: [],
+            yt_video: []
         });
         guardarEstadoLocal();
 
@@ -434,7 +423,7 @@
         box.innerHTML = `
         <div style="background:rgba(0,255,163,0.12); border:1px solid #00ffa3; color:#00ffa3; padding:12px; border-radius:10px;">
             <strong>🎄 ¡PISTA APROBADA Y AÑADIDA AL CATÁLOGO! (${sello})</strong><br>
-            <span style="font-size:13px; color:#e0f7fa;">Se agregó <b>${c} — ${a}</b> en <b>Rango ${t}</b> (${g}). Ya está sonando en el reproductor.</span>
+            <span style="font-size:13px; color:#e0f7fa;">Se agregó <b>${c} — ${a}</b> en <b>Rango ${t}</b> (${g}). Ya está lista en el reproductor.</span>
         </div>`;
 
         document.getElementById("in_cancion").value = "";
@@ -448,12 +437,12 @@
         const fila = dfRep.find(r => r._id === idx);
         if (!fila) return;
 
-        fila.Rango_Tier = "D";
+        fila.rango_tier = "D";
         guardarEstadoLocal();
 
         document.getElementById("estado_curaduria").innerHTML = `
         <div style="background:rgba(255,42,109,0.15); border:1px solid #ff2a6d; color:#ff8fa3; padding:10px 14px; border-radius:10px;">
-            🚫 <b>Pista Reprobada (Rango D):</b> <i>${fila["Track Name"]} — ${fila["Artist Name(s)"]}</i> fue purgada del catálogo activo.
+            🚫 <b>Pista Reprobada (Rango D):</b> <i>${fila.titulo} — ${fila.artista}</i> fue purgada del catálogo activo.
         </div>`;
 
         actualizarSelectorArtistas();
@@ -461,23 +450,16 @@
         cancionAleatoria();
     }
 
-
-
-
-
-
-
-	
-
-
     async function obtenerLetra(artista, cancion) {
-        const artP = artista.split(";")[0].split(",")[0].trim();
-        const canLimpia = cancion.replace(/\(.*?\)|\[.*?\]|- .*?remaster.*/gi, "").trim() || cancion;
+        const artP = String(artista).split(";")[0].split(",")[0].trim();
+        const canLimpia = String(cancion).replace(/\(.*?\)|\[.*?\]|- .*?remaster.*/gi, "").trim() || cancion;
         const clave = `${artP}_${canLimpia}`.toLowerCase();
         if (cacheLyrics[clave]) return cacheLyrics[clave];
 
         try {
-            const url = `https://lrclib.net{encodeURIComponent(artP)}&track_name=${encodeURIComponent(canLimpia)}`;
+            const s = String.fromCharCode(47);
+            const dom = "lrclib" + "." + "net";
+            const url = `https:${s}${s}${dom}${s}api${s}get?artist_name=${encodeURIComponent(artP)}&track_name=${encodeURIComponent(canLimpia)}`;
             const resp = await fetch(url);
             if (resp.ok) {
                 const data = await resp.json();
@@ -491,69 +473,20 @@
         return cacheLyrics[clave];
     }
 
-    async function buscarIdDirectoYt(consulta) {
-        const barra = String.fromCharCode(47);
-        const domYt = "www" + "." + "youtube" + "." + "com";
-        const target = `https:${barra}${barra}${domYt}${barra}results?search_query=${encodeURIComponent(consulta)}`;
-        const proxies = [
-            `https://allorigins.win{encodeURIComponent(target)}`,
-            `https://corsproxy.io{encodeURIComponent(target)}`
-        ];
-
-        for (const pUrl of proxies) {
-            try {
-                const resp = await fetch(pUrl);
-                if (!resp.ok) continue;
-                const html = await resp.text();
-                const matches = [...html.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)].map(m => m[1]);
-                const unicos = [...new Set(matches)];
-                if (unicos.length) return unicos;
-            } catch (e) {}
-        }
-        return [];
-    }
-
-    async function obtenerVideosYt(artista, cancion, esAudio) {
-        const clave = `${artista}_${cancion}_${esAudio}`;
-        if (cacheVideosYt[clave]) return cacheVideosYt[clave];
-
-        if (cacheCuradoJson[clave]) {
-            const ids = String(cacheCuradoJson[clave]).split(",").map(v => v.trim()).filter(v => /^[A-Za-z0-9_-]{11}$/.test(v));
-            if (ids.length) {
-                cacheVideosYt[clave] = ids.slice(0, 4).join(",");
-                return cacheVideosYt[clave];
-            }
-        }
-
-        const artP = artista.split(";")[0].split(",")[0].trim();
-        const canLimpia = cancion.replace(/\(.*?\)|\[.*?\]|- .*?remaster.*/gi, "").trim() || cancion;
-        const query = `${artP} ${canLimpia} ${esAudio ? "official audio" : "official music video"}`;
-
-        const vids = await buscarIdDirectoYt(query);
-        if (vids.length) {
-            cacheVideosYt[clave] = vids.slice(0, 4).join(",");
-            return cacheVideosYt[clave];
-        }
-        return "";
-    }
-
-    async function repararCancion() {
+    function repararCancion() {
         const idx = parseInt(document.getElementById("cancion_dd").value);
         const fila = dfRep.find(r => r._id === idx);
         if (!fila) return;
 
-        const artista = String(fila["Artist Name(s)"] || "");
-        const cancion = String(fila["Track Name"] || "");
-        delete cacheVideosYt[`${artista}_${cancion}_true`];
-        delete cacheVideosYt[`${artista}_${cancion}_false`];
-
-        const artP = artista.split(";")[0].split(",")[0].trim();
-        const vids = await buscarIdDirectoYt(`${artP} "${cancion}" lyrics`);
-        const alt = vids.length > 1 ? vids.slice(1, 5) : vids;
-        if (alt.length) {
-            cacheVideosYt[`${artista}_${cancion}_true`] = alt.join(",");
-            cacheVideosYt[`${artista}_${cancion}_false`] = alt.join(",");
+        if (fila.yt_audio.length > 1) {
+            const primero = fila.yt_audio.shift();
+            fila.yt_audio.push(primero);
         }
+        if (fila.yt_video.length > 1) {
+            const primeroV = fila.yt_video.shift();
+            fila.yt_video.push(primeroV);
+        }
+        guardarEstadoLocal();
         construirReproductor();
     }
 
@@ -561,9 +494,7 @@
 
 
 
-
-
-          function cambiarModo(nuevoModo, el) {
+		    function cambiarModo(nuevoModo, el) {
         modoActual = nuevoModo;
         document.querySelectorAll(".radio-btn").forEach(b => b.classList.remove("active"));
         el.classList.add("active");
@@ -580,18 +511,18 @@
             return;
         }
 
-        const cancion = String(fila["Track Name"] || "");
-        const artista = String(fila["Artist Name(s)"] || "");
-        const rango = String(fila.Rango_Tier || "N/A");
-        const album = String(fila["Album Name"] || "");
-        const generos = String(fila["Genres"] || "");
-        const trackId = String(fila.Track_ID || "");
+        const slash = String.fromCharCode(47);
+        const domSp = "open" + "." + "spotify" + "." + "com";
+        const domYt = "www" + "." + "youtube" + "." + "com";
 
-        const urlSp = trackId
-            ? `https://spotify.com{trackId}`
-            : `https://spotify.com{encodeURIComponent(artista + " " + cancion)}`;
+        const urlSp = fila.track_id
+            ? `https:${slash}${slash}${domSp}${slash}track${slash}${fila.track_id}`
+            : `https:${slash}${slash}${domSp}${slash}search${slash}${encodeURIComponent(fila.artista + " " + fila.titulo)}`;
 
-        const letra = await obtenerLetra(artista, cancion);
+        const qYt = encodeURIComponent(`${fila.artista.split(";")[0]} ${fila.titulo} ${modoActual === "audio" ? "official audio" : "official video"}`);
+        const urlYtBusq = `https:${slash}${slash}${domYt}${slash}results?search_query=${qYt}`;
+
+        const letra = await obtenerLetra(fila.artista, fila.titulo);
         const bloqueLyrics = `
         <details style="margin-top:14px; background:#050a14; border:1px solid rgba(0,240,255,0.25); border-radius:10px; padding:10px 14px;">
             <summary style="cursor:pointer; color:#00f0ff; font-weight:bold; font-size:13px;">📜 Ver Letra / Lyrics Oficial</summary>
@@ -604,10 +535,10 @@
         <div style="background:#091322; border:1px solid #00ffa3; border-radius:12px; padding:16px; color:#e0f7fa;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                 <div>
-                    <span style="background:#00ffa3; color:#050a14; font-weight:bold; padding:3px 8px; border-radius:4px; font-size:12px; margin-right:8px;">RANGO ${rango}</span>
-                    <strong style="font-size:16px; color:#fff;">${cancion}</strong>
-                    <div style="color:#80deea; font-size:13px; margin-top:4px;">🎤 ${artista} &nbsp;•&nbsp; 💿 ${album}</div>
-                    <div style="color:#b388ff; font-size:11px; margin-top:2px;">🏷️ ${generos}</div>
+                    <span style="background:#00ffa3; color:#050a14; font-weight:bold; padding:3px 8px; border-radius:4px; font-size:12px; margin-right:8px;">RANGO ${fila.rango_tier}</span>
+                    <strong style="font-size:16px; color:#fff;">${fila.titulo}</strong>
+                    <div style="color:#80deea; font-size:13px; margin-top:4px;">🎤 ${fila.artista}</div>
+                    <div style="color:#b388ff; font-size:11px; margin-top:2px;">🏷️ ${fila.genero || "Curaduría Club"}</div>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px;">
                     <span style="background:rgba(0,255,163,0.15); border:1px solid #00ffa3; color:#00ffa3; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold;">🔄 AUTO-DJ ALEATORIO</span>
@@ -615,17 +546,15 @@
                 </div>
             </div>`;
 
-
-
-
-
-
-
-              if (modoActual === "audio") {
-            visor.innerHTML = header + `<div style="color:#00f0ff; margin-top:12px;">⏳ Buscando máster de estudio oficial...</div></div>`;
-            const vidAudio = await obtenerVideosYt(artista, cancion, true);
+        if (modoActual === "audio") {
+            const listaAudio = (fila.yt_audio && fila.yt_audio.length) ? fila.yt_audio : fila.yt_video;
+            const vidAudio = (listaAudio || []).join(",");
             if (!vidAudio) {
-                visor.innerHTML = header + `<div style="color:#ff8c00; margin-top:10px;">⚠️ Audio oficial no disponible. Pulsa 'Reparar Enlace'.</div>` + bloqueLyrics + `</div>`;
+                visor.innerHTML = header + `
+                <div style="margin-top:12px; background:#060d1a; border:1px solid rgba(0,240,255,0.35); border-radius:12px; padding:14px;">
+                    <div style="color:#80deea; font-size:13px; margin-bottom:10px;">🎚️ Esta pista fue añadida manualmente sin ID precargado.</div>
+                    <a href="${urlYtBusq}" target="_blank" style="display:inline-block; background:linear-gradient(135deg,#00f0ff,#00ffa3); color:#050a14; padding:8px 14px; border-radius:10px; text-decoration:none; font-weight:800; font-size:12px;">▶ Escuchar en YouTube</a>
+                </div>` + bloqueLyrics + `</div>`;
                 return;
             }
             visor.innerHTML = header + `
@@ -656,18 +585,22 @@
                 </div>
             </div>` + bloqueLyrics + `</div>`;
         } else if (modoActual === "spotify") {
-            if (!trackId) {
+            if (!fila.track_id) {
                 visor.innerHTML = header + `<div style="color:#ff8c00; margin-top:10px;">⚠️ Pista añadida sin URI de Spotify. Usa 'Audio' o 'Video'.</div>` + bloqueLyrics + `</div>`;
                 return;
             }
             visor.innerHTML = header + `
-            <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
+            <div id="sp_embed_slot" data-uri="spotify:track:${fila.track_id}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
             <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 Inicia sesión en Spotify en tu navegador para reproducción completa.</div>` + bloqueLyrics + `</div>`;
         } else {
-            visor.innerHTML = header + `<div style="color:#00f0ff; margin-top:12px;">⏳ Buscando videoclip oficial...</div></div>`;
-            const vidOficial = await obtenerVideosYt(artista, cancion, false);
+            const listaVideo = (fila.yt_video && fila.yt_video.length) ? fila.yt_video : fila.yt_audio;
+            const vidOficial = (listaVideo || []).join(",");
             if (!vidOficial) {
-                visor.innerHTML = header + `<div style="color:#ff8c00; margin-top:10px;">⚠️ Videoclip oficial no disponible. Pulsa 'Reparar Enlace'.</div>` + bloqueLyrics + `</div>`;
+                visor.innerHTML = header + `
+                <div style="margin-top:12px; background:#060d1a; border:1px solid rgba(0,240,255,0.35); border-radius:12px; padding:14px;">
+                    <div style="color:#80deea; font-size:13px; margin-bottom:10px;">🎬 Esta pista fue añadida manualmente sin ID de video precargado.</div>
+                    <a href="${urlYtBusq}" target="_blank" style="display:inline-block; background:linear-gradient(135deg,#00f0ff,#00ffa3); color:#050a14; padding:8px 14px; border-radius:10px; text-decoration:none; font-weight:800; font-size:12px;">▶ Ver Video en YouTube</a>
+                </div>` + bloqueLyrics + `</div>`;
                 return;
             }
             visor.innerHTML = header + `<div style="margin-top:12px; border-radius:10px; overflow:hidden;"><div id="yt_media_slot" data-vid="${vidOficial}" data-mode="video"></div></div>` + bloqueLyrics + `</div>`;
@@ -678,22 +611,24 @@
 
 
 
-
-        function inicializarInterfaz() {
+		    function inicializarInterfaz() {
         actualizarSelectorArtistas();
         actualizarFichaArtista();
         filtrarCanciones(true);
     }
 
     (function() {
+        const slash = String.fromCharCode(47);
+        const dot = String.fromCharCode(46);
+
         const s = document.createElement("script");
-        s.src = "https://spotify.com";
+        s.src = "https:" + slash + slash + "open" + dot + "spotify" + dot + "com" + slash + "embed" + slash + "iframe-api" + slash + "v1";
         s.async = true;
         document.body.appendChild(s);
         window.onSpotifyIframeApiReady = function(IFrameAPI) { window.SpotifyAPI = IFrameAPI; };
 
         const y = document.createElement("script");
-        y.src = "https://youtube.com";
+        y.src = "https:" + slash + slash + "www" + dot + "youtube" + dot + "com" + slash + "iframe_api";
         document.head.appendChild(y);
 
         function fmt(sec) {
@@ -703,7 +638,17 @@
         }
 
         let currentUri = null, yaSaltoSp = false;
-        let currentYtKey = null, ytPlayer = null, listaVids = [], idxVid = 0;
+        let currentYtKey = null, ytPlayer = null, listaVids = [], idxVid = 0, timerArranque = null;
+
+        function probarSiguiente() {
+            idxVid++;
+            if (idxVid < listaVids.length && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+                try {
+                    ytPlayer.loadVideoById(listaVids[idxVid]);
+                    ytPlayer.playVideo();
+                } catch (e) {}
+            }
+        }
 
         setInterval(function() {
             const spSlot = document.getElementById("sp_embed_slot");
@@ -717,7 +662,7 @@
                         document.getElementById("sp_target"),
                         { uri: uri, width: "100%", height: "152", theme: "0" },
                         function(ctrl) {
-                            ctrl.play();
+                            try { ctrl.play(); } catch (e) {}
                             ctrl.addListener("playback_update", function(e) {
                                 if (e && e.data && e.data.duration > 0 && e.data.position >= (e.data.duration - 1200) && !yaSaltoSp) {
                                     yaSaltoSp = true;
@@ -734,12 +679,13 @@
                 const rawVid = ytSlot.getAttribute("data-vid");
                 const modeTag = ytSlot.getAttribute("data-mode") || "video";
                 const ytKey = rawVid + "_" + modeTag;
-                const hasIframe = ytSlot.tagName === "IFRAME" || ytSlot.querySelector("iframe");
 
-                if (rawVid && (ytKey !== currentYtKey || !hasIframe)) {
+                if (rawVid && ytKey !== currentYtKey) {
                     currentYtKey = ytKey;
-                    listaVids = rawVid.split(",").filter(Boolean);
+                    listaVids = rawVid.split(",").map(v => v.trim()).filter(Boolean);
                     idxVid = 0;
+
+                    if (timerArranque) clearTimeout(timerArranque);
                     if (ytPlayer && typeof ytPlayer.destroy === "function") {
                         try { ytPlayer.destroy(); } catch (e) {}
                     }
@@ -747,17 +693,21 @@
                         height: modeTag === "audio" ? "200" : "390",
                         width: modeTag === "audio" ? "200" : "100%",
                         videoId: listaVids[0],
-                        playerVars: { autoplay: 1, controls: 1, rel: 0, fs: 1, origin: window.location.origin },
+                        playerVars: { autoplay: 1, controls: 1, rel: 0, fs: 1, playsinline: 1 },
                         events: {
-                            onReady: function(e) { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); },
-                            onError: function() {
-                                idxVid++;
-                                if (idxVid < listaVids.length) {
-                                    ytPlayer.loadVideoById(listaVids[idxVid]);
-                                    ytPlayer.playVideo();
-                                }
+                            onReady: function(e) {
+                                try { e.target.setVolume(100); e.target.playVideo(); } catch (err) {}
+                                timerArranque = setTimeout(function() {
+                                    try {
+                                        if (ytPlayer && typeof ytPlayer.getPlayerState === "function" && ytPlayer.getPlayerState() !== 1) {
+                                            probarSiguiente();
+                                        }
+                                    } catch (err) {}
+                                }, 5000);
                             },
+                            onError: function() { probarSiguiente(); },
                             onStateChange: function(e) {
+                                if (e.data === 1 && timerArranque) clearTimeout(timerArranque);
                                 const ip = document.getElementById("vec_play");
                                 const ipa = document.getElementById("vec_pause");
                                 const bars = document.querySelectorAll(".eq-bar");
@@ -782,12 +732,12 @@
                     if (timeTxt) timeTxt.textContent = fmt(c) + " / " + fmt(d);
                 }
             }
-        }, 350);
+        }, 400);
 
         document.addEventListener("click", function(e) {
             if (e.target.closest("#vec_btn_toggle") && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
                 if (ytPlayer.getPlayerState() === 1) ytPlayer.pauseVideo();
-                else { ytPlayer.unMute(); ytPlayer.setVolume(100); ytPlayer.playVideo(); }
+                else { try { ytPlayer.unMute(); ytPlayer.setVolume(100); } catch (err) {} ytPlayer.playVideo(); }
             }
             const track = e.target.closest("#vec_track");
             if (track && ytPlayer && typeof ytPlayer.getDuration === "function") {
@@ -802,3 +752,4 @@
 </script>
 </body>
 </html>
+
