@@ -467,46 +467,8 @@
 
 
 
-          async function obtenerVideosYt(artista, cancion, esAudio) {
-        const clave = `${artista}_${cancion}_${esAudio}`;
-        if (cacheVideosYt[clave]) return cacheVideosYt[clave];
+	
 
-        if (cacheCuradoJson[clave]) {
-            const ids = String(cacheCuradoJson[clave]).split(",").map(v => v.trim()).filter(v => /^[A-Za-z0-9_-]{11}$/.test(v));
-            if (ids.length) {
-                cacheVideosYt[clave] = ids.slice(0, 4).join(",");
-                return cacheVideosYt[clave];
-            }
-        }
-
-        const artP = artista.split(";")[0].split(",")[0].trim();
-        const canLimpia = cancion.replace(/\(.*?\)|\[.*?\]|- .*?remaster.*/gi, "").trim() || cancion;
-        const query = `${artP} ${canLimpia} ${esAudio ? "official audio" : "official music video"}`;
-
-        const instancias = [
-            "https://kavin.rocks",
-            "https://adminforge.de",
-            "https://piped.yt"
-        ];
-
-        for (const base of instancias) {
-            try {
-                const resp = await fetch(`${base}/search?q=${encodeURIComponent(query)}&filter=videos`);
-                if (!resp.ok) continue;
-                const data = await resp.json();
-                const items = data.items || [];
-                const vids = items
-                    .map(it => (it.url || "").split("v=")[1])
-                    .filter(id => id && /^[A-Za-z0-9_-]{11}$/.test(id))
-                    .slice(0, 4);
-                if (vids.length) {
-                    cacheVideosYt[clave] = vids.join(",");
-                    return cacheVideosYt[clave];
-                }
-            } catch (e) {}
-        }
-        return "";
-    }
 
     async function obtenerLetra(artista, cancion) {
         const artP = artista.split(";")[0].split(",")[0].trim();
@@ -678,7 +640,7 @@
 
 
 
-          function inicializarInterfaz() {
+        function inicializarInterfaz() {
         actualizarSelectorArtistas();
         actualizarFichaArtista();
         filtrarCanciones(true);
@@ -801,4 +763,3 @@
 </script>
 </body>
 </html>
-
