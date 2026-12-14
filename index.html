@@ -51,6 +51,7 @@
     #reproducciones{display:none}#reproducciones.visible{display:block}
     video,audio{width:100%;margin:.6rem 0 1rem;border-radius:10px;border:1px solid var(--border);background:#000}
     iframe#previewFrame{width:100%;height:140px;border:1px solid var(--border);border-radius:10px;background:#05070d;margin-top:.6rem}
+    iframe#spotifyFrame{width:100%;height:152px;border:none;border-radius:12px;background:#000;margin-top:.6rem}
     ul.lista-repro{list-style:none;padding:0;margin:0}
     ul.lista-repro li{padding:9px 12px;margin:5px 0;background:rgba(15,23,42,.6);border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.8rem;gap:.5rem}
     ul.lista-repro button{background:var(--gold);color:#000;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-weight:800}
@@ -63,7 +64,7 @@
       <div>
         <div class="brand">// TEMPO REAL · UNAD · AUDITORÍA MUSICOLÓGICA</div>
         <h1>🎄 Regalo de Navidad</h1>
-        <p class="sub">Aprobación / reprobación de géneros → reproducción MP3 + MP4</p>
+        <p class="sub">Aprobación / reprobación de géneros → reproducción MP3 + MP4 + Spotify 30s</p>
       </div>
       <div class="status-chip">SYSTEM ONLINE</div>
     </header>
@@ -114,12 +115,15 @@
       <audio id="audio" controls preload="metadata"></audio>
       <ul class="lista-repro" id="listaRepro"></ul>
       <iframe id="previewFrame" title="Vista previa"></iframe>
-      <h3 style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);margin:1.2rem 0 .2rem;">🟢 SPOTIFY</h3>
-      <div class="placeholder-spotify"><strong>// Standby</strong> — Requiere Premium + OAuth. Módulo inactivo por ser app gratuita.</div>
+      <h3 style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);margin:1.2rem 0 .2rem;">🟢 SPOTIFY (vista previa 30s)</h3>
+      <iframe id="spotifyFrame"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy" title="Spotify preview"></iframe>
     </section>
   </div>
 
   <script>
+    /* ================= 1. LISTAS DEL NOTEBOOK ================= */
     const GENEROS_ODIADOS = ["reggaeton","regueton","reguetón","urbano","bachata","guaracha","champeta","trap","dembow","merengue","corridos","chicha","música popular","musica popular","ranchera","mariachi","banda","despecho","cantina","k-pop","korean pop","boy band","teen pop","latin pop","pop reggaeton","electrocumbia","hyperpop","bubblegum","perreo","bellakeo","tumbado","bélico","belico","malianteo","cumbia villera","exotica","exótica","vallenato","vallenato moderno","nueva ola","balada","ballad","balada romántica","romantic","cortavenas","plancha","bolero moderno","old school reggaeton","hip hop","cumbia","hip-hop","rap","drill","phonk","boom bap","grime","hip hop latino","urbano latino","hip hop mexicano","house latino","techengue","tech house","tribal house","rkt","turreo","trap argentino"];
     const CONTAMINACION = ["feid","karol g","bad bunny","j balvin","maluma","anuel aa","ozuna","daddy yankee","wisin","yandel","don omar","nicky jam","tego calderón","arcángel","arcangel","farruko","rauw alejandro","myke towers","jhayco","jhay cortez","sech","dalex","manuel turizo","camilo","sebastián yatra","piso 21","cnco","bizarrap","duki","maria becerra","emilia mernes","tini stoessel","quevedo","rosalía","rosalia","c. tangana","plan b","chencho corleone","ñengo flow","nengo flow","cosculluela","natti natasha","becky g","anitta","young miko","eladio carrión","noriel","darell","el alfa","tokischa","chimbala","bulin 47","kiko el crazy","yailin","mozart la para","haraca kiko","faraón love shady","fumaratto","marcela reyes","juan magán","gente de zona","yilberking","victor cardenas","romeo santos","aventura","prince royce","juan luis guerra","frank reyes","antony santos","hector acosta","el torito","toby love","xtreme","grupo extra","ricky martin","omega el fuerte","ala jaza","elvis crespo","olga tañón","olga tanon","eddy herrera","sergio vargas","wilfrido vargas","fernando villalona","kinito méndez","oro sólido","proyecto uno","fanny lu","peso pluma","natanael cano","fuerza regida","junior h","eslabon armado","grupo frontera","carin león","christian nodal","luis r conriquez","tito double p","chino pacas","xavi","marca mp","grupo firme","la arrolladora","calibre 50","gerardo ortiz","julión álvarez","edén muñoz","intocable","grupo pesado","diego herrera","joss favela","regulo caro","el komander","mr. black","kevin florez","twister el rey","young f","bazurto all stars","charles king","el sayayin","papo man","yeison jiménez","yeison jimenez","darío gómez","charrito negro","jessi uribe","paola jara","pipe bueno","luis alberto posada","johnny rivera","jhonny rivera","arelys henao","marbelle","giovanny ayala","el andariego","hernán gómez","andrés cepeda","andres cepeda","mariachi","justin bieber","justin timberlake","bts","one direction","blackpink","twice","stray kids","exo","seventeen","newjeans","aespa","enhypen","ateez","red velvet","itzy","got7","monsta x","bigbang","2ne1","harry styles","camila cabello","olivia rodrigo","billie eilish","meghan trainor","megan thee stallion","doja cat","ice spice","lil nas x","6ix9ine","lil pump","xxxtentacion","juice wrld","lil uzi vert","travis scott","nicki minaj","cardi b","young thug","gunna","lil baby","kodak black","tyga","french montana","dj khaled","bad gyal","iggy azalea","peter manjarres","martin elias","silvestre dangond","churo diaz","mono zabaleta","luifer cuello","cayito dangond","orlando liñan","ana del castillo","diego daza","carlos vives","fonseca","bacilos","morat","juan palau"];
     const S_PLUS = ["kondo","kenji yamamoto","super mario 64","gmb sound team","rozen","pontus hultgren","sezon","gaming world","hans zimmer","john williams","beethoven","vivaldi","bach","wagner","tchaikovsky","michael jackson","whitney houston","queen","linkin park","led zeppelin","pink floyd","the beatles","john lennon","daft punk","stardust","thomas bangalter","tiësto","héctor lavoe","hector lavoe","willie colón","willie colon","el gran combo","grupo niche","joe arroyo","celia cruz","rubén blades","ruben blades","richie ray","bobby cruz"];
@@ -129,6 +133,7 @@
     const B_LIST = ["4 non blondes","zarcort","itowngameplay","jamie lynn spears","drake bell","will smith","pharrell williams","post malone","teddybears","ava max","katy perry","ed sheeran","maroon 5","backstreet boys","*nsync","new kids on the block","spice girls","black eyed peas","usher","clean bandit","robbie williams","savage garden","vanessa carlton","daniel powter","john newman","jason mraz","kesha","jessie j","tom odell","lewis capaldi","lorde","rockwell","rick astley","sabrina","september","saint motel","the strumbellas","bebe rexha","taylor swift","miley cyrus","carly rae jepsen","zara larsson","ellie goulding","aleks syntek","carlos baute","belinda","jesse & joy","axel","cabas","manuel medrano","carla morrison","magic!","enrique iglesias","nickelback","3 doors down","hoobastank","sum 41","skillet","the rasmus","joan jett","foreigner","air supply","europe","survivor","poison","chuck berry","vilma palma","los abuelos de la nada","opus","house of pain","mc hammer","macklemore","canserbero","chris brown","robin schulz","kygo","don diablo","duck sauce","edward maya","o-zone","vengaboys","haddaway","dr. alban","scooter","modern talking","baltimora","whigfield","scatman john","junior senior","dan balan","white town","egzod","vanze","009 sound system","royal gigolos","jorge celedón","felipe peláez","los embajadores vallenatos","los 50 de joselito","los tupamaros","orquesta aragón","willie gonzález","viti ruiz","tony vega","nelson y sus estrellas","hernán rojas","los warahuaco","la gran banda caleña","lucho y rafa","leonel ospina","jose muñoz","joaquin bedoya","las chicas del can","jennifer peña","sabrina carpenter","sonny & cher","cascada","kelly rowland","tove lo","drake","laura pausini","natalie imbruglia","the primitives","b.j. thomas","teriyaki boyz","ludacris","sammy adams","djo","chad kroeger","wiz khalifa","alan walker","vitamin c","seal","nelly","jennifer lopez","pitbull","akon","travie mccoy","b.o.b","jordin sparks"];
     const C_LIST = ["flo rida","sean paul","lmfao","jason derulo","charlie puth","shawn mendes","selena gomez","naughty boy","iyaz","gym class heroes","robin thicke","24kgoldn","kina","powfu","sombr","ravyn lenae","oliver tree","imagine dragons","crazy town","lifehouse","new radicals","spin doctors","the outfield","richard marx","living colour","cheap trick","pilot","remy zero","arrows to athens","crooked stilo","the chainsmokers","alok","felix jaehn","seeb","bingo players","tony igy","yolanda be cool","jack ü","skrillex","david may","janji","miway","kanye west","kaleth morales"];
 
+    /* ================= 2. UTILIDADES ================= */
     const $ = (id) => document.getElementById(id);
     let pistas = [], filtroActual = "TODOS", mediaAudio = {}, mediaVideo = [];
 
@@ -148,15 +153,19 @@
 
     function normalizar(obj){
       const g=k=>obj[k]??obj[k.toLowerCase()]??"";
-      return{artistas:String(g("Artist Name(s)")||g("artista")||g("artist")||"").trim(),
+      return{
+        artistas:String(g("Artist Name(s)")||g("artista")||g("artist")||"").trim(),
         cancion:String(g("Track Name")||g("cancion")||g("track")||"").trim(),
         generos:String(g("Genres")||g("generos")||g("genre")||"").trim(),
         album:String(g("Album Name")||g("album")||"").trim(),
         sello:String(g("Record Label")||g("sello")||"").trim(),
         duracion:Number(g("Duration (ms)")||g("duracion")||1)||0,
-        tierCSV:String(g("Rango_Tier")||g("tier")||"").trim().toUpperCase()};
+        tierCSV:String(g("Rango_Tier")||g("tier")||"").trim().toUpperCase(),
+        uri:String(g("Track URI")||g("spotify")||g("uri")||"").trim()
+      };
     }
 
+    /* ================= 3. AUDITORÍA ================= */
     function auditar(p){
       const a=p.artistas.toLowerCase(),c=p.cancion.toLowerCase(),g=p.generos.toLowerCase(),al=p.album.toLowerCase(),s=p.sello.toLowerCase();
       if(!c||c==="nan"||!a||a==="nan"||p.duracion<=0)return{estado:"REPROBADA",motivo:"Pista corrupta / sin metadatos",tier:"D"};
@@ -188,13 +197,28 @@
       return{estado:"APROBADA",motivo:"Sin vetos detectados",tier:p.tierCSV||"C"};
     }
 
+    /* ================= 4. MEDIA ================= */
     function claves(p){const a=slug(p.artistas),c=slug(p.cancion);return[`${a}__${c}`,`${a}_${c}`,`${a}-${c}`,`${c}`,`${c}__${a}`,`${c}_${a}`];}
     function urlAudio(p){for(const k of claves(p))if(mediaAudio[k])return mediaAudio[k];return`audio/${slug(p.artistas)}__${slug(p.cancion)}.mp3`;}
     function urlVideo(i=0){return mediaVideo.length?mediaVideo[Math.min(i,mediaVideo.length-1)]:"video/video1.mp4";}
 
+    function cargarSpotify(p){
+      const fr=$("spotifyFrame");if(!fr)return;
+      const uri=p.uri||"";
+      const m=String(uri).match(/([a-zA-Z0-9]{22})/);
+      if(!m){
+        fr.removeAttribute("src");
+        fr.srcdoc=`<body style="margin:0;background:#05070d;color:#94a3b8;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;font-size:.75rem;text-align:center;padding:1rem;">// Sin Track URI de Spotify para esta pista.</body>`;
+        return;
+      }
+      fr.srcdoc="";
+      fr.src=`https://open.spotify.com/embed/track/${m[1]}?utm_source=generator&theme=0`;
+    }
+
     function badge(t){const c=t==="S+"?"tier-Splus":t==="S"?"tier-S":t==="A+"?"tier-Aplus":t==="A"?"tier-A":t==="B"?"tier-B":t==="C"?"tier-C":"tier-D";return`<span class="tier-badge ${c}">${t||"—"}</span>`;}
     const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+    /* ================= 5. RENDER ================= */
     function render(){
       const f=filtroActual==="TODOS"?pistas:pistas.filter(p=>filtroActual==="APROBADAS"?p.estado==="APROBADA":p.estado==="REPROBADA");
       $("numTotal").textContent=pistas.length;
@@ -209,17 +233,25 @@
     function renderLista(arr){
       const ul=$("listaRepro");if(!ul)return;
       if(!arr.length){ul.innerHTML=`<li style="justify-content:center;color:var(--muted);">// Sin pistas aprobadas</li>`;return;}
-      ul.innerHTML=arr.map(p=>`<li><span>${badge(p.tier)} ${esc(p.artistas)} — ${esc(p.cancion)}</span><button data-src="${urlAudio(p)}" data-t="${esc(p.artistas+" — "+p.cancion)}">▶</button></li>`).join("");
-      ul.querySelectorAll("button[data-src]").forEach(b=>b.onclick=()=>{
+      ul.innerHTML=arr.map((p,idx)=>`
+        <li>
+          <span>${badge(p.tier)} ${esc(p.artistas)} — ${esc(p.cancion)}</span>
+          <button data-idx="${idx}" data-src="${urlAudio(p)}" data-t="${esc(p.artistas+" — "+p.cancion)}">▶</button>
+        </li>`).join("");
+      ul.querySelectorAll("button[data-idx]").forEach(b=>b.onclick=()=>{
+        const p=arr[Number(b.dataset.idx)];
         const a=$("audio");a.src=b.dataset.src;a.play().catch(()=>{});
-        const fr=$("previewFrame");if(fr)fr.srcdoc=`<!DOCTYPE html><html><body style="margin:0;background:#05070d;color:#e2e8f0;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;"><h3 style="color:#22d3ee;font-size:.8rem;">${b.dataset.t}</h3><audio controls autoplay src="${b.dataset.src}" style="width:92%;"></audio></body></html>`;
+        const fr=$("previewFrame");
+        if(fr)fr.srcdoc=`<!DOCTYPE html><html><body style="margin:0;background:#05070d;color:#e2e8f0;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;"><h3 style="color:#22d3ee;font-size:.8rem;">${b.dataset.t}</h3><audio controls autoplay src="${b.dataset.src}" style="width:92%;"></audio></body></html>`;
+        cargarSpotify(p);
       });
     }
 
+    /* ================= 6. CARGA ================= */
     function cargar(datos){
       pistas=datos.map(d=>{const p=normalizar(d);return{...p,...auditar(p),_raw:d};});
       pistas.forEach(p=>{const r=p._raw||{};const au=r.audio||r.mp3||r.archivo_audio||"";if(au)mediaAudio[slug(p.artistas)+"__"+slug(p.cancion)]=au;const v=r.video||r.mp4||"";if(v&&!mediaVideo.includes(v))mediaVideo.push(v);});
-      const vd=$("video");const src=urlVideo();vd.querySelector("source").src=src;vd.load();
+      const vd=$("video");const src=urlVideo();const s=vd.querySelector("source");if(s)s.src=src;vd.load();
       render();$("reproducciones").classList.add("visible");
     }
 
@@ -233,15 +265,17 @@
       r.readAsText(file,"UTF-8");
     }
 
+    /* ================= 7. EVENTOS ================= */
     $("dropzone").onclick=()=>$("fileInput").click();
     $("dropzone").ondragover=e=>{e.preventDefault();$("dropzone").classList.add("dragover");};
     $("dropzone").ondragleave=()=>$("dropzone").classList.remove("dragover");
     $("dropzone").ondrop=e=>{e.preventDefault();$("dropzone").classList.remove("dragover");if(e.dataTransfer.files.length)procesar(e.dataTransfer.files[0]);};
     $("fileInput").onchange=e=>{if(e.target.files.length)procesar(e.target.files[0]);};
     $("filtros").onclick=e=>{const b=e.target.closest("button[data-filtro]");if(!b)return;document.querySelectorAll("#filtros button").forEach(x=>x.classList.remove("activo"));b.classList.add("activo");filtroActual=b.dataset.filtro;render();};
-    $("btnExportar").onclick=()=>{if(!pistas.length)return alert("No hay pistas");const o={generado:new Date().toISOString(),total:pistas.length,aprobadas:pistas.filter(p=>p.estado==="APROBADA").length,reprobadas:pistas.filter(p=>p.estado==="REPROBADA").length,pistas:pistas.map(p=>({artista:p.artistas,cancion:p.cancion,generos:p.generos,tier:p.tier,estado:p.estado,motivo:p.motivo,audio:urlAudio(p)}))};const blob=new Blob([JSON.stringify(o,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="auditoria_resultado.json";a.click();};
+    $("btnExportar").onclick=()=>{if(!pistas.length)return alert("No hay pistas");const o={generado:new Date().toISOString(),total:pistas.length,aprobadas:pistas.filter(p=>p.estado==="APROBADA").length,reprobadas:pistas.filter(p=>p.estado==="REPROBADA").length,pistas:pistas.map(p=>({artista:p.artistas,cancion:p.cancion,generos:p.generos,tier:p.tier,estado:p.estado,motivo:p.motivo,audio:urlAudio(p),spotify:p.uri}))};const blob=new Blob([JSON.stringify(o,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="auditoria_resultado.json";a.click();};
     $("btnLimpiar").onclick=()=>{pistas=[];filtroActual="TODOS";$("nombreArchivo").textContent="";document.querySelectorAll("#filtros button").forEach(x=>x.classList.remove("activo"));document.querySelector("#filtros button[data-filtro='TODOS']").classList.add("activo");render();$("reproducciones").classList.remove("visible");};
 
+    /* ================= 8. AUTO-CARGA ================= */
     (async()=>{
       try{const r=await fetch("media_manifest.json",{cache:"no-store"});if(r.ok){const j=await r.json();if(j.audios)Object.entries(j.audios).forEach(([k,v])=>mediaAudio[slug(k)]=v);if(j.videos)mediaVideo=j.videos;}}catch(e){}
       for(const u of ["playlist_curada.json","playlist_depurada_unad.csv"]){
