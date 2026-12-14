@@ -501,6 +501,34 @@
         construirReproductor();
     }
 
+
+		    async function buscarIdsEnVivo(artista, cancion, esAudio) {
+        const artP = String(artista).split(";")[0].split(",")[0].trim();
+        const canLimpia = String(cancion).replace(/\(.*?\)|\[.*?\]|- .*?remaster.*/gi, "").trim() || cancion;
+        const q = `${artP} ${canLimpia} ${esAudio ? "official audio" : "official music video"}`;
+
+        const slash = String.fromCharCode(47);
+        const dot = String.fromCharCode(46);
+        const target = `https:${slash}${slash}www${dot}youtube${dot}com${slash}results?search_query=${encodeURIComponent(q)}`;
+
+        const proxies = [
+            `https:${slash}${slash}api${dot}allorigins${dot}win${slash}raw?url=${encodeURIComponent(target)}`,
+            `https:${slash}${slash}corsproxy${dot}io${slash}?${encodeURIComponent(target)}`
+        ];
+
+        for (const pUrl of proxies) {
+            try {
+                const resp = await fetch(pUrl);
+                if (!resp.ok) continue;
+                const html = await resp.text();
+                const ids = [...new Set([...html.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)].map(m => m[1]))];
+                if (ids.length) return ids.slice(0, 4);
+            } catch (e) {}
+        }
+        return [];
+    }
+
+
     async function construirReproductor() {
         const visor = document.getElementById("visor_reproductor");
         const idx = parseInt(document.getElementById("cancion_dd").value);
@@ -547,12 +575,20 @@
             </div>`;
 
         if (modoActual === "audio") {
-            const listaAudio = (fila.yt_audio && fila.yt_audio.length) ? fila.yt_audio : fila.yt_video;
+            let listaAudio = (fila.yt_audio && fila.yt_audio.length) ? fila.yt_audio : fila.yt_video;
+            if (!listaAudio || !listaAudio.length) {
+                visor.innerHTML = header + `<div style="color:#00f0ff; margin-top:12px;">⏳ Buscando máster de estudio oficial en vivo...</div></div>`;
+                listaAudio = await buscarIdsEnVivo(fila.artista, fila.titulo, true);
+                if (listaAudio.length) {
+                    fila.yt_audio = listaAudio;
+                    guardarEstadoLocal();
+                }
+            }
             const vidAudio = (listaAudio || []).join(",");
             if (!vidAudio) {
                 visor.innerHTML = header + `
                 <div style="margin-top:12px; background:#060d1a; border:1px solid rgba(0,240,255,0.35); border-radius:12px; padding:14px;">
-                    <div style="color:#80deea; font-size:13px; margin-bottom:10px;">🎚️ Esta pista fue añadida manualmente sin ID precargado.</div>
+                    <div style="color:#80deea; font-size:13px; margin-bottom:10px;">🎚️ No se pudo obtener el ID automático para <b>${fila.titulo}</b>.</div>
                     <a href="${urlYtBusq}" target="_blank" style="display:inline-block; background:linear-gradient(135deg,#00f0ff,#00ffa3); color:#050a14; padding:8px 14px; border-radius:10px; text-decoration:none; font-weight:800; font-size:12px;">▶ Escuchar en YouTube</a>
                 </div>` + bloqueLyrics + `</div>`;
                 return;
@@ -593,18 +629,27 @@
             <div id="sp_embed_slot" data-uri="spotify:track:${fila.track_id}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
             <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 Inicia sesión en Spotify en tu navegador para reproducción completa.</div>` + bloqueLyrics + `</div>`;
         } else {
-            const listaVideo = (fila.yt_video && fila.yt_video.length) ? fila.yt_video : fila.yt_audio;
+            let listaVideo = (fila.yt_video && fila.yt_video.length) ? fila.yt_video : fila.yt_audio;
+            if (!listaVideo || !listaVideo.length) {
+                visor.innerHTML = header + `<div style="color:#00f0ff; margin-top:12px;">⏳ Buscando videoclip oficial en vivo...</div></div>`;
+                listaVideo = await buscarIdsEnVivo(fila.artista, fila.titulo, false);
+                if (listaVideo.length) {
+                    fila.yt_video = listaVideo;
+                    guardarEstadoLocal();
+                }
+            }
             const vidOficial = (listaVideo || []).join(",");
             if (!vidOficial) {
                 visor.innerHTML = header + `
                 <div style="margin-top:12px; background:#060d1a; border:1px solid rgba(0,240,255,0.35); border-radius:12px; padding:14px;">
-                    <div style="color:#80deea; font-size:13px; margin-bottom:10px;">🎬 Esta pista fue añadida manualmente sin ID de video precargado.</div>
+                    <div style="color:#80deea; font-size:13px; margin-bottom:10px;">🎬 No se pudo obtener el video automático para <b>${fila.titulo}</b>.</div>
                     <a href="${urlYtBusq}" target="_blank" style="display:inline-block; background:linear-gradient(135deg,#00f0ff,#00ffa3); color:#050a14; padding:8px 14px; border-radius:10px; text-decoration:none; font-weight:800; font-size:12px;">▶ Ver Video en YouTube</a>
                 </div>` + bloqueLyrics + `</div>`;
                 return;
             }
             visor.innerHTML = header + `<div style="margin-top:12px; border-radius:10px; overflow:hidden;"><div id="yt_media_slot" data-vid="${vidOficial}" data-mode="video"></div></div>` + bloqueLyrics + `</div>`;
         }
+
     }
 
 
