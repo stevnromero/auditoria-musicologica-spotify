@@ -1,361 +1,73 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎄 TEMPO REAL // AUDITORÍA</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEMPO REAL // AUDITORÍA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #05070d;
-      --bg2: #0a0f1c;
-      --panel: rgba(15, 23, 42, 0.72);
-      --border: rgba(56, 189, 248, 0.25);
-      --text: #e2e8f0;
-      --muted: #64748b;
-      --cyan: #22d3ee;
-      --green: #34d399;
-      --red: #f87171;
-      --gold: #fbbf24;
-      --violet: #a78bfa;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background:
-        radial-gradient(1200px 600px at 10% -10%, rgba(34,211,238,0.12), transparent 60%),
-        radial-gradient(900px 500px at 100% 0%, rgba(167,139,250,0.10), transparent 60%),
-        linear-gradient(180deg, var(--bg), var(--bg2));
-      color: var(--text);
-      min-height: 100vh;
-      padding: 2rem 1rem 4rem;
-      position: relative;
-      overflow-x: hidden;
-    }
-    /* Grid de fondo tipo cyber */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(34,211,238,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34,211,238,0.05) 1px, transparent 1px);
-      background-size: 44px 44px;
-      pointer-events: none;
-      z-index: 0;
-      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-    }
-    .wrap { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
-
-    /* Header */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-    }
-    .brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 2px;
-      color: var(--cyan);
-      text-transform: uppercase;
-      margin-bottom: 0.3rem;
-    }
-    h1 {
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      margin: 0;
-      font-weight: 800;
-      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--gold));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .sub { color: var(--muted); font-size: 0.9rem; margin: 0.3rem 0 0; }
-    .status-chip {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      color: var(--cyan);
-      background: rgba(34,211,238,0.06);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .status-chip::before {
-      content: "";
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-      animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
-
-    /* Paneles glass */
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.2rem 1.2rem 1rem;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 20px 60px -20px rgba(0,0,0,0.7);
-      margin-bottom: 1.5rem;
-      position: relative;
-    }
-    .panel::after {
-      content: "";
-      position: absolute;
-      left: 14px; right: 14px; top: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(34,211,238,0.5), transparent);
-    }
-    h2 {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin: 0 0 1rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    h2 .idx {
-      background: rgba(34,211,238,0.15);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 6px;
-      color: var(--cyan);
-      font-size: 0.7rem;
-    }
-
-    /* Dropzone */
-    .dropzone {
-      border: 1.5px dashed rgba(34,211,238,0.35);
-      border-radius: 12px;
-      padding: 2.2rem 1rem;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: rgba(34,211,238,0.03);
-    }
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--cyan);
-      background: rgba(34,211,238,0.08);
-      box-shadow: 0 0 30px -8px rgba(34,211,238,0.5) inset;
-    }
-    .dropzone input { display: none; }
-    .dropzone p { margin: 0.3rem 0; color: var(--muted); font-size: 0.9rem; }
-    .dropzone strong { color: var(--text); }
-    code {
-      font-family: 'JetBrains Mono', monospace;
-      background: rgba(34,211,238,0.1);
-      color: var(--cyan);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 0.85em;
-    }
-    #nombreArchivo {
-      color: var(--green) !important;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 0.85rem !important;
-      margin-top: 0.6rem !important;
-    }
-
-    /* Contadores */
-    .contadores {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.8rem;
-      margin-bottom: 1rem;
-    }
-    .contador {
-      background: rgba(15,23,42,0.6);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .contador::before {
-      content: "";
-      position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 0%, currentColor, transparent 70%);
-      opacity: 0.08;
-      pointer-events: none;
-    }
-    .contador .num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.9rem;
-      font-weight: 800;
-      line-height: 1;
-    }
-    .contador .lbl {
-      color: var(--muted);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-top: 0.4rem;
-    }
-    .ok .num { color: var(--green); } .ok { color: var(--green); }
-    .bad .num { color: var(--red); } .bad { color: var(--red); }
-    .total .num { color: var(--gold); } .total { color: var(--gold); }
-
-    /* Filtros */
-    .filtros {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-    }
-    .filtros button {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 1px;
-      padding: 7px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-      background: rgba(15,23,42,0.6);
-      color: var(--text);
-      transition: all 0.15s;
-    }
-    .filtros button:hover { border-color: var(--cyan); color: var(--cyan); }
-    .filtros button.activo {
-      background: linear-gradient(90deg, var(--cyan), var(--violet));
-      color: #05070d;
-      border-color: transparent;
-      font-weight: 800;
-    }
-
-    /* Tabla */
-    .tabla-wrap {
-      max-height: 480px;
-      overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: rgba(5,7,13,0.5);
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 9px 12px; border-bottom: 1px solid rgba(56,189,248,0.1); text-align: left; }
-    th {
-      background: rgba(15,23,42,0.95);
-      color: var(--cyan);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      position: sticky; top: 0; z-index: 2;
-      backdrop-filter: blur(8px);
-    }
-    tr:hover { background: rgba(34,211,238,0.05); }
-    td { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
-    .estado-aprobado { color: var(--green); font-weight: 700; }
-    .estado-reprobado { color: var(--red); font-weight: 700; }
-    .motivo { color: var(--muted); font-size: 0.72rem; }
-    .tier-badge {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-weight: 800;
-      font-size: 0.7rem;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .tier-Splus { background: var(--gold); color: #000; }
-    .tier-S     { background: var(--green); color: #000; }
-    .tier-Aplus { background: #4ade80; color: #000; }
-    .tier-A     { background: var(--cyan); color: #000; }
-    .tier-B     { background: var(--violet); color: #000; }
-    .tier-C     { background: var(--muted); color: #fff; }
-    .tier-D     { background: var(--red); color: #fff; }
-
-    /* Scrollbar tech */
-    .tabla-wrap::-webkit-scrollbar { width: 8px; }
-    .tabla-wrap::-webkit-scrollbar-track { background: transparent; }
-    .tabla-wrap::-webkit-scrollbar-thumb { background: rgba(34,211,238,0.3); border-radius: 4px; }
-    .tabla-wrap::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
-
-    /* Acciones */
-    .acciones { display: flex; gap: 0.6rem; margin-top: 1rem; flex-wrap: wrap; }
-    .btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      padding: 9px 18px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      background: linear-gradient(90deg, var(--cyan), var(--violet));
-      color: #05070d;
-      transition: transform 0.1s, box-shadow 0.2s;
-    }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px -6px var(--cyan); }
-    .btn.secundario {
-      background: rgba(15,23,42,0.8);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn.secundario:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: none; }
-
-    /* Reproducciones */
-    #reproducciones { display: none; }
-    #reproducciones.visible { display: block; }
-    video, audio {
-      width: 100%;
-      margin: 0.6rem 0 1rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #000;
-    }
-    .placeholder-spotify {
-      background: rgba(15,23,42,0.6);
-      border: 1px dashed var(--border);
-      padding: 1rem 1.2rem;
-      border-radius: 10px;
-      color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1.5;
-    }
-    .placeholder-spotify strong { color: var(--cyan); }
-    ul.lista-repro { list-style: none; padding: 0; margin: 0; }
-    ul.lista-repro li {
-      padding: 9px 12px;
-      margin: 5px 0;
-      background: rgba(15,23,42,0.6);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-    }
-    ul.lista-repro button {
-      background: var(--gold);
-      color: #000;
-      border: none;
-      padding: 5px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 800;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    ul.lista-repro button:hover { box-shadow: 0 0 14px -2px var(--gold); }
+    :root{--bg:#05070d;--bg2:#0a0f1c;--panel:rgba(15,23,42,.72);--border:rgba(56,189,248,.25);--text:#e2e8f0;--muted:#64748b;--cyan:#22d3ee;--green:#34d399;--red:#f87171;--gold:#fbbf24;--violet:#a78bfa}
+    *{box-sizing:border-box}html,body{margin:0;padding:0}
+    body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,rgba(34,211,238,.12),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(167,139,250,.10),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh;padding:2rem 1rem 4rem;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%)}
+    .wrap{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+    header{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+    .brand{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:.3rem}
+    h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0;font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{color:var(--muted);font-size:.9rem;margin:.3rem 0 0}
+    .status-chip{font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:6px 12px;border:1px solid var(--border);border-radius:999px;color:var(--cyan);background:rgba(34,211,238,.06);display:inline-flex;align-items:center;gap:6px}
+    .status-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+    .panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.2rem 1rem;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.02),0 20px 60px -20px rgba(0,0,0,.7);margin-bottom:1.5rem;position:relative}
+    .panel::after{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.5),transparent)}
+    h2{font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin:0 0 1rem;display:flex;align-items:center;gap:8px}
+    h2 .idx{background:rgba(34,211,238,.15);border:1px solid var(--border);padding:2px 8px;border-radius:6px;color:var(--cyan);font-size:.7rem}
+    .dropzone{border:1.5px dashed rgba(34,211,238,.35);border-radius:12px;padding:2.2rem 1rem;text-align:center;cursor:pointer;transition:all .2s ease;background:rgba(34,211,238,.03)}
+    .dropzone:hover,.dropzone.dragover{border-color:var(--cyan);background:rgba(34,211,238,.08);box-shadow:0 0 30px -8px rgba(34,211,238,.5) inset}
+    .dropzone input{display:none}
+    .dropzone p{margin:.3rem 0;color:var(--muted);font-size:.9rem}
+    .dropzone strong{color:var(--text)}
+    code{font-family:'JetBrains Mono',monospace;background:rgba(34,211,238,.1);color:var(--cyan);padding:1px 6px;border-radius:4px;font-size:.85em}
+    #nombreArchivo{color:var(--green)!important;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.85rem!important;margin-top:.6rem!important}
+    .contadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1rem}
+    .contador{background:rgba(15,23,42,.6);border:1px solid var(--border);border-radius:10px;padding:.9rem;text-align:center;position:relative;overflow:hidden}
+    .contador::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,currentColor,transparent 70%);opacity:.08;pointer-events:none}
+    .contador .num{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:800;line-height:1}
+    .contador .lbl{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:1px;margin-top:.4rem}
+    .ok .num{color:var(--green)}.ok{color:var(--green)}.bad .num{color:var(--red)}.bad{color:var(--red)}.total .num{color:var(--gold)}.total{color:var(--gold)}
+    .filtros{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+    .filtros button{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:1px;padding:7px 14px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:rgba(15,23,42,.6);color:var(--text);transition:all .15s}
+    .filtros button:hover{border-color:var(--cyan);color:var(--cyan)}
+    .filtros button.activo{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#05070d;border-color:transparent;font-weight:800}
+    .tabla-wrap{max-height:480px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;background:rgba(5,7,13,.5)}
+    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    th,td{padding:9px 12px;border-bottom:1px solid rgba(56,189,248,.1);text-align:left}
+    th{background:rgba(15,23,42,.95);color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;position:sticky;top:0;z-index:2;backdrop-filter:blur(8px)}
+    tr:hover{background:rgba(34,211,238,.05)}
+    td{font-family:'JetBrains Mono',monospace;font-size:.8rem}
+    .estado-aprobado{color:var(--green);font-weight:700}.estado-reprobado{color:var(--red);font-weight:700}
+    .motivo{color:var(--muted);font-size:.72rem}
+    .tier-badge{display:inline-block;padding:2px 7px;border-radius:5px;font-weight:800;font-size:.7rem;font-family:'JetBrains Mono',monospace}
+    .tier-Splus{background:var(--gold);color:#000}.tier-S{background:var(--green);color:#000}.tier-Aplus{background:#4ade80;color:#000}.tier-A{background:var(--cyan);color:#000}.tier-B{background:var(--violet);color:#000}.tier-C{background:var(--muted);color:#fff}.tier-D{background:var(--red);color:#fff}
+    .tabla-wrap::-webkit-scrollbar{width:8px}.tabla-wrap::-webkit-scrollbar-track{background:transparent}.tabla-wrap::-webkit-scrollbar-thumb{background:rgba(34,211,238,.3);border-radius:4px}.tabla-wrap::-webkit-scrollbar-thumb:hover{background:var(--cyan)}
+    .acciones{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+    .btn{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;letter-spacing:.5px;padding:9px 18px;border:none;border-radius:8px;cursor:pointer;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#05070d;transition:transform .1s,box-shadow .2s}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px -6px var(--cyan)}
+    .btn.secundario{background:rgba(15,23,42,.8);color:var(--text);border:1px solid var(--border)}
+    .btn.secundario:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:none}
+    #reproducciones{display:none}#reproducciones.visible{display:block}
+    video,audio{width:100%;margin:.6rem 0 1rem;border-radius:10px;border:1px solid var(--border);background:#000}
+    .placeholder-spotify{background:rgba(15,23,42,.6);border:1px dashed var(--border);padding:1rem 1.2rem;border-radius:10px;color:var(--muted);font-size:.85rem;line-height:1.5}
+    .placeholder-spotify strong{color:var(--cyan)}
+    ul.lista-repro{list-style:none;padding:0;margin:0}
+    ul.lista-repro li{padding:9px 12px;margin:5px 0;background:rgba(15,23,42,.6);border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.8rem;gap:.5rem}
+    ul.lista-repro button{background:var(--gold);color:#000;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-weight:800;font-family:'JetBrains Mono',monospace}
+    ul.lista-repro button:hover{box-shadow:0 0 14px -2px var(--gold)}
   </style>
 </head>
 <body>
   <div class="wrap">
-
-    <!-- HEADER -->
     <header>
       <div>
         <div class="brand">// TEMPO REAL · UNAD · AUDITORÍA MUSICOLÓGICA</div>
@@ -365,83 +77,65 @@
       <div class="status-chip">SYSTEM ONLINE</div>
     </header>
 
-    <!-- 1. CARGA -->
     <section class="panel">
       <h2><span class="idx">01</span> Cargar catálogo</h2>
       <div class="dropzone" id="dropzone">
         <input type="file" id="fileInput" accept=".csv,.json">
-        <p><strong>Arrastra</strong> tu <code>playlist_depurada_unad.csv</code> o un <code>.json</code></p>
+        <p><strong>Arrastra</strong> tu <code>playlist_curada.json</code> o <code>playlist_depurada_unad.csv</code></p>
         <p>o haz clic para seleccionar</p>
         <p id="nombreArchivo"></p>
       </div>
     </section>
 
-    <!-- 2. AUDITORÍA -->
     <section class="panel">
       <h2><span class="idx">02</span> Auditoría de géneros</h2>
-
       <div class="contadores">
         <div class="contador total"><div class="num" id="numTotal">0</div><div class="lbl">Total pistas</div></div>
         <div class="contador ok"><div class="num" id="numAprobadas">0</div><div class="lbl">✅ Aprobadas</div></div>
         <div class="contador bad"><div class="num" id="numReprobadas">0</div><div class="lbl">❌ Reprobadas</div></div>
       </div>
-
       <div class="filtros" id="filtros">
         <button data-filtro="TODOS" class="activo">TODOS</button>
         <button data-filtro="APROBADAS">✅ APROBADAS</button>
         <button data-filtro="REPROBADAS">❌ REPROBADAS</button>
       </div>
-
       <div class="tabla-wrap">
         <table id="tablaAuditoria">
           <thead>
             <tr>
-              <th>Artista</th>
-              <th>Canción</th>
-              <th>Género</th>
-              <th>Tier</th>
-              <th>Estado</th>
-              <th>Motivo</th>
+              <th>Artista</th><th>Canción</th><th>Género</th><th>Tier</th><th>Estado</th><th>Motivo</th>
             </tr>
           </thead>
           <tbody id="tbodyAuditoria">
-            <tr><td colspan="6" style="text-align:center; color: var(--muted); padding: 2rem; font-family:'JetBrains Mono',monospace;">
+            <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem;font-family:'JetBrains Mono',monospace;">
               // Esperando archivo CSV o JSON...
             </td></tr>
           </tbody>
         </table>
       </div>
-
       <div class="acciones">
         <button class="btn" id="btnExportar">💾 EXPORTAR JSON</button>
         <button class="btn secundario" id="btnLimpiar">🗑️ LIMPIAR</button>
       </div>
     </section>
 
-    <!-- 3. REPRODUCCIONES -->
     <section class="panel" id="reproducciones">
       <h2><span class="idx">03</span> Reproducciones</h2>
-
-      <h3 style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--cyan); margin:0.5rem 0 0.2rem;">🎬 VIDEO COMPLETO</h3>
+      <h3 style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);margin:.5rem 0 .2rem;">🎬 VIDEO COMPLETO</h3>
       <video id="video" controls preload="metadata" poster="video/poster.jpg">
         <source src="video/video1.mp4" type="video/mp4">
         Tu navegador no soporta video HTML5.
       </video>
-
-      <h3 style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--cyan); margin:1.2rem 0 0.2rem;">🎵 AUDIO MP3</h3>
+      <h3 style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);margin:1.2rem 0 .2rem;">🎵 AUDIO MP3</h3>
       <audio id="audio" controls preload="metadata"></audio>
       <ul class="lista-repro" id="listaRepro"></ul>
-
-      <h3 style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--cyan); margin:1.2rem 0 0.2rem;">🟢 SPOTIFY</h3>
+      <h3 style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);margin:1.2rem 0 .2rem;">🟢 SPOTIFY</h3>
       <div class="placeholder-spotify">
-        <strong>// Standby</strong> — La reproducción completa de Spotify requiere cuenta Premium + OAuth.
-        Acordamos que la app sea gratuita, así que este módulo queda inactivo.
-        Si más adelante consigues Premium, se integra el Web Playback SDK sin cambiar esta estructura.
+        <strong>// Standby</strong> — La reproducción completa de Spotify requiere cuenta Premium + OAuth. Acordamos que la app sea gratuita, así que este módulo queda inactivo.
       </div>
     </section>
-
   </div>
 
-  <script src="js/app.js"></script>
+  <script src="src/app.js"></script>
 </body>
 </html>
