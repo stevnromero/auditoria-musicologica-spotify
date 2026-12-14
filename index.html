@@ -55,7 +55,6 @@
     ul.lista-repro{list-style:none;padding:0;margin:0}
     ul.lista-repro li{padding:9px 12px;margin:5px 0;background:rgba(15,23,42,.6);border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.8rem;gap:.5rem}
     ul.lista-repro button{background:var(--gold);color:#000;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-weight:800}
-    .placeholder-spotify{background:rgba(15,23,42,.6);border:1px dashed var(--border);padding:1rem 1.2rem;border-radius:10px;color:var(--muted);font-size:.85rem}
   </style>
 </head>
 <body>
@@ -226,8 +225,6 @@
     function urlAudio(p){for(const k of claves(p))if(mediaAudio[k])return mediaAudio[k];return`audio/${slug(p.artistas)}__${slug(p.cancion)}.mp3`;}
     function urlVideo(i=0){return mediaVideo.length?mediaVideo[Math.min(i,mediaVideo.length-1)]:"video/video1.mp4";}
 
-    /* ================= REPRODUCCIÓN AUTOMÁTICA (video, audio, spotify) ================= */
-
     function extraerIdSpotify(uri) {
       const m = String(uri || "").match(/([a-zA-Z0-9]{22})/);
       return m ? m[1] : "";
@@ -242,7 +239,6 @@
         fr.src = `https://open.spotify.com/embed/track/${id}?utm_source=generator&theme=0`;
         return;
       }
-      // Si no hay Track URI, hacemos búsqueda embebida de Spotify por nombre
       const q = encodeURIComponent(`${p.artistas} ${p.cancion}`);
       fr.removeAttribute("src");
       fr.srcdoc = `<!DOCTYPE html><html><body style="margin:0;background:#05070d;color:#e2e8f0;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:1rem;">
@@ -258,24 +254,11 @@
     function cargarVideoAuto(p) {
       const vd = $("video");
       if (!vd) return;
-      // 1) Si la pista trae video directo en el JSON, úsalo
       const raw = p._raw || {};
       const directo = raw.video || raw.mp4 || raw.archivo_video || "";
-      if (directo) {
-        const s = vd.querySelector("source");
-        if (s) s.src = directo;
-        vd.load();
-        return;
-      }
-      // 2) Si hay mediaVideo global, úsalo
-      if (mediaVideo.length) {
-        const s = vd.querySelector("source");
-        if (s) s.src = mediaVideo[0];
-        vd.load();
-        return;
-      }
-      // 3) Fallback: video local convencional
       const s = vd.querySelector("source");
+      if (directo) { if (s) s.src = directo; vd.load(); return; }
+      if (mediaVideo.length) { if (s) s.src = mediaVideo[0]; vd.load(); return; }
       if (s) s.src = "video/video1.mp4";
       vd.load();
     }
@@ -292,7 +275,6 @@
       if (!src) src = `audio/${slug(p.artistas)}__${slug(p.cancion)}.mp3`;
       a.src = src;
       a.play().catch(() => {
-        // Fallback si el archivo local no existe: búsqueda en YouTube Music / SoundCloud embed
         const q = encodeURIComponent(`${p.artistas} ${p.cancion}`);
         const fr = $("previewFrame");
         if (fr) fr.srcdoc = `<!DOCTYPE html><html><body style="margin:0;background:#05070d;color:#e2e8f0;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:1rem;">
@@ -346,12 +328,28 @@
     /* ================= 6. CARGA ================= */
     function cargar(datos){
       console.log("Muestra de datos crudos:", datos[0]);
-      pistas=datos.map(d=>{
-        const p=normalizar(d);
-        const v=auditar(p);
-        return {...p, ...v, _raw: d};
+      pistas = datos.map(d => {
+        const p = normalizar(d);
+        const v = auditar(p);
+        return { ...p, ...v, _raw: d };
       });
-      ...
+      pistas.forEach(p => {
+        const r = p._raw || {};
+        const au = r.audio || r.mp3 || r.archivo_audio || "";
+        if (au) mediaAudio[slug(p.artistas) + "__" + slug(p.cancion)] = au;
+        const v = r.video || r.mp4 || "";
+        if (v && !mediaVideo.includes(v)) mediaVideo.push(v);
+      });
+      const vd = $("video");
+      if (vd) {
+        const src = urlVideo();
+        const s = vd.querySelector("source");
+        if (s) s.src = src;
+        vd.load();
+      }
+      render();
+      $("reproducciones")?.classList.add("visible");
+    }
 
     function procesar(file){
       $("nombreArchivo").textContent="📄 "+file.name;
