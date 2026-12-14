@@ -428,4 +428,172 @@ function renderizar() {
   const bad = total - ok;
 
   const $ = (id) => document.getElementById(id);
-  if ($("numTotal")) $("numTotal").textContent = total
+  if ($("numTotal")) $("numTotal").textContent = total;
+  if ($("numAprobadas")) $("numAprobadas").textContent = ok;
+  if ($("numReprobadas")) $("numReprobadas").textContent = bad;
+
+  if (!tbody) return;
+
+  if (!filtradas.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color: var(--muted); padding: 2rem; font-family:'JetBrains Mono',monospace;">
+      // Sin resultados para este filtro
+    </td></tr>`;
+    return;
+  }
+
+  const badgeTier = (t) => {
+    const cls = t === "S+" ? "tier-Splus"
+              : t === "S"  ? "tier-S"
+              : t === "A+" ? "tier-Aplus"
+              : t === "A"  ? "tier-A"
+              : t === "B"  ? "tier-B"
+              : t === "C"  ? "tier-C"
+              : "tier-D";
+    return `<span class="tier-badge ${cls}">${t || "—"}</span>`;
+  };
+
+  const escapar = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  tbody.innerHTML = filtradas.map(p => {
+    const esOk = p.estado === "APROBADA";
+    return `
+      <tr>
+        <td>${escapar(p.artistas)}</td>
+        <td>${escapar(p.cancion)}</td>
+        <td>${escapar(p.generos)}</td>
+        <td>${badgeTier(p.tier)}</td>
+        <td class="${esOk ? "estado-aprobado" : "estado-reprobado"}">${esOk ? "✅ APROBADA" : "❌ REPROBADA"}</td>
+        <td class="motivo">${escapar(p.motivo)}</td>
+      </tr>
+    `;
+  }).join("");
+
+  renderListaRepro(filtradas.filter(p => p.estado === "APROBADA"));
+}
+
+// ---------- 7. FILTROS ----------
+document.getElementById("filtros")?.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-filtro]");
+  if (!btn) return;
+  document.querySelectorAll("#filtros button").forEach(b => b.classList.remove("activo"));
+  btn.classList.add("activo");
+  filtroActual = btn.dataset.filtro;
+  renderizar();
+});
+
+// ---------- 8. EXPORTAR JSON ----------
+document.getElementById("btnExportar")?.addEventListener("click", () => {
+  if (!pistas.length) { alert("No hay pistas cargadas para exportar."); return; }
+
+  const salida = {
+    generado: new Date().toISOString(),
+    total: pistas.length,
+    aprobadas: pistas.filter(p => p.estado === "APROBADA").length,
+    reprobadas: pistas.filter(p => p.estado === "REPROBADA").length,
+    pistas: pistas.map(p => ({
+      artista: p.artistas,
+      cancion: p.cancion,
+      generos: p.generos,
+      album: p.album,
+      tier: p.tier,
+      estado: p.estado,
+      motivo: p.motivo
+    }))
+  };
+
+  const blob = new Blob([JSON.stringify(salida, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "auditoria_resultado.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+// ---------- 9. LIMPIAR ----------
+document.getElementById("btnLimpiar")?.addEventListener("click", () => {
+  pistas = [];
+  filtroActual = "TODOS";
+  if (nombreArchivo) nombreArchivo.textContent = "";
+  document.querySelectorAll("#filtros button").forEach(b => b.classList.remove("activo"));
+  document.querySelector("#filtros button[data-filtro='TODOS']")?.classList.add("activo");
+  renderizar();
+  document.getElementById("reproducciones")?.classList.remove("visible");
+});
+
+// ---------- 10. LISTA DE REPRODUCCIÓN (solo aprobadas) ----------
+function renderListaRepro(aprobadas) {
+  const ul = document.getElementById("listaRepro");
+  if (!ul) return;
+
+  if (!aprobadas.length) {
+    ul.innerHTML = `<li style="justify-content:center; color: var(--muted);">// Sin pistas aprobadas para reproducir</li>`;
+    return;
+  }
+
+  ul.innerHTML = aprobadas.map((p, i) => {
+    const slug = (s) => String(s || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "")
+      .toLowerCase();
+    const archivo = `audio/${slug(p.artistas)}__${slug(p.cancion)}.mp3`;
+    return `
+      <li>
+        <span><span class="tier-badge tier-${(p.tier || "C").replace("+","plus")}">${p.tier}</span>
+        ${p.artistas} — ${p.cancion}</span>
+        <button data-src="${archivo}" data-idx="${i}">▶</button>
+      </li>
+    `;
+  }).join("");
+
+  ul.querySelectorAll("button[data-src]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const audio = document.getElementById("audio");
+      if (!audio) return;
+      audio.src = btn.dataset.src;
+      audio.play().catch(err => {
+        console.warn("No se pudo reproducir:", btn.dataset.src, err);
+        alert("No se encontró el MP3:\n" + btn.dataset.src + "\n\nVerifica que el archivo exista en la carpeta /audio con ese nombre.");
+      });
+    });
+  });
+}
+
+// ---------- 11. CARGA AUTOMÁTICA DESDE LA RAÍZ DEL REPO ----------
+async function cargarAutomatico() {
+  const fuentes = ["playlist_curada.json", "playlist_depurada_unad.csv"];
+  for (const url of fuentes) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) continue;
+      const texto = await res.text();
+      let datos = [];
+
+      if (url.endsWith(".json")) {
+        const parsed = JSON.parse(texto);
+        datos = Array.isArray(parsed) ? parsed : (parsed.pistas || parsed.tracks || parsed.canciones || []);
+      } else {
+        const sep = detectarSeparador(texto);
+        const filas = parseCSV(texto, sep);
+        if (filas.length < 2) continue;
+        const cab = filas[0].map(c => c.trim());
+        datos = filas.slice(1).map(f => { const o = {}; cab.forEach((c, i) => o[c] = f[i] ?? ""); return o; });
+      }
+
+      if (datos.length) {
+        if (nombreArchivo) nombreArchivo.textContent = "📄 " + url + " (auto)";
+        cargarPistas(datos);
+        return;
+      }
+    } catch (err) {
+      console.warn("No se pudo cargar automáticamente", url, err);
+    }
+  }
+}
+
+document.addEventListener("DOMContentLoaded", cargarAutomatico);
