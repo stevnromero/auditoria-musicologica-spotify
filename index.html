@@ -152,23 +152,32 @@
     function detectarSep(t){const l=t.split("\n")[0];const c={",":0,";":0,"\t":0};for(const ch of l)if(ch in c)c[ch]++;return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0];}
 
     function normalizar(obj){
-      const g=k=>obj[k]??obj[k.toLowerCase()]??"";
+      const g=k=>obj && (obj[k] ?? obj[k.toLowerCase()] ?? "");
       return{
-        artistas:String(g("Artist Name(s)")||g("artista")||g("artist")||"").trim(),
-        cancion:String(g("Track Name")||g("cancion")||g("track")||"").trim(),
-        generos:String(g("Genres")||g("generos")||g("genre")||"").trim(),
-        album:String(g("Album Name")||g("album")||"").trim(),
-        sello:String(g("Record Label")||g("sello")||"").trim(),
+        artistas:String(g("Artist Name(s)")||g("artista")||g("artist")||g("Artists")||"").trim(),
+        cancion: String(g("Track Name")||g("cancion")||g("track")||g("title")||g("nombre")||"").trim(),
+        generos: String(g("Genres")||g("generos")||g("genre")||g("Genero_Detectado_IA")||"").trim(),
+        album:   String(g("Album Name")||g("album")||"").trim(),
+        sello:   String(g("Record Label")||g("sello")||"").trim(),
         duracion:Number(g("Duration (ms)")||g("duracion")||1)||0,
-        tierCSV:String(g("Rango_Tier")||g("tier")||"").trim().toUpperCase(),
-        uri:String(g("Track URI")||g("spotify")||g("uri")||"").trim()
+        tierCSV: String(g("Rango_Tier")||g("tier")||"").trim().toUpperCase(),
+        uri:     String(g("Track URI")||g("spotify")||g("uri")||"").trim()
       };
     }
 
     /* ================= 3. AUDITORÍA ================= */
     function auditar(p){
-      const a=p.artistas.toLowerCase(),c=p.cancion.toLowerCase(),g=p.generos.toLowerCase(),al=p.album.toLowerCase(),s=p.sello.toLowerCase();
-      if(!c||c==="nan"||!a||a==="nan"||p.duracion<=0)return{estado:"REPROBADA",motivo:"Pista corrupta / sin metadatos",tier:"D"};
+      const a=String(p.artistas||"").toLowerCase();
+      const c=String(p.cancion||"").toLowerCase();
+      const g=String(p.generos||"").toLowerCase();
+      const al=String(p.album||"").toLowerCase();
+      const s=String(p.sello||"").toLowerCase();
+
+      const safeSome = (arr, fn) => Array.isArray(arr) && arr.some(fn);
+
+      if(!c||c==="nan"||!a||a==="nan"||p.duracion<=0)
+        return{estado:"REPROBADA",motivo:"Pista corrupta / sin metadatos",tier:"D"};
+
       const ex=[
         {t:()=>c.includes("bendita tu luz")&&a.includes("maná"),tier:"B"},
         {t:()=>c.includes("nothing really matters")&&a.includes("peter rauhofer"),tier:"A"},
@@ -187,13 +196,28 @@
         {t:()=>a.includes("vicente fernández"),tier:"A"},
         {t:()=>a.includes("miway"),tier:"C"}
       ];
-      for(const e of ex)if(e.t())return{estado:e.tier==="D"?"REPROBADA":"APROBADA",motivo:"Excepción manual (lista)",tier:e.tier};
+      for(const e of ex) if(e.t())
+        return{estado:e.tier==="D"?"REPROBADA":"APROBADA",motivo:"Excepción manual (lista)",tier:e.tier};
+
       const una=["merengue","bachata","exótica","guaracha","trap","hip hop","champeta","corridos bélicos","corrido","ranchera","mariachi","música popular","música campesina","cumbia","electrocumbia","chicha"];
-      if(una.includes(g.trim()))return{estado:"REPROBADA",motivo:"Género vetado: "+g.trim(),tier:"D"};
-      if(CONTAMINACION.some(x=>a.includes(x)||al.includes(x)||s.includes(x)))return{estado:"REPROBADA",motivo:"Artista/álbum/sello en lista de vetados",tier:"D"};
-      for(const {l,t} of [[S_PLUS,"S+"],[S_LIST,"S"],[A_PLUS,"A+"],[A_LIST,"A"],[B_LIST,"B"],[C_LIST,"C"]])
-        if(l.some(k=>a.includes(k)))return{estado:"APROBADA",motivo:"Lista blanca "+t,tier:t};
-      if(GENEROS_ODIADOS.some(x=>g.includes(x)||al.includes(x)||c.includes(x)))return{estado:"REPROBADA",motivo:"Género vetado por palabra clave",tier:"D"};
+      if(una.includes(g.trim()))
+        return{estado:"REPROBADA",motivo:"Género vetado: "+g.trim(),tier:"D"};
+
+      if(safeSome(CONTAMINACION, x=>a.includes(x)||al.includes(x)||s.includes(x)))
+        return{estado:"REPROBADA",motivo:"Artista/álbum/sello en lista de vetados",tier:"D"};
+
+      const blancas = [
+        [S_PLUS,"S+"],[S_LIST,"S"],[A_PLUS,"A+"],
+        [A_LIST,"A"],[B_LIST,"B"],[C_LIST,"C"]
+      ];
+      for(const [l,t] of blancas){
+        if(safeSome(l, k=>a.includes(k)))
+          return{estado:"APROBADA",motivo:"Lista blanca "+t,tier:t};
+      }
+
+      if(safeSome(GENEROS_ODIADOS, x=>g.includes(x)||al.includes(x)||c.includes(x)))
+        return{estado:"REPROBADA",motivo:"Género vetado por palabra clave",tier:"D"};
+
       return{estado:"APROBADA",motivo:"Sin vetos detectados",tier:p.tierCSV||"C"};
     }
 
@@ -321,11 +345,13 @@
 
     /* ================= 6. CARGA ================= */
     function cargar(datos){
-      pistas=datos.map(d=>{const p=normalizar(d);return{...p,...auditar(p),_raw:d};});
-      pistas.forEach(p=>{const r=p._raw||{};const au=r.audio||r.mp3||r.archivo_audio||"";if(au)mediaAudio[slug(p.artistas)+"__"+slug(p.cancion)]=au;const v=r.video||r.mp4||"";if(v&&!mediaVideo.includes(v))mediaVideo.push(v);});
-      const vd=$("video");const src=urlVideo();const s=vd.querySelector("source");if(s)s.src=src;vd.load();
-      render();$("reproducciones").classList.add("visible");
-    }
+      console.log("Muestra de datos crudos:", datos[0]);
+      pistas=datos.map(d=>{
+        const p=normalizar(d);
+        const v=auditar(p);
+        return {...p, ...v, _raw: d};
+      });
+      ...
 
     function procesar(file){
       $("nombreArchivo").textContent="📄 "+file.name;
