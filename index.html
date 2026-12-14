@@ -202,17 +202,90 @@
     function urlAudio(p){for(const k of claves(p))if(mediaAudio[k])return mediaAudio[k];return`audio/${slug(p.artistas)}__${slug(p.cancion)}.mp3`;}
     function urlVideo(i=0){return mediaVideo.length?mediaVideo[Math.min(i,mediaVideo.length-1)]:"video/video1.mp4";}
 
-    function cargarSpotify(p){
-      const fr=$("spotifyFrame");if(!fr)return;
-      const uri=p.uri||"";
-      const m=String(uri).match(/([a-zA-Z0-9]{22})/);
-      if(!m){
-        fr.removeAttribute("src");
-        fr.srcdoc=`<body style="margin:0;background:#05070d;color:#94a3b8;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;font-size:.75rem;text-align:center;padding:1rem;">// Sin Track URI de Spotify para esta pista.</body>`;
+    /* ================= REPRODUCCIÓN AUTOMÁTICA (video, audio, spotify) ================= */
+
+    function extraerIdSpotify(uri) {
+      const m = String(uri || "").match(/([a-zA-Z0-9]{22})/);
+      return m ? m[1] : "";
+    }
+
+    function cargarSpotify(p) {
+      const fr = $("spotifyFrame");
+      if (!fr) return;
+      const id = extraerIdSpotify(p.uri);
+      if (id) {
+        fr.removeAttribute("srcdoc");
+        fr.src = `https://open.spotify.com/embed/track/${id}?utm_source=generator&theme=0`;
         return;
       }
-      fr.srcdoc="";
-      fr.src=`https://open.spotify.com/embed/track/${m[1]}?utm_source=generator&theme=0`;
+      // Si no hay Track URI, hacemos búsqueda embebida de Spotify por nombre
+      const q = encodeURIComponent(`${p.artistas} ${p.cancion}`);
+      fr.removeAttribute("src");
+      fr.srcdoc = `<!DOCTYPE html><html><body style="margin:0;background:#05070d;color:#e2e8f0;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:1rem;">
+        <div style="font-size:.72rem;color:#22d3ee;margin-bottom:.5rem;">// Sin Track URI. Búsqueda automática en Spotify (30s):</div>
+        <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener"
+           style="background:#22d3ee;color:#000;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:800;font-size:.8rem;">
+          Abrir en Spotify
+        </a>
+        <div style="font-size:.65rem;color:#64748b;margin-top:.6rem;">${p.artistas} — ${p.cancion}</div>
+      </body></html>`;
+    }
+
+    function cargarVideoAuto(p) {
+      const vd = $("video");
+      if (!vd) return;
+      // 1) Si la pista trae video directo en el JSON, úsalo
+      const raw = p._raw || {};
+      const directo = raw.video || raw.mp4 || raw.archivo_video || "";
+      if (directo) {
+        const s = vd.querySelector("source");
+        if (s) s.src = directo;
+        vd.load();
+        return;
+      }
+      // 2) Si hay mediaVideo global, úsalo
+      if (mediaVideo.length) {
+        const s = vd.querySelector("source");
+        if (s) s.src = mediaVideo[0];
+        vd.load();
+        return;
+      }
+      // 3) Fallback: video local convencional
+      const s = vd.querySelector("source");
+      if (s) s.src = "video/video1.mp4";
+      vd.load();
+    }
+
+    function cargarAudioAuto(p) {
+      const a = $("audio");
+      if (!a) return;
+      const raw = p._raw || {};
+      const directo = raw.audio || raw.mp3 || raw.archivo_audio || raw.Audio || "";
+      let src = directo;
+      if (!src) {
+        for (const k of claves(p)) if (mediaAudio[k]) { src = mediaAudio[k]; break; }
+      }
+      if (!src) src = `audio/${slug(p.artistas)}__${slug(p.cancion)}.mp3`;
+      a.src = src;
+      a.play().catch(() => {
+        // Fallback si el archivo local no existe: búsqueda en YouTube Music / SoundCloud embed
+        const q = encodeURIComponent(`${p.artistas} ${p.cancion}`);
+        const fr = $("previewFrame");
+        if (fr) fr.srcdoc = `<!DOCTYPE html><html><body style="margin:0;background:#05070d;color:#e2e8f0;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:1rem;">
+          <div style="font-size:.72rem;color:#22d3ee;margin-bottom:.5rem;">// MP3 local no encontrado. Búsqueda automática:</div>
+          <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener"
+             style="background:#fbbf24;color:#000;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:800;font-size:.8rem;">
+            Buscar en YouTube
+          </a>
+          <div style="font-size:.65rem;color:#64748b;margin-top:.6rem;">${p.artistas} — ${p.cancion}</div>
+        </body></html>`;
+      });
+    }
+
+    function reproducirPista(p) {
+      cargarAudioAuto(p);
+      cargarVideoAuto(p);
+      cargarSpotify(p);
     }
 
     function badge(t){const c=t==="S+"?"tier-Splus":t==="S"?"tier-S":t==="A+"?"tier-Aplus":t==="A"?"tier-A":t==="B"?"tier-B":t==="C"?"tier-C":"tier-D";return`<span class="tier-badge ${c}">${t||"—"}</span>`;}
@@ -238,12 +311,11 @@
           <span>${badge(p.tier)} ${esc(p.artistas)} — ${esc(p.cancion)}</span>
           <button data-idx="${idx}" data-src="${urlAudio(p)}" data-t="${esc(p.artistas+" — "+p.cancion)}">▶</button>
         </li>`).join("");
-      ul.querySelectorAll("button[data-idx]").forEach(b=>b.onclick=()=>{
-        const p=arr[Number(b.dataset.idx)];
-        const a=$("audio");a.src=b.dataset.src;a.play().catch(()=>{});
-        const fr=$("previewFrame");
-        if(fr)fr.srcdoc=`<!DOCTYPE html><html><body style="margin:0;background:#05070d;color:#e2e8f0;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;"><h3 style="color:#22d3ee;font-size:.8rem;">${b.dataset.t}</h3><audio controls autoplay src="${b.dataset.src}" style="width:92%;"></audio></body></html>`;
-        cargarSpotify(p);
+      ul.querySelectorAll("button[data-idx]").forEach(b => b.onclick = () => {
+        const p = arr[Number(b.dataset.idx)];
+        reproducirPista(p);
+        const fr = $("previewFrame");
+        if (fr) fr.srcdoc = `<!DOCTYPE html><html><body style="margin:0;background:#05070d;color:#e2e8f0;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;"><h3 style="color:#22d3ee;font-size:.8rem;">${b.dataset.t}</h3><audio controls autoplay src="${b.dataset.src}" style="width:92%;"></audio></body></html>`;
       });
     }
 
