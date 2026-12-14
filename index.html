@@ -1,418 +1,259 @@
-/* ============================================================
-   TEMPO REAL · Auditoría Musicológica — src/app.js
-   PARTE 1 de 2
-   ============================================================ */
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEMPO REAL // AUDITORÍA</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#05070d;--bg2:#0a0f1c;--panel:rgba(15,23,42,.72);--border:rgba(56,189,248,.25);--text:#e2e8f0;--muted:#64748b;--cyan:#22d3ee;--green:#34d399;--red:#f87171;--gold:#fbbf24;--violet:#a78bfa}
+    *{box-sizing:border-box}html,body{margin:0;padding:0}
+    body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,rgba(34,211,238,.12),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(167,139,250,.10),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh;padding:2rem 1rem 4rem;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%)}
+    .wrap{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+    header{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+    .brand{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:.3rem}
+    h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0;font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{color:var(--muted);font-size:.9rem;margin:.3rem 0 0}
+    .status-chip{font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:6px 12px;border:1px solid var(--border);border-radius:999px;color:var(--cyan);background:rgba(34,211,238,.06);display:inline-flex;align-items:center;gap:6px}
+    .status-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+    .panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.2rem 1rem;backdrop-filter:blur(12px);box-shadow:0 20px 60px -20px rgba(0,0,0,.7);margin-bottom:1.5rem;position:relative}
+    .panel::after{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.5),transparent)}
+    h2{font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin:0 0 1rem;display:flex;align-items:center;gap:8px}
+    h2 .idx{background:rgba(34,211,238,.15);border:1px solid var(--border);padding:2px 8px;border-radius:6px;color:var(--cyan);font-size:.7rem}
+    .dropzone{border:1.5px dashed rgba(34,211,238,.35);border-radius:12px;padding:2.2rem 1rem;text-align:center;cursor:pointer;transition:all .2s ease;background:rgba(34,211,238,.03)}
+    .dropzone:hover,.dropzone.dragover{border-color:var(--cyan);background:rgba(34,211,238,.08)}
+    .dropzone input{display:none}
+    .dropzone p{margin:.3rem 0;color:var(--muted);font-size:.9rem}
+    code{font-family:'JetBrains Mono',monospace;background:rgba(34,211,238,.1);color:var(--cyan);padding:1px 6px;border-radius:4px;font-size:.85em}
+    #nombreArchivo{color:var(--green)!important;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.85rem!important;margin-top:.6rem!important}
+    .contadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1rem}
+    .contador{background:rgba(15,23,42,.6);border:1px solid var(--border);border-radius:10px;padding:.9rem;text-align:center}
+    .contador .num{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:800;line-height:1}
+    .contador .lbl{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:1px;margin-top:.4rem}
+    .ok .num{color:var(--green)}.ok{color:var(--green)}.bad .num{color:var(--red)}.bad{color:var(--red)}.total .num{color:var(--gold)}.total{color:var(--gold)}
+    .filtros{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+    .filtros button{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:1px;padding:7px 14px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:rgba(15,23,42,.6);color:var(--text)}
+    .filtros button.activo{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#05070d;border-color:transparent;font-weight:800}
+    .tabla-wrap{max-height:480px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;background:rgba(5,7,13,.5)}
+    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    th,td{padding:9px 12px;border-bottom:1px solid rgba(56,189,248,.1);text-align:left}
+    th{background:rgba(15,23,42,.95);color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;position:sticky;top:0}
+    td{font-family:'JetBrains Mono',monospace;font-size:.8rem}
+    .estado-aprobado{color:var(--green);font-weight:700}.estado-reprobado{color:var(--red);font-weight:700}
+    .motivo{color:var(--muted);font-size:.72rem}
+    .tier-badge{display:inline-block;padding:2px 7px;border-radius:5px;font-weight:800;font-size:.7rem;font-family:'JetBrains Mono',monospace}
+    .tier-Splus{background:var(--gold);color:#000}.tier-S{background:var(--green);color:#000}.tier-Aplus{background:#4ade80;color:#000}.tier-A{background:var(--cyan);color:#000}.tier-B{background:var(--violet);color:#000}.tier-C{background:var(--muted);color:#fff}.tier-D{background:var(--red);color:#fff}
+    .acciones{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+    .btn{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;padding:9px 18px;border:none;border-radius:8px;cursor:pointer;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#05070d}
+    .btn.secundario{background:rgba(15,23,42,.8);color:var(--text);border:1px solid var(--border)}
+    #reproducciones{display:none}#reproducciones.visible{display:block}
+    video,audio{width:100%;margin:.6rem 0 1rem;border-radius:10px;border:1px solid var(--border);background:#000}
+    iframe#previewFrame{width:100%;height:140px;border:1px solid var(--border);border-radius:10px;background:#05070d;margin-top:.6rem}
+    ul.lista-repro{list-style:none;padding:0;margin:0}
+    ul.lista-repro li{padding:9px 12px;margin:5px 0;background:rgba(15,23,42,.6);border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.8rem;gap:.5rem}
+    ul.lista-repro button{background:var(--gold);color:#000;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-weight:800}
+    .placeholder-spotify{background:rgba(15,23,42,.6);border:1px dashed var(--border);padding:1rem 1.2rem;border-radius:10px;color:var(--muted);font-size:.85rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">// TEMPO REAL · UNAD · AUDITORÍA MUSICOLÓGICA</div>
+        <h1>🎄 Regalo de Navidad</h1>
+        <p class="sub">Aprobación / reprobación de géneros → reproducción MP3 + MP4</p>
+      </div>
+      <div class="status-chip">SYSTEM ONLINE</div>
+    </header>
 
-const GENEROS_Y_PALABRAS_ODIADAS = [
-  "reggaeton","regueton","reguetón","urbano","bachata","guaracha","champeta","trap","trap soul","dembow","merengue","corridos","chicha","música popular","musica popular","ranchera","mariachi","banda","despecho","cantina","k-pop","korean pop","boy band","teen pop","post-teen pop","canadian pop","latin pop","pop reggaeton","electrocumbia","hyperpop","bubblegum","perreo","bellakeo","tumbado","bélico","belico","malianteo","cumbia villera","exotica","exótica","vallenato","vallenato moderno","nueva ola","balada","ballad","latin ballad","balada romántica","romantic","cortavenas","plancha","música de plancha","música campesina","bolero moderno","old school reggaeton","hip hop","cumbia","hip-hop","rap","drill","phonk","boom bap","grime","hip hop latino","reggae en español","urbano latino","hip hop mexicano","house latino","techengue","tech house","tribal house","rkt","turreo","trap argentino"
-];
+    <section class="panel">
+      <h2><span class="idx">01</span> Cargar catálogo</h2>
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept=".csv,.json">
+        <p><strong>Arrastra</strong> tu <code>playlist_curada.json</code> o <code>playlist_depurada_unad.csv</code></p>
+        <p>o haz clic para seleccionar</p>
+        <p id="nombreArchivo"></p>
+      </div>
+    </section>
 
-const CONTAMINACION_EXTERNA = [
-  "feid","karol g","bad bunny","j balvin","maluma","anuel aa","ozuna","daddy yankee","wisin","yandel","don omar","jowell","randy","nicky jam","tego calderón","tego calderon","ivy queen","arcángel","arcangel","de la ghetto","farruko","rauw alejandro","myke towers","jhayco","jhay cortez","sech","dalex","lenny tavárez","lenny tavarez","justin quiles","manuel turizo","camilo","sebastián yatra","sebastian yatra","piso 21","cnco","nicki nicole","bizarrap","duki","tiago pzk","maria becerra","emilia mernes","tini stoessel","lali esposito","quevedo","rosalía","rosalia","c. tangana","plan b","chencho corleone","maldy","zion & lennox","ñengo flow","nengo flow","cosculluela","farina","natti natasha","becky g","anitta","luísa sonza","luisa sonza","young miko","gabriel mora","tainy","bryant myers","eladio carrión","eladio carrion","noriel","darell","almighty","jon z","kendo kaponi","baby rasta","alexis y fido","trebol clan","hector el father","héctor el father","tito el bambino","magnate y valentino","rkm & ken-y","rakim y ken-y","mishelle master boys","blessd","ryan castro","kris r","pirlo","dfzm","westcol","de la rose","beéle","beele","kapo","boza","danny ocean","jiggy drama","micro tdh","mau y ricky","evaluna","greeicy","rafael pina","lobo","eddie o. cruz","kenny vazquez","mike bahía","mike bahia","llane","chocquibtown","goyo","tostao","slow mike","syko","ñejo","nejo","dalmata","julio voltio","jking","jory boy","mc davo","fatboi","akapellah","dj maff","snow tha product","totoy el frio","fetty wap","300 entertainment","el alfa","tokischa","rochy rd","chimbala","bulin 47","kiko el crazy","yailin","la más viral","la mas viral","shadow blow","mozart la para","lírico en la casa","lirico en la casa","haraca kiko","braulio fogon","angel dior","fetti031","ceky viciny","la insuperable","dowba montana","faraón love shady","faraon love shady","dj victor cardenas","victor cardenas","fumaratto","marcela reyes","dj tiago","juan magán","juan magan","osmani garcia","gente de zona","jacob forever","el micha","yilberking","sebastian roldan","john arrubla","axel house","mesita","bandido","j rodis","aleteo beatz","cornetto","daniel parranda","david valencia","dayvi","dimelo yssa","dj dasten","dj fellon","dj goozo","dj monkey white","dj pereira","dj rocka","dylan moreno","ed martínez","fercho pargas","griimpa","jacobo palacio","javier aguirre","jc arcila","jhondiez","jilbertin mundo","joseph qas","karen méndez","kelly ruiz","las ratas","leeb","linares","lozvan","manco the sound","manguito","martinwhite","massianello","michael ortiz","mr jeison","nati g","nico parga","papuxxx","revelo","samanta duque","santiago cardona","sergio acosta","shaeli","susan díaz","yilberking","romeo santos","aventura","prince royce","juan luis guerra","frank reyes","antony santos","luis vargas","raulin rodriguez","zacarias ferreira","joe veras","hector acosta","el torito","toby love","xtreme","leslie grace","dani j","grupo extra","kewin cosmos","pinto picasso","elvis martinez","ricky martin","omega el fuerte","ala jaza","sujeto oro 24","tulile","amara la negra","silvio mora","los hermanos rosario","elvis crespo","olga tañón","olga tanon","eddy herrera","sergio vargas","wilfrido vargas","fernando villalona","kinito méndez","kinito mendez","rikarena","oro sólido","oro solido","proyecto uno","ilegales","fulanito","sandy & papo","miriam cruz","milly quezada","la makina","el sentir de la bachata","merengue de amor","fanny lu","arce cumbia","victor benachí","peso pluma","natanael cano","fuerza regida","junior h","eslabon armado","grupo frontera","carin león","carin leon","christian nodal","luis r conriquez","tito double p","gabito ballesteros","chino pacas","oscar maydon","xavi","marca mp","marca registrada","grupo firme","banda ms","la arrolladora","calibre 50","los dos carnales","gerardo ortiz","alfredo olivas","julión álvarez","julion alvarez","edén muñoz","eden munoz","espinosa paz","intocable","grupo pesado","diego herrera","joss favela","regulo caro","el komander","mr. black","mr black","kevin florez","kevin flórez","twister el rey","young f","bazurto all stars","charles king","louis towers","el sayayin","el afinaito","papo man","koffe el kafetero","yeison jiménez","yeison jimenez","darío gómez","dario gomez","charrito negro","jessi uribe","paola jara","pipe bueno","dj jailton","luis alberto posada","johnny rivera","jhonny rivera","alzate","francy","arelys henao","marbelle","giovanny ayala","uriel henao","el andariego","hernán gómez","hernan gomez","luisito muñoz","jhon alex castaño","jhon alex castano","fernando burbano","andrés cepeda","andres cepeda","k-ramones","mariachi","ranchenato","alfonso assia","justin bieber","justin timberlake","bts","one direction","psy","kerli","fools garden","taio cruz","chino & nacho","blackpink","twice","stray kids","exo","seventeen","newjeans","aespa","le sserafim","enhypen","ateez","red velvet","itzy","got7","monsta x","bigbang","2ne1","liam payne","louis tomlinson","niall horan","2 chainz","harry styles","camila cabello","olivia rodrigo","billie eilish","meghan trainor","austin mahone","cody simpson","jojo siwa","megan thee stallion","doja cat","ice spice","lil nas x","6ix9ine","lil pump","lil xan","xxxtentacion","ty dolla $ign","juice wrld","lil uzi vert","travis scott","nicki minaj","nicky minaj","cardi b","young thug","gunna","lil baby","kodak black","tyga","french montana","dj khaled","bad gyal","iggy azalea","peter manjarres","peter manjarrés","martin elias","silvestre dangond","martín elías","churo diaz","churo díaz","mono zabaleta","elder dayan","elder dayán","luifer cuello","kvras","cayito dangond","orlando liñan","orlando liñán","ana del castillo","diego daza","karen lizarazo","carlos vives","fonseca","bacilos","morat","juan palau"
-];
+    <section class="panel">
+      <h2><span class="idx">02</span> Auditoría de géneros</h2>
+      <div class="contadores">
+        <div class="contador total"><div class="num" id="numTotal">0</div><div class="lbl">Total pistas</div></div>
+        <div class="contador ok"><div class="num" id="numAprobadas">0</div><div class="lbl">✅ Aprobadas</div></div>
+        <div class="contador bad"><div class="num" id="numReprobadas">0</div><div class="lbl">❌ Reprobadas</div></div>
+      </div>
+      <div class="filtros" id="filtros">
+        <button data-filtro="TODOS" class="activo">TODOS</button>
+        <button data-filtro="APROBADAS">✅ APROBADAS</button>
+        <button data-filtro="REPROBADAS">❌ REPROBADAS</button>
+      </div>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Artista</th><th>Canción</th><th>Género</th><th>Tier</th><th>Estado</th><th>Motivo</th></tr></thead>
+          <tbody id="tbodyAuditoria">
+            <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem;font-family:'JetBrains Mono',monospace;">// Esperando archivo CSV o JSON...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="acciones">
+        <button class="btn" id="btnExportar">💾 EXPORTAR JSON</button>
+        <button class="btn secundario" id="btnLimpiar">🗑️ LIMPIAR</button>
+      </div>
+    </section>
 
-const S_PLUS_ARTISTAS = ["kondo","kenji yamamoto","super mario 64","gmb sound team","rozen","pontus hultgren","sezon","gaming world","jonnas heisenberg","lionmight","hans zimmer","john williams","beethoven","vivaldi","bach","wagner","tchaikovsky","michael jackson","whitney houston","queen","linkin park","led zeppelin","pink floyd","the beatles","john lennon","daft punk","stardust","thomas bangalter","tiësto","héctor lavoe","hector lavoe","willie colón","willie colon","el gran combo","grupo niche","joe arroyo","celia cruz","rubén blades","ruben blades","richie ray","bobby cruz"];
-const S_ARTISTAS = ["alan silvestri","carl orff","rossini","delibes","era","michael hunter","danny elfman","al green","james brown","louis armstrong","justice","madonna","lady gaga","cher","prince","céline dion","adele","elton john","george michael","wham!","abba","kate bush","ac/dc","guns n' roses","the rolling stones","nirvana","evanescence","system of a down","coldplay","radiohead","david bowie","bob marley","robert miles","atb","darude","gigi d'agostino","moby","cyndi lauper","sidewalks and skeletons","oscar d'león","oscar d'leon","r.e.m.","la dimensión latina","fruko","tito puente","frankie ruiz","tito nieves","eddie santiago","gilberto santa rosa","ismael rivera","cheo feliciano","mon rivera","adalberto santiago","la-33"];
-const A_PLUS_ARTISTAS = ["ricardo silva","adrian barba","aaron montalvo","anthony lo re","bee gees","irene cara","michael sembello","berlin","vangelis","the weeknd","bruno mars","alicia keys","beyoncé","roxette","britney spears","rihanna","a-ha","tears for fears","eurythmics","alphaville","a flock of seagulls","laura branigan","cutting crew","billy ocean","starship","bonnie tyler","earth, wind & fire","gloria gaynor","dido","tevin campbell","lana del rey","crowded house","patrice rushen","gorillaz","dead by sunrise","green day","bon jovi","aerosmith","red hot chili peppers","scorpions","black sabbath","metallica","judas priest","iron maiden","eagles","toto","lynyrd skynyrd","muse","soda stereo","heart","avicii","swedish house mafia","calvin harris","bob sinclar","eric prydz","disclosure","ace of base","alice deejay","la bouche","snap!","corona","patricia teherán","rafael orozco","binomio de oro","jerry rivera","maelo ruiz","luis enrique","víctor manuelle","victor manuelle","andy montañez","sonora matancera","the latin brothers","roberto roena","tito rojas","hansel y raul","la suprema corte","luisito ayala","puerto rican power","orquesta inmensidad","edgar joel","ray de la paz","alfredo linares","tnt band","sexteto juventud","charanga america","wayne gorbea","original de manzanillo","los satélites","los satelites","los jovenes del hierro","cheo andujar","avenged sevenfold"];
-const A_ARTISTAS = ["eminem","coolio","stan bush","paramore","the white stripes","kid cudi","ratatat","hombres g","la unión","los enanitos verdes","caifanes","los prisioneros","la ley","juanes","julieta venegas","drowning pool","alejandro fernández","the calling","bad wolves","dua lipa","kylie minogue","sia","christina aguilera","ariana grande","onerepublic","m83","mgmt","capital cities","foster the people","glass animals","twenty one pilots","nelly furtado","alanis morissette","stromae","miki matsubara","videoclub","the beach boys","kool & the gang","lipps inc.","la oreja de van gogh","miranda!","desireless","shakira","limp bizkit","papa roach","three days grace","breaking benjamin","seether","oasis","the verve","blur","kiss","ramones","depeche mode","x-ecutioners","the cranberries","dragonforce","maná","rata blanca","david guetta","martin garrix","benny benassi","alesso","axwell","madeon","guru josh","mauro picotto","c & c music factory","robin s","technotronic","2 unlimited","culture beat","gala","eiffel 65","fancy","pastor lopez","rodolfo aicardi","corraleros de majagual","lisandro meza","alfredo gutierrez","afrosound","la sonora dinamita","los melódicos","armando hernandez","el combo de las estrellas","adolfo echeverria","vicente fernández","marco antonio solís","los bukis","rey ruiz","david pabon","david pabón","lebrón brothers","los hijos de puerto rico","orquesta los adolecente","galy galiano","billo's","dr. dre","snoop dogg","50 cent","ice cube","jay-z","jaÿ-z","fort minor","nach","miguel morales","los diablitos","jesús manuel estrada","jesus manuel estrada","los inquietos del vallenato","nelson velasquez","nelson velásquez","los chiches del vallenato","los gigantes del vallenato","hebert vargas","diomedes díaz","diomedes diaz","otto serge","los hermanos zuleta","silvio brito","ivan villazon","iván villazón","beto zabaleta","sagitario","victor nain","jesús manuel","omar geles","jean carlos centeno","jorge oñate","jorge onate","alejo durán","alejo duran","escalona","rafael escalona","leandro díaz","leandro diaz","calixto ochoa","emiliano zuleta","poncho zuleta","los betos","farid ortiz","adanies díaz","adanies diaz","marcos díaz","marcos diaz","armando mendoza","el caballero gaucho","los playas","románticos del vallenato","romanticos del vallenato"];
-const B_ARTISTAS = ["4 non blondes","zarcort","itowngameplay","jamie lynn spears","drake bell","will smith","pharrell williams","post malone","teddybears","ava max","katy perry","ed sheeran","maroon 5","backstreet boys","*nsync","new kids on the block","spice girls","black eyed peas","usher","clean bandit","robbie williams","savage garden","vanessa carlton","daniel powter","john newman","jason mraz","kesha","jessie j","tom odell","lewis capaldi","benson boone","lorde","rockwell","rick astley","sabrina","september","saint motel","the strumbellas","bebe rexha","taylor swift","miley cyrus","carly rae jepsen","zara larsson","ellie goulding","aleks syntek","carlos baute","belinda","jesse & joy","axel","cabas","manuel medrano","carla morrison","magic!","enrique iglesias","nickelback","3 doors down","hoobastank","sum 41","skillet","the rasmus","joan jett","foreigner","air supply","europe","survivor","poison","chuck berry","vilma palma","los abuelos de la nada","opus","house of pain","mc hammer","macklemore","canserbero","chris brown","robin schulz","kygo","nero","don diablo","duck sauce","a-trak","edward maya","alexandra stan","o-zone","vengaboys","haddaway","dr. alban","scooter","modern talking","baltimora","whigfield","scatman john","a touch of class","junior senior","dan balan","yves larock","white town","f.r. david","danekoo1","egzod","vanze","009 sound system","royal gigolos","jorge celedón","felipe peláez","los embajadores vallenatos","los 50 de joselito","los tupamaros","orquesta aragón","willie gonzalez","willie gonzález","viti ruiz","tony vega","nelson y sus estrellas","hernán rojas","los warahuaco","la gran banda caleña","lucho y rafa","leonel ospina","jose muñoz","gildardo montoya","joaquin bedoya","hernan dario","bernardo sanchez","las chicas del can","jennifer peña","sabrina carpenter","sonny & cher","cascada","kelly rowland","tove lo","drake","laura pausini","natalie imbruglia","the primitives","b.j. thomas","teriyaki boyz","ludacris","sammy adams","djo","chad kroeger","wiz khalifa","alan walker","vitamin c","animi","artificial fear","seal","nelly","jennifer lopez","pitbull","akon","travie mccoy","b.o.b","jordin sparks"];
-const C_ARTISTAS = ["flo rida","sean paul","lmfao","jason derulo","charlie puth","shawn mendes","selena gomez","naughty boy","iyaz","gym class heroes","robin thicke","24kgoldn","kina","powfu","sombr","ravyn lenae","oliver tree","imagine dragons","crazy town","lifehouse","new radicals","spin doctors","the outfield","richard marx","living colour","cheap trick","pilot","remy zero","arrows to athens","crooked stilo","the chainsmokers","alok","felix jaehn","seeb","bingo players","tony igy","yolanda be cool","jack ü","skrillex","david may","janji","miway","kanye west","kaleth morales"];
+    <section class="panel" id="reproducciones">
+      <h2><span class="idx">03</span> Reproducciones</h2>
+      <h3 style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);margin:.5rem 0 .2rem;">🎬 VIDEO COMPLETO</h3>
+      <video id="video" controls preload="metadata">
+        <source src="video/video1.mp4" type="video/mp4">
+      </video>
+      <h3 style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);margin:1.2rem 0 .2rem;">🎵 AUDIO MP3</h3>
+      <audio id="audio" controls preload="metadata"></audio>
+      <ul class="lista-repro" id="listaRepro"></ul>
+      <iframe id="previewFrame" title="Vista previa"></iframe>
+      <h3 style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);margin:1.2rem 0 .2rem;">🟢 SPOTIFY</h3>
+      <div class="placeholder-spotify"><strong>// Standby</strong> — Requiere Premium + OAuth. Módulo inactivo por ser app gratuita.</div>
+    </section>
+  </div>
 
-function parseCSV(texto, separador = ",") {
-  const filas = []; let fila = [], campo = "", enComillas = false;
-  for (let i = 0; i < texto.length; i++) {
-    const c = texto[i];
-    if (enComillas) {
-      if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; }
-      else if (c === '"') enComillas = false;
-      else campo += c;
-    } else {
-      if (c === '"') enComillas = true;
-      else if (c === separador) { fila.push(campo); campo = ""; }
-      else if (c === "\n" || c === "\r") {
-        if (campo !== "" || fila.length) { fila.push(campo); filas.push(fila); fila = []; campo = ""; }
-        if (c === "\r" && texto[i + 1] === "\n") i++;
-      } else campo += c;
+  <script>
+    const GENEROS_ODIADOS = ["reggaeton","regueton","reguetón","urbano","bachata","guaracha","champeta","trap","dembow","merengue","corridos","chicha","música popular","musica popular","ranchera","mariachi","banda","despecho","cantina","k-pop","korean pop","boy band","teen pop","latin pop","pop reggaeton","electrocumbia","hyperpop","bubblegum","perreo","bellakeo","tumbado","bélico","belico","malianteo","cumbia villera","exotica","exótica","vallenato","vallenato moderno","nueva ola","balada","ballad","balada romántica","romantic","cortavenas","plancha","bolero moderno","old school reggaeton","hip hop","cumbia","hip-hop","rap","drill","phonk","boom bap","grime","hip hop latino","urbano latino","hip hop mexicano","house latino","techengue","tech house","tribal house","rkt","turreo","trap argentino"];
+    const CONTAMINACION = ["feid","karol g","bad bunny","j balvin","maluma","anuel aa","ozuna","daddy yankee","wisin","yandel","don omar","nicky jam","tego calderón","arcángel","arcangel","farruko","rauw alejandro","myke towers","jhayco","jhay cortez","sech","dalex","manuel turizo","camilo","sebastián yatra","piso 21","cnco","bizarrap","duki","maria becerra","emilia mernes","tini stoessel","quevedo","rosalía","rosalia","c. tangana","plan b","chencho corleone","ñengo flow","nengo flow","cosculluela","natti natasha","becky g","anitta","young miko","eladio carrión","noriel","darell","el alfa","tokischa","chimbala","bulin 47","kiko el crazy","yailin","mozart la para","haraca kiko","faraón love shady","fumaratto","marcela reyes","juan magán","gente de zona","yilberking","victor cardenas","romeo santos","aventura","prince royce","juan luis guerra","frank reyes","antony santos","hector acosta","el torito","toby love","xtreme","grupo extra","ricky martin","omega el fuerte","ala jaza","elvis crespo","olga tañón","olga tanon","eddy herrera","sergio vargas","wilfrido vargas","fernando villalona","kinito méndez","oro sólido","proyecto uno","fanny lu","peso pluma","natanael cano","fuerza regida","junior h","eslabon armado","grupo frontera","carin león","christian nodal","luis r conriquez","tito double p","chino pacas","xavi","marca mp","grupo firme","la arrolladora","calibre 50","gerardo ortiz","julión álvarez","edén muñoz","intocable","grupo pesado","diego herrera","joss favela","regulo caro","el komander","mr. black","kevin florez","twister el rey","young f","bazurto all stars","charles king","el sayayin","papo man","yeison jiménez","yeison jimenez","darío gómez","charrito negro","jessi uribe","paola jara","pipe bueno","luis alberto posada","johnny rivera","jhonny rivera","arelys henao","marbelle","giovanny ayala","el andariego","hernán gómez","andrés cepeda","andres cepeda","mariachi","justin bieber","justin timberlake","bts","one direction","blackpink","twice","stray kids","exo","seventeen","newjeans","aespa","enhypen","ateez","red velvet","itzy","got7","monsta x","bigbang","2ne1","harry styles","camila cabello","olivia rodrigo","billie eilish","meghan trainor","megan thee stallion","doja cat","ice spice","lil nas x","6ix9ine","lil pump","xxxtentacion","juice wrld","lil uzi vert","travis scott","nicki minaj","cardi b","young thug","gunna","lil baby","kodak black","tyga","french montana","dj khaled","bad gyal","iggy azalea","peter manjarres","martin elias","silvestre dangond","churo diaz","mono zabaleta","luifer cuello","cayito dangond","orlando liñan","ana del castillo","diego daza","carlos vives","fonseca","bacilos","morat","juan palau"];
+    const S_PLUS = ["kondo","kenji yamamoto","super mario 64","gmb sound team","rozen","pontus hultgren","sezon","gaming world","hans zimmer","john williams","beethoven","vivaldi","bach","wagner","tchaikovsky","michael jackson","whitney houston","queen","linkin park","led zeppelin","pink floyd","the beatles","john lennon","daft punk","stardust","thomas bangalter","tiësto","héctor lavoe","hector lavoe","willie colón","willie colon","el gran combo","grupo niche","joe arroyo","celia cruz","rubén blades","ruben blades","richie ray","bobby cruz"];
+    const S_LIST = ["alan silvestri","carl orff","rossini","delibes","era","michael hunter","danny elfman","al green","james brown","louis armstrong","justice","madonna","lady gaga","cher","prince","céline dion","adele","elton john","george michael","wham!","abba","kate bush","ac/dc","guns n' roses","the rolling stones","nirvana","evanescence","system of a down","coldplay","radiohead","david bowie","bob marley","robert miles","atb","darude","gigi d'agostino","moby","cyndi lauper","oscar d'león","oscar d'leon","r.e.m.","la dimensión latina","fruko","tito puente","frankie ruiz","tito nieves","eddie santiago","gilberto santa rosa","ismael rivera","cheo feliciano","mon rivera","adalberto santiago","la-33"];
+    const A_PLUS = ["bee gees","irene cara","michael sembello","berlin","vangelis","the weeknd","bruno mars","alicia keys","beyoncé","roxette","britney spears","rihanna","a-ha","tears for fears","eurythmics","alphaville","a flock of seagulls","laura branigan","cutting crew","billy ocean","starship","bonnie tyler","earth, wind & fire","gloria gaynor","dido","tevin campbell","lana del rey","crowded house","patrice rushen","gorillaz","dead by sunrise","green day","bon jovi","aerosmith","red hot chili peppers","scorpions","black sabbath","metallica","judas priest","iron maiden","eagles","toto","lynyrd skynyrd","muse","soda stereo","heart","avicii","swedish house mafia","calvin harris","bob sinclar","eric prydz","disclosure","ace of base","alice deejay","la bouche","snap!","corona","patricia teherán","rafael orozco","binomio de oro","jerry rivera","maelo ruiz","luis enrique","víctor manuelle","victor manuelle","andy montañez","sonora matancera","the latin brothers","roberto roena","tito rojas","hansel y raul","la suprema corte","luisito ayala","puerto rican power","orquesta inmensidad","edgar joel","ray de la paz","alfredo linares","sexteto juventud","charanga america","wayne gorbea","los satélites","los jovenes del hierro","cheo andujar","avenged sevenfold"];
+    const A_LIST = ["eminem","coolio","stan bush","paramore","the white stripes","kid cudi","ratatat","hombres g","la unión","los enanitos verdes","caifanes","los prisioneros","la ley","juanes","julieta venegas","drowning pool","alejandro fernández","the calling","bad wolves","dua lipa","kylie minogue","sia","christina aguilera","ariana grande","onerepublic","m83","mgmt","capital cities","foster the people","glass animals","twenty one pilots","nelly furtado","alanis morissette","stromae","miki matsubara","videoclub","the beach boys","kool & the gang","lipps inc.","la oreja de van gogh","miranda!","desireless","shakira","limp bizkit","papa roach","three days grace","breaking benjamin","seether","oasis","the verve","blur","kiss","ramones","depeche mode","the cranberries","dragonforce","maná","rata blanca","david guetta","martin garrix","benny benassi","alesso","axwell","madeon","guru josh","mauro picotto","c & c music factory","robin s","technotronic","2 unlimited","culture beat","gala","eiffel 65","fancy","pastor lopez","rodolfo aicardi","corraleros de majagual","lisandro meza","alfredo gutierrez","afrosound","la sonora dinamita","los melódicos","armando hernandez","el combo de las estrellas","vicente fernández","marco antonio solís","los bukis","rey ruiz","david pabon","david pabón","lebrón brothers","orquesta los adolecente","galy galiano","billo's","dr. dre","snoop dogg","50 cent","ice cube","jay-z","jaÿ-z","fort minor","nach","miguel morales","los diablitos","jesús manuel estrada","los inquietos del vallenato","nelson velasquez","los chiches del vallenato","los gigantes del vallenato","diomedes díaz","otto serge","los hermanos zuleta","silvio brito","ivan villazon","beto zabaleta","victor nain","jesús manuel","omar geles","jean carlos centeno","jorge oñate","alejo durán","rafael escalona","leandro díaz","calixto ochoa","emiliano zuleta","poncho zuleta","los betos","farid ortiz","adanies díaz","marcos díaz","armando mendoza","los playas","románticos del vallenato"];
+    const B_LIST = ["4 non blondes","zarcort","itowngameplay","jamie lynn spears","drake bell","will smith","pharrell williams","post malone","teddybears","ava max","katy perry","ed sheeran","maroon 5","backstreet boys","*nsync","new kids on the block","spice girls","black eyed peas","usher","clean bandit","robbie williams","savage garden","vanessa carlton","daniel powter","john newman","jason mraz","kesha","jessie j","tom odell","lewis capaldi","lorde","rockwell","rick astley","sabrina","september","saint motel","the strumbellas","bebe rexha","taylor swift","miley cyrus","carly rae jepsen","zara larsson","ellie goulding","aleks syntek","carlos baute","belinda","jesse & joy","axel","cabas","manuel medrano","carla morrison","magic!","enrique iglesias","nickelback","3 doors down","hoobastank","sum 41","skillet","the rasmus","joan jett","foreigner","air supply","europe","survivor","poison","chuck berry","vilma palma","los abuelos de la nada","opus","house of pain","mc hammer","macklemore","canserbero","chris brown","robin schulz","kygo","don diablo","duck sauce","edward maya","o-zone","vengaboys","haddaway","dr. alban","scooter","modern talking","baltimora","whigfield","scatman john","junior senior","dan balan","white town","egzod","vanze","009 sound system","royal gigolos","jorge celedón","felipe peláez","los embajadores vallenatos","los 50 de joselito","los tupamaros","orquesta aragón","willie gonzález","viti ruiz","tony vega","nelson y sus estrellas","hernán rojas","los warahuaco","la gran banda caleña","lucho y rafa","leonel ospina","jose muñoz","joaquin bedoya","las chicas del can","jennifer peña","sabrina carpenter","sonny & cher","cascada","kelly rowland","tove lo","drake","laura pausini","natalie imbruglia","the primitives","b.j. thomas","teriyaki boyz","ludacris","sammy adams","djo","chad kroeger","wiz khalifa","alan walker","vitamin c","seal","nelly","jennifer lopez","pitbull","akon","travie mccoy","b.o.b","jordin sparks"];
+    const C_LIST = ["flo rida","sean paul","lmfao","jason derulo","charlie puth","shawn mendes","selena gomez","naughty boy","iyaz","gym class heroes","robin thicke","24kgoldn","kina","powfu","sombr","ravyn lenae","oliver tree","imagine dragons","crazy town","lifehouse","new radicals","spin doctors","the outfield","richard marx","living colour","cheap trick","pilot","remy zero","arrows to athens","crooked stilo","the chainsmokers","alok","felix jaehn","seeb","bingo players","tony igy","yolanda be cool","jack ü","skrillex","david may","janji","miway","kanye west","kaleth morales"];
+
+    const $ = (id) => document.getElementById(id);
+    let pistas = [], filtroActual = "TODOS", mediaAudio = {}, mediaVideo = [];
+
+    function slug(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"");}
+
+    function parseCSV(texto, sep=","){
+      const filas=[];let fila=[],campo="",q=false;
+      for(let i=0;i<texto.length;i++){const c=texto[i];
+        if(q){if(c==='"'&&texto[i+1]==='"'){campo+='"';i++;}else if(c==='"')q=false;else campo+=c;}
+        else{if(c==='"')q=true;else if(c===sep){fila.push(campo);campo="";}
+          else if(c==="\n"||c==="\r"){if(campo!==""||fila.length){fila.push(campo);filas.push(fila);fila=[];campo="";}if(c==="\r"&&texto[i+1]==="\n")i++;}
+          else campo+=c;}}
+      if(campo!==""||fila.length){fila.push(campo);filas.push(fila);}
+      return filas;
     }
-  }
-  if (campo !== "" || fila.length) { fila.push(campo); filas.push(fila); }
-  return filas;
-}
-function detectarSeparador(texto) {
-  const primera = texto.split("\n")[0];
-  const conteo = { ",": 0, ";": 0, "\t": 0 };
-  for (const c of primera) if (c in conteo) conteo[c]++;
-  return Object.entries(conteo).sort((a, b) => b[1] - a[1])[0][0];
-}
+    function detectarSep(t){const l=t.split("\n")[0];const c={",":0,";":0,"\t":0};for(const ch of l)if(ch in c)c[ch]++;return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0];}
 
-function normalizarPista(obj) {
-  const g = (k) => obj[k] ?? obj[k.toLowerCase()] ?? "";
-  return {
-    artistas: String(g("Artist Name(s)") || g("artista") || g("artist") || "").trim(),
-    cancion:  String(g("Track Name") || g("cancion") || g("track") || "").trim(),
-    generos:  String(g("Genres") || g("generos") || g("genre") || "").trim(),
-    album:    String(g("Album Name") || g("album") || "").trim(),
-    sello:    String(g("Record Label") || g("sello") || "").trim(),
-    duracion: Number(g("Duration (ms)") || g("duracion") || 1) || 0,
-    tierCSV:  String(g("Rango_Tier") || g("tier") || "").trim().toUpperCase()
-  };
-}
-
-function auditarPista(pista) {
-  const artistas = pista.artistas.toLowerCase();
-  const cancion  = pista.cancion.toLowerCase();
-  const generos  = pista.generos.toLowerCase();
-  const album    = pista.album.toLowerCase();
-  const sello    = pista.sello.toLowerCase();
-
-  if (!cancion || cancion === "nan" || !artistas || artistas === "nan" || pista.duracion <= 0) {
-    return { estado: "REPROBADA", motivo: "Pista corrupta / sin metadatos", tier: "D" };
-  }
-
-  const excepciones = [
-    { t: () => cancion.includes("bendita tu luz") && artistas.includes("maná"), tier: "B" },
-    { t: () => cancion.includes("nothing really matters") && artistas.includes("peter rauhofer"), tier: "A" },
-    { t: () => cancion.includes("eye of the tiger"), tier: "A+" },
-    { t: () => cancion.includes("work") && artistas.includes("rihanna"), tier: "D" },
-    { t: () => artistas.includes("shakira") && /urbano|reggaeton|trap/.test(generos), tier: "D" },
-    { t: () => artistas.includes("bebe rexha") && artistas.includes("nicki minaj"), tier: "B" },
-    { t: () => artistas.includes("bruno mars") && artistas.includes("cardi b"), tier: "A+" },
-    { t: () => artistas.includes("kylie minogue"), tier: "A" },
-    { t: () => artistas.includes("ariana grande") && artistas.includes("iggy azalea"), tier: "A" },
-    { t: () => artistas.includes("dua lipa") && artistas.includes("dababy"), tier: "A" },
-    { t: () => artistas.includes("the weeknd") && artistas.includes("playboi carti"), tier: "A+" },
-    { t: () => artistas.includes("jesús manuel"), tier: "A" },
-    { t: () => artistas.includes("justin bieber"), tier: "D" },
-    { t: () => artistas.includes("the chainsmokers"), tier: "A" },
-    { t: () => artistas.includes("vicente fernández"), tier: "A" },
-    { t: () => artistas.includes("miway"), tier: "C" }
-  ];
-  for (const ex of excepciones) {
-    if (ex.t()) return { estado: ex.tier === "D" ? "REPROBADA" : "APROBADA", motivo: "Excepción manual (lista)", tier: ex.tier };
-  }
-
-  const unaPalabra = ["merengue","bachata","exótica","guaracha","trap","hip hop","champeta","corridos bélicos","corrido","ranchera","mariachi","música popular","música campesina","cumbia","electrocumbia","chicha"];
-  if (unaPalabra.includes(generos.trim())) return { estado: "REPROBADA", motivo: "Género vetado: " + generos.trim(), tier: "D" };
-
-  if (CONTAMINACION_EXTERNA.some(c => artistas.includes(c) || album.includes(c) || sello.includes(c))) {
-    return { estado: "REPROBADA", motivo: "Artista/álbum/sello en lista de vetados", tier: "D" };
-  }
-
-  const blancas = [
-    { l: S_PLUS_ARTISTAS, t: "S+" }, { l: S_ARTISTAS, t: "S" },
-    { l: A_PLUS_ARTISTAS, t: "A+" }, { l: A_ARTISTAS, t: "A" },
-    { l: B_ARTISTAS, t: "B" },       { l: C_ARTISTAS, t: "C" }
-  ];
-  for (const { l, t } of blancas) {
-    if (l.some(k => artistas.includes(k))) return { estado: "APROBADA", motivo: "Lista blanca " + t, tier: t };
-  }
-
-  if (GENEROS_Y_PALABRAS_ODIADAS.some(p => generos.includes(p) || album.includes(p) || cancion.includes(p))) {
-    return { estado: "REPROBADA", motivo: "Género vetado por palabra clave", tier: "D" };
-  }
-
-  return { estado: "APROBADA", motivo: "Sin vetos detectados", tier: pista.tierCSV || "C" };
-}
-
-    /* ============================================================
-   PARTE 2 de 2 — DOM, MEDIA AUTOMÁTICA, RENDER E INIT
-   ============================================================ */
-
-let pistas = [];
-let filtroActual = "TODOS";
-let mediaAudio = {};
-let mediaVideo = [];
-
-const $ = (id) => document.getElementById(id);
-const dropzone = $("dropzone");
-const fileInput = $("fileInput");
-const nombreArchivo = $("nombreArchivo");
-const tbody = $("tbodyAuditoria");
-
-function slug(s) {
-  return String(s || "")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
-}
-function clavesPista(p) {
-  const a = slug(p.artistas), c = slug(p.cancion);
-  return [`${a}__${c}`, `${a}_${c}`, `${a}-${c}`, `${c}`, `${c}__${a}`, `${c}_${a}`];
-}
-function urlAudioPara(p) {
-  for (const k of clavesPista(p)) if (mediaAudio[k]) return mediaAudio[k];
-  return `audio/${slug(p.artistas)}__${slug(p.cancion)}.mp3`;
-}
-function urlVideoPara(i = 0) {
-  if (mediaVideo.length) return mediaVideo[Math.min(i, mediaVideo.length - 1)];
-  return "video/video1.mp4";
-}
-
-async function cargarMediaAutomatica() {
-  const manifiestos = ["media_manifest.json","datos/media_manifest.json","archivos.json","datos/archivos.json","media.json"];
-  for (const url of manifiestos) {
-    try {
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) continue;
-      const json = await res.json();
-      if (Array.isArray(json.audios)) {
-        json.audios.forEach(a => {
-          if (typeof a === "string") mediaAudio[slug(a.replace(/\.[^.]+$/, ""))] = a;
-          else if (a && (a.ruta || a.src || a.archivo)) {
-            const ruta = a.ruta || a.src || a.archivo;
-            mediaAudio[slug(a.clave || a.nombre || ruta.replace(/\.[^.]+$/, ""))] = ruta;
-          }
-        });
-      } else if (json.audios && typeof json.audios === "object") {
-        Object.entries(json.audios).forEach(([k, v]) => mediaAudio[slug(k)] = String(v));
-      }
-      if (Array.isArray(json.videos)) {
-        mediaVideo = json.videos.map(v => typeof v === "string" ? v : (v.ruta || v.src || v.archivo)).filter(Boolean);
-      } else if (typeof json.video === "string") {
-        mediaVideo = [json.video];
-      }
-      break;
-    } catch (err) { console.warn("[media] no se pudo leer", url, err); }
-  }
-  aplicarRutasDelCatalogo();
-  renderVideoFrame();
-}
-function aplicarRutasDelCatalogo() {
-  pistas.forEach(p => {
-    const raw = p._raw || {};
-    const ruta = raw.audio || raw.mp3 || raw.archivo_audio || raw.Audio || "";
-    if (ruta) mediaAudio[slug(p.artistas) + "__" + slug(p.cancion)] = ruta;
-    const v = raw.video || raw.mp4 || raw.archivo_video || "";
-    if (v && !mediaVideo.includes(v)) mediaVideo.push(v);
-  });
-}
-function renderVideoFrame() {
-  const video = $("video");
-  if (!video) return;
-  const src = urlVideoPara(0);
-  const source = video.querySelector("source");
-  if (source) source.setAttribute("src", src);
-  else { const s = document.createElement("source"); s.src = src; s.type = "video/mp4"; video.appendChild(s); }
-  video.load();
-}
-function actualizarPreviewFrame(tipo, src, titulo) {
-  const frame = $("previewFrame");
-  if (!frame) return;
-  frame.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#05070d;color:#e2e8f0;font-family:JetBrains Mono,monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;}h3{margin:0 0 10px;color:#22d3ee;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;}${tipo==="audio"?"audio{width:92%;}":"video{width:96%;max-height:85vh;border-radius:10px;background:#000;}"}</style></head><body><h3>${titulo}</h3>${tipo==="audio"?`<audio controls autoplay src="${src}"></audio>`:`<video controls autoplay src="${src}"></video>`}</body></html>`;
-}
-
-dropzone?.addEventListener("click", () => fileInput.click());
-dropzone?.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
-dropzone?.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
-dropzone?.addEventListener("drop", (e) => { e.preventDefault(); dropzone.classList.remove("dragover"); if (e.dataTransfer.files.length) procesarArchivo(e.dataTransfer.files[0]); });
-fileInput?.addEventListener("change", (e) => { if (e.target.files.length) procesarArchivo(e.target.files[0]); });
-
-function procesarArchivo(file) {
-  if (nombreArchivo) nombreArchivo.textContent = "📄 " + file.name;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    try {
-      const texto = e.target.result;
-      let datos = [];
-      if (file.name.toLowerCase().endsWith(".json")) {
-        const parsed = JSON.parse(texto);
-        datos = Array.isArray(parsed) ? parsed : (parsed.pistas || parsed.tracks || parsed.canciones || []);
-      } else {
-        const sep = detectarSeparador(texto);
-        const filas = parseCSV(texto, sep);
-        const cab = filas[0].map(c => c.trim());
-        datos = filas.slice(1).map(f => {
-          const o = {};
-          cab.forEach((c, i) => { o[c] = f[i] ?? ""; });
-          return o;
-          }
-      cargarPistas(datos);
-    } catch (err) {
-      alert("Error leyendo archivo: " + err.message);
+    function normalizar(obj){
+      const g=k=>obj[k]??obj[k.toLowerCase()]??"";
+      return{artistas:String(g("Artist Name(s)")||g("artista")||g("artist")||"").trim(),
+        cancion:String(g("Track Name")||g("cancion")||g("track")||"").trim(),
+        generos:String(g("Genres")||g("generos")||g("genre")||"").trim(),
+        album:String(g("Album Name")||g("album")||"").trim(),
+        sello:String(g("Record Label")||g("sello")||"").trim(),
+        duracion:Number(g("Duration (ms)")||g("duracion")||1)||0,
+        tierCSV:String(g("Rango_Tier")||g("tier")||"").trim().toUpperCase()};
     }
-  };
-  reader.readAsText(file, "UTF-8");
-}
 
-function cargarPistas(datos) {
-  pistas = datos.map(d => {
-    const p = normalizarPista(d);
-    const v = auditarPista(p);
-    return { ...p, ...v, _raw: d };
-  });
-  aplicarRutasDelCatalogo();
-  renderizar();
-  $("reproducciones")?.classList.add("visible");
-  renderVideoFrame();
-}
-
-function renderizar() {
-  const filtradas = filtroActual === "TODOS"
-    ? pistas
-    : pistas.filter(p => filtroActual === "APROBADAS" ? p.estado === "APROBADA" : p.estado === "REPROBADA");
-
-  const total = pistas.length;
-  const ok = pistas.filter(p => p.estado === "APROBADA").length;
-  const bad = total - ok;
-
-  if ($("numTotal")) $("numTotal").textContent = total;
-  if ($("numAprobadas")) $("numAprobadas").textContent = ok;
-  if ($("numReprobadas")) $("numReprobadas").textContent = bad;
-
-  if (!tbody) return;
-
-  if (!filtradas.length) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem;font-family:'JetBrains Mono',monospace;">// Sin resultados para este filtro</td></tr>`;
-    renderListaRepro([]);
-    return;
-  }
-
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[c]));
-
-  tbody.innerHTML = filtradas.map(p => {
-    const esOk = p.estado === "APROBADA";
-    return `
-      <tr>
-        <td>${esc(p.artistas)}</td>
-        <td>${esc(p.cancion)}</td>
-        <td>${esc(p.generos)}</td>
-        <td>${badgeTierHTML(p.tier)}</td>
-        <td class="${esOk ? "estado-aprobado" : "estado-reprobado"}">${esOk ? "✅ APROBADA" : "❌ REPROBADA"}</td>
-        <td class="motivo">${esc(p.motivo)}</td>
-      </tr>`;
-  }).join("");
-
-  renderListaRepro(filtradas.filter(p => p.estado === "APROBADA"));
-}
-
-function badgeTierHTML(t) {
-  const cls = t === "S+" ? "tier-Splus"
-            : t === "S"  ? "tier-S"
-            : t === "A+" ? "tier-Aplus"
-            : t === "A"  ? "tier-A"
-            : t === "B"  ? "tier-B"
-            : t === "C"  ? "tier-C"
-            : "tier-D";
-  return `<span class="tier-badge ${cls}">${t || "—"}</span>`;
-}
-
-function renderListaRepro(aprobadas) {
-  const ul = $("listaRepro");
-  if (!ul) return;
-
-  if (!aprobadas.length) {
-    ul.innerHTML = `<li style="justify-content:center;color:var(--muted);">// Sin pistas aprobadas para reproducir</li>`;
-    return;
-  }
-
-  ul.innerHTML = aprobadas.map((p) => {
-    const src = urlAudioPara(p);
-    return `
-      <li>
-        <span>${badgeTierHTML(p.tier)} ${p.artistas} — ${p.cancion}</span>
-        <button data-src="${src}" data-titulo="${p.artistas} — ${p.cancion}">▶</button>
-      </li>`;
-  }).join("");
-
-  ul.querySelectorAll("button[data-src]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const src = btn.dataset.src;
-      const audio = $("audio");
-      if (audio) {
-        audio.src = src;
-        audio.play().catch(() => console.warn("No se encontró audio:", src));
-      }
-      actualizarPreviewFrame("audio", src, btn.dataset.titulo);
-    });
-  });
-}
-
-$("filtros")?.addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-filtro]");
-  if (!btn) return;
-  document.querySelectorAll("#filtros button").forEach(b => b.classList.remove("activo"));
-  btn.classList.add("activo");
-  filtroActual = btn.dataset.filtro;
-  renderizar();
-});
-
-$("btnExportar")?.addEventListener("click", () => {
-  if (!pistas.length) { alert("No hay pistas cargadas para exportar."); return; }
-  const salida = {
-    generado: new Date().toISOString(),
-    total: pistas.length,
-    aprobadas: pistas.filter(p => p.estado === "APROBADA").length,
-    reprobadas: pistas.filter(p => p.estado === "REPROBADA").length,
-    pistas: pistas.map(p => ({
-      artista: p.artistas,
-      cancion: p.cancion,
-      generos: p.generos,
-      album: p.album,
-      tier: p.tier,
-      estado: p.estado,
-      motivo: p.motivo,
-      audio: urlAudioPara(p)
-    }))
-  };
-  const blob = new Blob([JSON.stringify(salida, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "auditoria_resultado.json";
-  document.body.appendChild(a); a.click(); a.remove();
-  URL.revokeObjectURL(a.href);
-});
-
-$("btnLimpiar")?.addEventListener("click", () => {
-  pistas = [];
-  filtroActual = "TODOS";
-  if (nombreArchivo) nombreArchivo.textContent = "";
-  document.querySelectorAll("#filtros button").forEach(b => b.classList.remove("activo"));
-  document.querySelector("#filtros button[data-filtro='TODOS']")?.classList.add("activo");
-  renderizar();
-  $("reproducciones")?.classList.remove("visible");
-});
-
-async function cargarAutomatico() {
-  const fuentes = ["playlist_curada.json", "playlist_depurada_unad.csv"];
-  for (const url of fuentes) {
-    try {
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) continue;
-      const texto = await res.text();
-      let datos = [];
-
-      if (url.endsWith(".json")) {
-        const parsed = JSON.parse(texto);
-        datos = Array.isArray(parsed) ? parsed : (parsed.pistas || parsed.tracks || parsed.canciones || []);
-      } else {
-        const sep = detectarSeparador(texto);
-        const filas = parseCSV(texto, sep);
-        if (filas.length < 2) continue;
-        const cab = filas[0].map(c => c.trim());
-        datos = filas.slice(1).map(f => {
-          const o = {};
-          cab.forEach((c, i) => { o[c] = f[i] ?? ""; });
-          return o;
-        });
-      }
-
-      if (datos.length) {
-        if (nombreArchivo) nombreArchivo.textContent = "📄 " + url + " (auto)";
-        cargarPistas(datos);
-        return;
-      }
-    } catch (err) {
-      console.warn("[catálogo] no se pudo cargar", url, err);
+    function auditar(p){
+      const a=p.artistas.toLowerCase(),c=p.cancion.toLowerCase(),g=p.generos.toLowerCase(),al=p.album.toLowerCase(),s=p.sello.toLowerCase();
+      if(!c||c==="nan"||!a||a==="nan"||p.duracion<=0)return{estado:"REPROBADA",motivo:"Pista corrupta / sin metadatos",tier:"D"};
+      const ex=[
+        {t:()=>c.includes("bendita tu luz")&&a.includes("maná"),tier:"B"},
+        {t:()=>c.includes("nothing really matters")&&a.includes("peter rauhofer"),tier:"A"},
+        {t:()=>c.includes("eye of the tiger"),tier:"A+"},
+        {t:()=>c.includes("work")&&a.includes("rihanna"),tier:"D"},
+        {t:()=>a.includes("shakira")&&/urbano|reggaeton|trap/.test(g),tier:"D"},
+        {t:()=>a.includes("bebe rexha")&&a.includes("nicki minaj"),tier:"B"},
+        {t:()=>a.includes("bruno mars")&&a.includes("cardi b"),tier:"A+"},
+        {t:()=>a.includes("kylie minogue"),tier:"A"},
+        {t:()=>a.includes("ariana grande")&&a.includes("iggy azalea"),tier:"A"},
+        {t:()=>a.includes("dua lipa")&&a.includes("dababy"),tier:"A"},
+        {t:()=>a.includes("the weeknd")&&a.includes("playboi carti"),tier:"A+"},
+        {t:()=>a.includes("jesús manuel"),tier:"A"},
+        {t:()=>a.includes("justin bieber"),tier:"D"},
+        {t:()=>a.includes("the chainsmokers"),tier:"A"},
+        {t:()=>a.includes("vicente fernández"),tier:"A"},
+        {t:()=>a.includes("miway"),tier:"C"}
+      ];
+      for(const e of ex)if(e.t())return{estado:e.tier==="D"?"REPROBADA":"APROBADA",motivo:"Excepción manual (lista)",tier:e.tier};
+      const una=["merengue","bachata","exótica","guaracha","trap","hip hop","champeta","corridos bélicos","corrido","ranchera","mariachi","música popular","música campesina","cumbia","electrocumbia","chicha"];
+      if(una.includes(g.trim()))return{estado:"REPROBADA",motivo:"Género vetado: "+g.trim(),tier:"D"};
+      if(CONTAMINACION.some(x=>a.includes(x)||al.includes(x)||s.includes(x)))return{estado:"REPROBADA",motivo:"Artista/álbum/sello en lista de vetados",tier:"D"};
+      for(const {l,t} of [[S_PLUS,"S+"],[S_LIST,"S"],[A_PLUS,"A+"],[A_LIST,"A"],[B_LIST,"B"],[C_LIST,"C"]])
+        if(l.some(k=>a.includes(k)))return{estado:"APROBADA",motivo:"Lista blanca "+t,tier:t};
+      if(GENEROS_ODIADOS.some(x=>g.includes(x)||al.includes(x)||c.includes(x)))return{estado:"REPROBADA",motivo:"Género vetado por palabra clave",tier:"D"};
+      return{estado:"APROBADA",motivo:"Sin vetos detectados",tier:p.tierCSV||"C"};
     }
-  }
-}
 
-document.addEventListener("DOMContentLoaded", async () => {
-  await cargarMediaAutomatica();
-  await cargarAutomatico();
-});
+    function claves(p){const a=slug(p.artistas),c=slug(p.cancion);return[`${a}__${c}`,`${a}_${c}`,`${a}-${c}`,`${c}`,`${c}__${a}`,`${c}_${a}`];}
+    function urlAudio(p){for(const k of claves(p))if(mediaAudio[k])return mediaAudio[k];return`audio/${slug(p.artistas)}__${slug(p.cancion)}.mp3`;}
+    function urlVideo(i=0){return mediaVideo.length?mediaVideo[Math.min(i,mediaVideo.length-1)]:"video/video1.mp4";}
+
+    function badge(t){const c=t==="S+"?"tier-Splus":t==="S"?"tier-S":t==="A+"?"tier-Aplus":t==="A"?"tier-A":t==="B"?"tier-B":t==="C"?"tier-C":"tier-D";return`<span class="tier-badge ${c}">${t||"—"}</span>`;}
+    const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+    function render(){
+      const f=filtroActual==="TODOS"?pistas:pistas.filter(p=>filtroActual==="APROBADAS"?p.estado==="APROBADA":p.estado==="REPROBADA");
+      $("numTotal").textContent=pistas.length;
+      $("numAprobadas").textContent=pistas.filter(p=>p.estado==="APROBADA").length;
+      $("numReprobadas").textContent=pistas.filter(p=>p.estado==="REPROBADA").length;
+      const tb=$("tbodyAuditoria");
+      if(!f.length){tb.innerHTML=`<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem;">// Sin resultados</td></tr>`;renderLista([]);return;}
+      tb.innerHTML=f.map(p=>`<tr><td>${esc(p.artistas)}</td><td>${esc(p.cancion)}</td><td>${esc(p.generos)}</td><td>${badge(p.tier)}</td><td class="${p.estado==="APROBADA"?"estado-aprobado":"estado-reprobado"}">${p.estado==="APROBADA"?"✅ APROBADA":"❌ REPROBADA"}</td><td class="motivo">${esc(p.motivo)}</td></tr>`).join("");
+      renderLista(f.filter(p=>p.estado==="APROBADA"));
+    }
+
+    function renderLista(arr){
+      const ul=$("listaRepro");if(!ul)return;
+      if(!arr.length){ul.innerHTML=`<li style="justify-content:center;color:var(--muted);">// Sin pistas aprobadas</li>`;return;}
+      ul.innerHTML=arr.map(p=>`<li><span>${badge(p.tier)} ${esc(p.artistas)} — ${esc(p.cancion)}</span><button data-src="${urlAudio(p)}" data-t="${esc(p.artistas+" — "+p.cancion)}">▶</button></li>`).join("");
+      ul.querySelectorAll("button[data-src]").forEach(b=>b.onclick=()=>{
+        const a=$("audio");a.src=b.dataset.src;a.play().catch(()=>{});
+        const fr=$("previewFrame");if(fr)fr.srcdoc=`<!DOCTYPE html><html><body style="margin:0;background:#05070d;color:#e2e8f0;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;"><h3 style="color:#22d3ee;font-size:.8rem;">${b.dataset.t}</h3><audio controls autoplay src="${b.dataset.src}" style="width:92%;"></audio></body></html>`;
+      });
+    }
+
+    function cargar(datos){
+      pistas=datos.map(d=>{const p=normalizar(d);return{...p,...auditar(p),_raw:d};});
+      pistas.forEach(p=>{const r=p._raw||{};const au=r.audio||r.mp3||r.archivo_audio||"";if(au)mediaAudio[slug(p.artistas)+"__"+slug(p.cancion)]=au;const v=r.video||r.mp4||"";if(v&&!mediaVideo.includes(v))mediaVideo.push(v);});
+      const vd=$("video");const src=urlVideo();vd.querySelector("source").src=src;vd.load();
+      render();$("reproducciones").classList.add("visible");
+    }
+
+    function procesar(file){
+      $("nombreArchivo").textContent="📄 "+file.name;
+      const r=new FileReader();
+      r.onload=e=>{try{const t=e.target.result;let d=[];
+        if(file.name.toLowerCase().endsWith(".json")){const j=JSON.parse(t);d=Array.isArray(j)?j:(j.pistas||j.tracks||j.canciones||[]);}
+        else{const s=detectarSep(t),f=parseCSV(t,s),c=f[0].map(x=>x.trim());d=f.slice(1).map(x=>{const o={};c.forEach((k,i)=>o[k]=x[i]??"");return o;});}
+        cargar(d);}catch(err){alert("Error: "+err.message);}};
+      r.readAsText(file,"UTF-8");
+    }
+
+    $("dropzone").onclick=()=>$("fileInput").click();
+    $("dropzone").ondragover=e=>{e.preventDefault();$("dropzone").classList.add("dragover");};
+    $("dropzone").ondragleave=()=>$("dropzone").classList.remove("dragover");
+    $("dropzone").ondrop=e=>{e.preventDefault();$("dropzone").classList.remove("dragover");if(e.dataTransfer.files.length)procesar(e.dataTransfer.files[0]);};
+    $("fileInput").onchange=e=>{if(e.target.files.length)procesar(e.target.files[0]);};
+    $("filtros").onclick=e=>{const b=e.target.closest("button[data-filtro]");if(!b)return;document.querySelectorAll("#filtros button").forEach(x=>x.classList.remove("activo"));b.classList.add("activo");filtroActual=b.dataset.filtro;render();};
+    $("btnExportar").onclick=()=>{if(!pistas.length)return alert("No hay pistas");const o={generado:new Date().toISOString(),total:pistas.length,aprobadas:pistas.filter(p=>p.estado==="APROBADA").length,reprobadas:pistas.filter(p=>p.estado==="REPROBADA").length,pistas:pistas.map(p=>({artista:p.artistas,cancion:p.cancion,generos:p.generos,tier:p.tier,estado:p.estado,motivo:p.motivo,audio:urlAudio(p)}))};const blob=new Blob([JSON.stringify(o,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="auditoria_resultado.json";a.click();};
+    $("btnLimpiar").onclick=()=>{pistas=[];filtroActual="TODOS";$("nombreArchivo").textContent="";document.querySelectorAll("#filtros button").forEach(x=>x.classList.remove("activo"));document.querySelector("#filtros button[data-filtro='TODOS']").classList.add("activo");render();$("reproducciones").classList.remove("visible");};
+
+    (async()=>{
+      try{const r=await fetch("media_manifest.json",{cache:"no-store"});if(r.ok){const j=await r.json();if(j.audios)Object.entries(j.audios).forEach(([k,v])=>mediaAudio[slug(k)]=v);if(j.videos)mediaVideo=j.videos;}}catch(e){}
+      for(const u of ["playlist_curada.json","playlist_depurada_unad.csv"]){
+        try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;const t=await r.text();let d=[];
+          if(u.endsWith(".json")){const j=JSON.parse(t);d=Array.isArray(j)?j:(j.pistas||j.tracks||j.canciones||[]);}
+          else{const s=detectarSep(t),f=parseCSV(t,s),c=f[0].map(x=>x.trim());if(f.length<2)continue;d=f.slice(1).map(x=>{const o={};c.forEach((k,i)=>o[k]=x[i]??"");return o;});}
+          if(d.length){$("nombreArchivo").textContent="📄 "+u+" (auto)";cargar(d);return;}
+        }catch(e){}
+      }
+    })();
+  </script>
+</body>
+</html>
 
     
