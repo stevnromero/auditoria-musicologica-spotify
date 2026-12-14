@@ -224,4 +224,204 @@ function procesarArchivo(file) {
         const sep = detectarSeparador(texto);
         const filas = parseCSV(texto, sep);
         const cab = filas[0].map(c => c.trim());
-        datos = filas.slice(1).map(f => { const o = {}; cab.forEach((c,
+        datos = filas.slice(1).map(f => {
+          const o = {};
+          cab.forEach((c, i) => { o[c] = f[i] ?? ""; });
+          return o;
+        });
+      }
+      cargarPistas(datos);
+    } catch (err) {
+      alert("Error leyendo archivo: " + err.message);
+    }
+  };
+  reader.readAsText(file, "UTF-8");
+}
+
+function cargarPistas(datos) {
+  pistas = datos.map(d => {
+    const p = normalizarPista(d);
+    const v = auditarPista(p);
+    return { ...p, ...v, _raw: d };
+  });
+  aplicarRutasDelCatalogo();
+  renderizar();
+  $("reproducciones")?.classList.add("visible");
+  renderVideoFrame();
+}
+
+/* ---------- RENDER TABLA ---------- */
+function renderizar() {
+  const filtradas = filtroActual === "TODOS"
+    ? pistas
+    : pistas.filter(p => filtroActual === "APROBADAS" ? p.estado === "APROBADA" : p.estado === "REPROBADA");
+
+  const total = pistas.length;
+  const ok = pistas.filter(p => p.estado === "APROBADA").length;
+  const bad = total - ok;
+
+  if ($("numTotal")) $("numTotal").textContent = total;
+  if ($("numAprobadas")) $("numAprobadas").textContent = ok;
+  if ($("numReprobadas")) $("numReprobadas").textContent = bad;
+
+  if (!tbody) return;
+
+  if (!filtradas.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem;font-family:'JetBrains Mono',monospace;">// Sin resultados para este filtro</td></tr>`;
+    renderListaRepro([]);
+    return;
+  }
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  tbody.innerHTML = filtradas.map(p => {
+    const esOk = p.estado === "APROBADA";
+    const badge = badgeTierHTML(p.tier);
+    return `
+      <tr>
+        <td>${esc(p.artistas)}</td>
+        <td>${esc(p.cancion)}</td>
+        <td>${esc(p.generos)}</td>
+        <td>${badge}</td>
+        <td class="${esOk ? "estado-aprobado" : "estado-reprobado"}">${esOk ? "✅ APROBADA" : "❌ REPROBADA"}</td>
+        <td class="motivo">${esc(p.motivo)}</td>
+      </tr>`;
+  }).join("");
+
+  renderListaRepro(filtradas.filter(p => p.estado === "APROBADA"));
+}
+
+function badgeTierHTML(t) {
+  const cls = t === "S+" ? "tier-Splus"
+            : t === "S"  ? "tier-S"
+            : t === "A+" ? "tier-Aplus"
+            : t === "A"  ? "tier-A"
+            : t === "B"  ? "tier-B"
+            : t === "C"  ? "tier-C"
+            : "tier-D";
+  return `<span class="tier-badge ${cls}">${t || "—"}</span>`;
+}
+
+/* ---------- LISTA DE REPRODUCCIÓN AUTO ---------- */
+function renderListaRepro(aprobadas) {
+  const ul = $("listaRepro");
+  if (!ul) return;
+
+  if (!aprobadas.length) {
+    ul.innerHTML = `<li style="justify-content:center;color:var(--muted);">// Sin pistas aprobadas para reproducir</li>`;
+    return;
+  }
+
+  ul.innerHTML = aprobadas.map((p, i) => {
+    const src = urlAudioPara(p);
+    const badge = badgeTierHTML(p.tier);
+    return `
+      <li>
+        <span>${badge} ${p.artistas} — ${p.cancion}</span>
+        <button data-src="${src}" data-titulo="${p.artistas} — ${p.cancion}">▶</button>
+      </li>`;
+  }).join("");
+
+  ul.querySelectorAll("button[data-src]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const src = btn.dataset.src;
+      const audio = $("audio");
+      if (audio) {
+        audio.src = src;
+        audio.play().catch(() => console.warn("No se encontró audio:", src));
+      }
+      actualizarPreviewFrame("audio", src, btn.dataset.titulo);
+    });
+  });
+}
+
+/* ---------- FILTROS / EXPORTAR / LIMPIAR ---------- */
+$("filtros")?.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-filtro]");
+  if (!btn) return;
+  document.querySelectorAll("#filtros button").forEach(b => b.classList.remove("activo"));
+  btn.classList.add("activo");
+  filtroActual = btn.dataset.filtro;
+  renderizar();
+});
+
+$("btnExportar")?.addEventListener("click", () => {
+  if (!pistas.length) { alert("No hay pistas cargadas para exportar."); return; }
+  const salida = {
+    generado: new Date().toISOString(),
+    total: pistas.length,
+    aprobadas: pistas.filter(p => p.estado === "APROBADA").length,
+    reprobadas: pistas.filter(p => p.estado === "REPROBADA").length,
+    pistas: pistas.map(p => ({
+      artista: p.artistas,
+      cancion: p.cancion,
+      generos: p.generos,
+      album: p.album,
+      tier: p.tier,
+      estado: p.estado,
+      motivo: p.motivo,
+      audio: urlAudioPara(p)
+    }))
+  };
+  const blob = new Blob([JSON.stringify(salida, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "auditoria_resultado.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(a.href);
+});
+
+$("btnLimpiar")?.addEventListener("click", () => {
+  pistas = [];
+  filtroActual = "TODOS";
+  if (nombreArchivo) nombreArchivo.textContent = "";
+  document.querySelectorAll("#filtros button").forEach(b => b.classList.remove("activo"));
+  document.querySelector("#filtros button[data-filtro='TODOS']")?.classList.add("activo");
+  renderizar();
+  $("reproducciones")?.classList.remove("visible");
+});
+
+/* ---------- CARGA AUTOMÁTICA DEL CATÁLOGO ---------- */
+async function cargarAutomatico() {
+  const fuentes = ["playlist_curada.json", "playlist_depurada_unad.csv"];
+  for (const url of fuentes) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) continue;
+      const texto = await res.text();
+      let datos = [];
+
+      if (url.endsWith(".json")) {
+        const parsed = JSON.parse(texto);
+        datos = Array.isArray(parsed) ? parsed : (parsed.pistas || parsed.tracks || parsed.canciones || []);
+      } else {
+        const sep = detectarSeparador(texto);
+        const filas = parseCSV(texto, sep);
+        if (filas.length < 2) continue;
+        const cab = filas[0].map(c => c.trim());
+        datos = filas.slice(1).map(f => {
+          const o = {};
+          cab.forEach((c, i) => { o[c] = f[i] ?? ""; });
+          return o;
+        });
+      }
+
+      if (datos.length) {
+        if (nombreArchivo) nombreArchivo.textContent = "📄 " + url + " (auto)";
+        cargarPistas(datos);
+        return;
+      }
+    } catch (err) {
+      console.warn("[catálogo] no se pudo cargar", url, err);
+    }
+  }
+}
+
+/* ---------- INIT ---------- */
+document.addEventListener("DOMContentLoaded", async () => {
+  await cargarMediaAutomatica();
+  await cargarAutomatico();
+});
+                                                                     
