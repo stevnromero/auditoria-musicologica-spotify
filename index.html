@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎄 Feliz Navidad • Consola Oficial Auto-DJ — Club TEMPO REAL</title>
-    <script src="https://cloudflare.com"></script>
+    <title>🎄 Consola Oficial Auto-DJ & Curaduría por Géneros — Club TEMPO REAL</title>
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
         body { background-color: #050a14; color: #e0f7fa; margin: 0; padding: 16px; }
-        .container { max-width: 1100px; margin: 0 auto; }
+        .container { max-width: 1140px; margin: 0 auto; }
         .banner {
             background: linear-gradient(90deg, #091322, #102a43, #091322);
             border: 1px solid #ffd700; border-radius: 14px;
@@ -46,6 +45,58 @@
         .btn-reparar { background: #1e293b; color: #e0f7fa; border: 1px solid #00f0ff; }
         .btn-vetar { background: linear-gradient(145deg, #ff2a6d, #c9184a); color: #ffffff; }
         .btn-aprobar { background: linear-gradient(145deg, #00ffa3, #00b894); color: #050a14; width: 100%; }
+
+        .panel-auditoria {
+            margin-top: 18px;
+            background: #091322;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .grid-auditoria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+        .caja-aprobadas {
+            background: #050a14;
+            border: 1px solid rgba(0, 255, 163, 0.45);
+            border-radius: 10px;
+            padding: 12px;
+        }
+        .caja-reprobadas {
+            background: #050a14;
+            border: 1px solid rgba(255, 42, 109, 0.45);
+            border-radius: 10px;
+            padding: 12px;
+        }
+        .pista-item {
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .pista-ok {
+            background: rgba(0, 255, 163, 0.08);
+            border-left: 3px solid #00ffa3;
+        }
+        .pista-no {
+            background: rgba(255, 42, 109, 0.1);
+            border-left: 3px solid #ff2a6d;
+        }
+        .badge-tier {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 800;
+            font-size: 11px;
+            margin-right: 6px;
+        }
+        .tier-ok { background: #00ffa3; color: #050a14; }
+        .tier-no { background: #ff2a6d; color: #ffffff; }
+
         details.curaduria {
             margin-top: 16px; background: #091322; border: 1px solid #00ffa3;
             border-radius: 12px; padding: 14px;
@@ -61,14 +112,12 @@
 <body>
 <div class="container">
     <div class="banner">
-        <div style="color:#ffd700; font-size:12px; font-weight:bold; letter-spacing:1.5px;">🎄 ¡FELIZ NAVIDAD! • EDICIÓN ESPECIAL DE REGALO CLUB TEMPO REAL 🎅🎧</div>
-        <h2 style="margin:6px 0; color:#ffffff; font-size:22px;">CONSOLA MULTIMEDIA OFICIAL AUTO-DJ & CURADURÍA MUSICAL</h2>
-        <div style="color:#80deea; font-size:13px;">Música real aprobada por consenso • Cero ruido comercial • 100% Permanente en GitHub Pages</div>
+        <div style="color:#ffd700; font-size:12px; font-weight:bold; letter-spacing:1.5px;">🎄 ¡FELIZ NAVIDAD! • CLUB TEMPO REAL (UNAD / BOGOTÁ) 🎅🎧</div>
+        <h2 style="margin:6px 0; color:#ffffff; font-size:22px;">CONSOLA MULTIMEDIA OFICIAL AUTO-DJ &amp; AUDITORÍA POR GÉNEROS</h2>
+        <div style="color:#80deea; font-size:13px;">Aprobación y reprobación automática según géneros y criterios de curaduría • Tier List S+ a D</div>
     </div>
 
-
-
-	    <div class="grid-filtros">
+    <div class="grid-filtros">
         <div class="card-panel">
             <label>⚡ Modo de Transmisión</label>
             <div class="radio-group" id="modo_grupo">
@@ -80,8 +129,8 @@
         <div class="card-panel">
             <label>🏆 Jerarquía Tier</label>
             <select id="rango_dd" onchange="filtrarCanciones(true)">
-                <option value="TODOS">TODOS</option>
-                <option value="S+" selected>S+</option>
+                <option value="TODOS" selected>TODOS</option>
+                <option value="S+">S+</option>
                 <option value="S">S</option>
                 <option value="A+">A+</option>
                 <option value="A">A</option>
@@ -97,7 +146,7 @@
         </div>
         <div class="card-panel">
             <label>🔍 Búsqueda Rápida</label>
-            <input type="text" id="busqueda_tb" placeholder="Escribe canción o artista..." oninput="filtrarCanciones(false)">
+            <input type="text" id="busqueda_tb" placeholder="Escribe canción, artista o género..." oninput="filtrarCanciones(false)">
         </div>
     </div>
 
@@ -113,26 +162,49 @@
     <div id="estado_curaduria" style="margin-bottom:10px;"></div>
     <div id="visor_reproductor"></div>
 
-    <details class="curaduria">
-        <summary>➕ Curar Catálogo: Seleccionar y Añadir Música (Aprobar Géneros Adorados / Reprobar Detestados)</summary>
+    <!-- PANEL DE CANCIONES APROBADAS Y REPROBADAS SEGÚN GÉNEROS -->
+    <section class="panel-auditoria">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+                <h3 style="margin:0; color:#ffffff; font-size:17px;">📋 Registro de Auditoría: Canciones Aprobadas vs. Reprobadas por Género</h3>
+                <div style="font-size:12px; color:#80deea; margin-top:3px;">
+                    Evaluación automática según géneros permitidos (rock, synthpop, clásica, bandas sonoras, salsa clásica, vallenato tradicional) y géneros vetados (reggaetón, trap, guaracha, champeta, k-pop, corridos bélicos, música popular, etc.).
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-auditoria">
+            <div class="caja-aprobadas">
+                <h4 style="margin:0 0 10px 0; color:#00ffa3; font-size:14px;">✅ Canciones Aprobadas por Género (<span id="conteo_aprobadas">0</span>)</h4>
+                <div id="lista_aprobadas"></div>
+            </div>
+            <div class="caja-reprobadas">
+                <h4 style="margin:0 0 10px 0; color:#ff8fa3; font-size:14px;">🚫 Canciones Reprobadas / Vetadas por Género (<span id="conteo_reprobadas">0</span>)</h4>
+                <div id="lista_reprobadas"></div>
+            </div>
+        </div>
+    </section>
+
+    <details class="curaduria" open>
+        <summary>➕ Auditar y Añadir Canción por Género (Aprueba o Reprueba Automáticamente)</summary>
         <p style="font-size:13px; color:#80deea; margin:10px 0;">
-            Añade nuevas joyas al catálogo. El motor musicológico <b>aprobará</b> los géneros que adoramos y <b>reprobará (vetará)</b> automáticamente cualquier género o artista detestado.
+            Ingresa una canción, artista y género. El motor auditará el género y aprobará las pistas válidas o las enviará a <b>Reprobadas (Rango D)</b> si coinciden con géneros o artistas vetados.
         </p>
         <div class="grid-filtros">
             <div>
                 <label>🎵 Nombre de la Canción</label>
-                <input type="text" id="in_cancion" placeholder="Ej: Starlight">
+                <input type="text" id="in_cancion" placeholder="Ej: Billo's / Starlight / Perreo">
             </div>
             <div>
                 <label>🎤 Artista</label>
-                <input type="text" id="in_artista" placeholder="Ej: Muse">
+                <input type="text" id="in_artista" placeholder="Ej: Queen / Héctor Lavoe / Feid">
             </div>
             <div>
                 <label>🏷️ Género Musical</label>
-                <input type="text" id="in_genero" placeholder="Ej: rock, synthpop, salsa clásica...">
+                <input type="text" id="in_genero" placeholder="Ej: classic rock, salsa clásica, reggaeton, trap...">
             </div>
             <div>
-                <label>🏆 Tier Asignado</label>
+                <label>🏆 Tier Propuesto</label>
                 <select id="in_tier">
                     <option value="S+">S+</option>
                     <option value="S">S</option>
@@ -146,52 +218,144 @@
         <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
             <div style="flex:3; min-width:240px;">
                 <label>🟢 URI o Link de Spotify (Opcional)</label>
-                <input type="text" id="in_spotify" placeholder="Ej: spotify:track:... o https://spotify.com...">
+                <input type="text" id="in_spotify" placeholder="Ej: spotify:track:... o https://open.spotify.com/track/...">
             </div>
             <div style="flex:1; min-width:180px;">
-                <button class="btn-aprobar" onclick="aprobarYAnadirMusica()">✅ Auditar y Añadir</button>
+                <button class="btn-aprobar" onclick="aprobarYAnadirMusica()">✅ Auditar y Registrar</button>
             </div>
         </div>
     </details>
 </div>
 
-
-
-
-	<script>
+<script>
     let dfRep = [];
+    let pistasReprobadas = [];
     let cacheFotos = {};
     let cacheLyrics = {};
     let modoActual = "audio";
 
+    // Géneros vetados consolidados de la auditoría
     const GENEROS_VETADOS = [
         "reggaeton", "regueton", "reguetón", "urbano", "bachata", "guaracha",
-        "champeta", "trap", "trap soul", "dembow", "merengue", "corridos", "chicha",
-        "música popular", "musica popular", "ranchera", "mariachi", "banda",
-        "despecho", "cantina", "k-pop", "kpop", "korean pop", "boy band", "teen pop",
-        "pop reggaeton", "electrocumbia", "hyperpop", "bubblegum", "perreo", "bellakeo",
-        "tumbado", "bélico", "belico", "malianteo", "cumbia villera", "vallenato moderno",
-        "nueva ola", "cortavenas", "plancha", "old school reggaeton", "drill", "phonk",
-        "urbano latino", "techengue", "rkt", "turreo", "trap argentino"
+        "champeta", "trap", "trap soul", "latin trap", "dembow", "merengue",
+        "corridos", "corridos bélicos", "corrido", "chicha", "música popular",
+        "musica popular", "ranchera", "mariachi", "banda", "despecho", "cantina",
+        "k-pop", "kpop", "korean pop", "boy band", "girl group", "teen pop",
+        "post-teen pop", "canadian pop", "latin pop", "pop reggaeton",
+        "electrocumbia", "hyperpop", "bubblegum", "perreo", "bellakeo",
+        "tumbado", "bélico", "belico", "malianteo", "cumbia villera",
+        "vallenato moderno", "nueva ola", "balada", "ballad", "latin ballad",
+        "balada romántica", "cortavenas", "plancha", "música de plancha",
+        "música campesina", "bolero moderno", "old school reggaeton", "hip hop",
+        "hip-hop", "rap", "gangsta rap", "drill", "uk drill", "phonk",
+        "boom bap", "grime", "urbano latino", "techengue", "rkt", "turreo",
+        "trap argentino", "cumbia", "viral pop", "tiktok", "mainstream pop"
     ];
 
+    // Artistas vetados destacados
     const ARTISTAS_VETADOS = [
-        "feid", "karol g", "bad bunny", "j balvin", "maluma", "anuel", "ozuna",
-        "daddy yankee", "wisin", "yandel", "don omar", "rauw alejandro", "myke towers",
-        "blessd", "ryan castro", "peso pluma", "natanael cano", "fuerza regida",
-        "junior h", "carin leon", "christian nodal", "mr black", "yeison jimenez",
+        "feid", "karol g", "bad bunny", "j balvin", "maluma", "anuel aa", "anuel",
+        "ozuna", "daddy yankee", "wisin", "yandel", "don omar", "rauw alejandro",
+        "myke towers", "blessd", "ryan castro", "peso pluma", "natanael cano",
+        "fuerza regida", "junior h", "carin leon", "carin león", "christian nodal",
+        "mr. black", "mr black", "yeison jiménez", "yeison jimenez", "darío gómez",
         "dario gomez", "jessi uribe", "paola jara", "pipe bueno", "justin bieber",
-        "justin timberlake", "bts", "one direction", "nicki minaj", "cardi b",
-        "silvestre dangond", "carlos vives", "camilo", "sebastian yatra", "morat",
-        "chino & nacho", "kerli", "fools garden", "taio cruz", "psy", "romeo santos", "aventura"
+        "justin timberlake", "bts", "one direction", "blackpink", "twice",
+        "nicki minaj", "cardi b", "silvestre dangond", "carlos vives", "camilo",
+        "sebastián yatra", "sebastian yatra", "morat", "chino & nacho", "kerli",
+        "fools garden", "taio cruz", "psy", "romeo santos", "aventura"
     ];
 
-    const GENEROS_ADORADOS = [
-        "rock", "classic rock", "metal", "heavy metal", "alternative", "indie",
-        "pop", "synthpop", "new wave", "disco", "funk", "soul", "jazz",
-        "electronic", "edm", "house", "french house", "trance", "eurodance",
-        "classical", "opera", "orchestral", "soundtrack", "video game", "score",
-        "salsa", "salsa clásica", "vallenato tradicional", "tropical", "hip hop clásico"
+    // Géneros aprobados / adorados por la taxonomía del club
+    const GENEROS_APROBADOS = [
+        "rock", "classic rock", "progressive rock", "metal", "heavy metal",
+        "alternative", "indie", "pop", "synthpop", "new wave", "disco",
+        "funk", "soul", "jazz", "electronic", "edm", "house", "french house",
+        "electro house", "progressive house", "trance", "uplifting trance",
+        "vocal trance", "eurodance", "classical", "música clásica", "opera",
+        "ópera", "baroque", "barroca", "symphonic", "orchestral", "soundtrack",
+        "banda sonora", "video game", "música de videojuegos", "score",
+        "salsa", "salsa clásica", "salsa dura", "vallenato tradicional",
+        "tropical", "electropop", "dance pop", "pop rock", "art pop", "chamber pop"
+    ];
+
+    // Ejemplos iniciales de canciones aprobadas y reprobadas según género
+    const CANCIONES_INICIALES = [
+        {
+            _id: 0,
+            titulo: "Bohemian Rhapsody",
+            artista: "Queen",
+            genero: "classic rock, rock",
+            rango_tier: "S+",
+            track_id: "4u7EnebtmKWzUH433cf5Qv",
+            yt_audio: ["fJ9rUzIMcZQ"],
+            yt_video: ["fJ9rUzIMcZQ"],
+            estado_auditoria: "Aprobada",
+            motivo: "Género aprobado: classic rock / rock (Núcleo Principal)."
+        },
+        {
+            _id: 1,
+            titulo: "Pedro Navaja",
+            artista: "Rubén Blades & Willie Colón",
+            genero: "salsa clásica, salsa dura",
+            rango_tier: "S+",
+            track_id: "",
+            yt_audio: [],
+            yt_video: [],
+            estado_auditoria: "Aprobada",
+            motivo: "Género aprobado: salsa clásica / salsa dura (Excepción Cultural)."
+        },
+        {
+            _id: 2,
+            titulo: "Interstellar Main Theme",
+            artista: "Hans Zimmer",
+            genero: "soundtrack, score, orchestral",
+            rango_tier: "S+",
+            track_id: "",
+            yt_audio: [],
+            yt_video: [],
+            estado_auditoria: "Aprobada",
+            motivo: "Género aprobado: soundtrack / orchestral (Clásica y Bandas Sonoras)."
+        },
+        {
+            _id: 3,
+            titulo: "One More Time",
+            artista: "Daft Punk",
+            genero: "french house, electronic",
+            rango_tier: "S+",
+            track_id: "",
+            yt_audio: [],
+            yt_video: [],
+            estado_auditoria: "Aprobada",
+            motivo: "Género aprobado: french house / electronic (Núcleo Principal)."
+        }
+    ];
+
+    const REPROBADAS_INICIALES = [
+        {
+            titulo: "Saf Safe / Perreo Nocturno",
+            artista: "Artista Urbano Invitado",
+            genero: "reggaeton, perreo, urbano",
+            rango_tier: "D",
+            estado_auditoria: "Reprobada",
+            motivo: "Género vetado detectado: reggaeton, urbano, perreo."
+        },
+        {
+            titulo: "Noches de Trap",
+            artista: "Proyecto Trap",
+            genero: "trap, trap soul",
+            rango_tier: "D",
+            estado_auditoria: "Reprobada",
+            motivo: "Género vetado detectado: trap, trap soul."
+        },
+        {
+            titulo: "Aleteo en la Feria",
+            artista: "DJ de Turno",
+            genero: "guaracha, electrocumbia",
+            rango_tier: "D",
+            estado_auditoria: "Reprobada",
+            motivo: "Género vetado detectado: guaracha, electrocumbia."
+        }
     ];
 
     function extraerTrackId(uri) {
@@ -202,53 +366,118 @@
         return s;
     }
 
+    function auditarPorGenero(cancion, artista, genero) {
+        const cLower = String(cancion || "").toLowerCase();
+        const aLower = String(artista || "").toLowerCase();
+        const gLower = String(genero || "").toLowerCase().trim();
+
+        const vetosGen = GENEROS_VETADOS.filter(v => gLower.includes(v) || cLower.includes(v));
+        const vetosArt = ARTISTAS_VETADOS.filter(v => aLower.includes(v));
+
+        if (vetosGen.length > 0 || vetosArt.length > 0) {
+            const razones = [...new Set([...vetosGen, ...vetosArt])].join(", ");
+            return {
+                aprobada: false,
+                tier: "D",
+                motivo: `Reprobada por coincidir con criterio vetado: ${razones}.`
+            };
+        }
+
+        const aprobadosGen = GENEROS_APROBADOS.filter(g => gLower.includes(g));
+        if (aprobadosGen.length > 0) {
+            return {
+                aprobada: true,
+                motivo: `Aprobada por género válido: ${aprobadosGen.join(", ")}.`
+            };
+        }
+
+        return {
+            aprobada: true,
+            motivo: `Aprobada sin coincidencia con géneros vetados (${gLower || "sin género especificado"}).`
+        };
+    }
+
     function guardarEstadoLocal() {
-        try { localStorage.setItem("club_tempo_real_json_v1", JSON.stringify(dfRep)); } catch (e) {}
+        try {
+            localStorage.setItem("club_tempo_real_json_v2", JSON.stringify(dfRep));
+            localStorage.setItem("club_tempo_real_reprobadas_v2", JSON.stringify(pistasReprobadas));
+        } catch (e) {}
+    }
+
+    function renderizarAuditoriaGeneros() {
+        const contAprob = document.getElementById("lista_aprobadas");
+        const contReprob = document.getElementById("lista_reprobadas");
+        const numAprob = document.getElementById("conteo_aprobadas");
+        const numReprob = document.getElementById("conteo_reprobadas");
+
+        const activas = dfRep.filter(r => r.rango_tier !== "D");
+        numAprob.textContent = activas.length;
+        numReprob.textContent = pistasReprobadas.length;
+
+        contAprob.innerHTML = activas.length
+            ? activas.slice().reverse().map(p => `
+                <div class="pista-item pista-ok">
+                    <span class="badge-tier tier-ok">${p.rango_tier}</span>
+                    <strong>${p.titulo}</strong> — ${p.artista}<br>
+                    <span style="color:#80deea;">Género: <b>${p.genero || "Sin género"}</b></span><br>
+                    <span style="color:#a7f3d0; font-size:11px;">${p.motivo || "Aprobada por curaduría."}</span>
+                </div>
+            `).join("")
+            : `<div style="color:#80deea; font-size:12px;">No hay canciones aprobadas actualmente.</div>`;
+
+        contReprob.innerHTML = pistasReprobadas.length
+            ? pistasReprobadas.slice().reverse().map(p => `
+                <div class="pista-item pista-no">
+                    <span class="badge-tier tier-no">RANGO D</span>
+                    <strong>${p.titulo}</strong> — ${p.artista}<br>
+                    <span style="color:#ff8fa3;">Género: <b>${p.genero || "Sin género"}</b></span><br>
+                    <span style="color:#fecdd3; font-size:11px;">${p.motivo || "Reprobada por género vetado."}</span>
+                </div>
+            `).join("")
+            : `<div style="color:#80deea; font-size:12px;">No hay canciones reprobadas registradas.</div>`;
     }
 
     async function cargarDatosIniciales() {
-        const guardado = localStorage.getItem("club_tempo_real_json_v1");
-        if (guardado) {
+        const guardadoActivas = localStorage.getItem("club_tempo_real_json_v2");
+        const guardadoReprob = localStorage.getItem("club_tempo_real_reprobadas_v2");
+
+        if (guardadoActivas) {
             try {
-                const parsed = JSON.parse(guardado);
-                if (Array.isArray(parsed) && parsed.length > 0) {
-                    dfRep = parsed;
-                    inicializarInterfaz();
-                    return;
+                const parsed = JSON.parse(guardadoActivas);
+                if (Array.isArray(parsed) && parsed.length > 0) dfRep = parsed;
+            } catch (e) {}
+        }
+        if (guardadoReprob) {
+            try {
+                const parsedR = JSON.parse(guardadoReprob);
+                if (Array.isArray(parsedR)) pistasReprobadas = parsedR;
+            } catch (e) {}
+        }
+
+        if (!dfRep.length) {
+            try {
+                const resp = await fetch("playlist_aprobada.json");
+                if (resp.ok) {
+                    const data = await resp.json();
+                    const lista = data.pistas || (Array.isArray(data) ? data : []);
+                    dfRep = lista.map((p, idx) => ({
+                        _id: idx,
+                        titulo: p.titulo || p["Track Name"] || "Sin título",
+                        artista: p.artista || p["Artist Name(s)"] || "Desconocido",
+                        genero: p.genero || p["Genres"] || "",
+                        rango_tier: p.rango_tier || p["Rango_Tier"] || "A",
+                        track_id: extraerTrackId(p.spotify_uri || p["Track URI"]),
+                        yt_audio: Array.isArray(p.youtube_audio_ids) ? p.youtube_audio_ids : [],
+                        yt_video: Array.isArray(p.youtube_video_ids) ? p.youtube_video_ids : [],
+                        motivo: "Cargada desde playlist_aprobada.json"
+                    }));
                 }
             } catch (e) {}
         }
 
-        try {
-            const resp = await fetch("playlist_aprobada.json");
-            if (resp.ok) {
-                const data = await resp.json();
-                const lista = data.pistas || (Array.isArray(data) ? data : []);
-                dfRep = lista.map((p, idx) => ({
-                    _id: idx,
-                    titulo: p.titulo || p["Track Name"] || "Sin título",
-                    artista: p.artista || p["Artist Name(s)"] || "Desconocido",
-                    genero: p.genero || p["Genres"] || "",
-                    rango_tier: p.rango_tier || p["Rango_Tier"] || "A",
-                    track_id: extraerTrackId(p.spotify_uri || p["Track URI"]),
-                    yt_audio: Array.isArray(p.youtube_audio_ids) ? p.youtube_audio_ids : [],
-                    yt_video: Array.isArray(p.youtube_video_ids) ? p.youtube_video_ids : []
-                }));
-                inicializarInterfaz();
-                return;
-            }
-        } catch (e) {}
+        if (!dfRep.length) dfRep = [...CANCIONES_INICIALES];
+        if (!pistasReprobadas.length && !guardadoReprob) pistasReprobadas = [...REPROBADAS_INICIALES];
 
-        dfRep = [{
-            _id: 0,
-            titulo: "Bohemian Rhapsody",
-            artista: "Queen",
-            genero: "classic rock, rock",
-            rango_tier: "S+",
-            track_id: "4u7EnebtmKWzUH433cf5Qv",
-            yt_audio: ["fJ9rUzIMcZQ"],
-            yt_video: ["fJ9rUzIMcZQ"]
-        }];
         inicializarInterfaz();
     }
 
@@ -257,7 +486,7 @@
         const actual = sel.value;
         const setArt = new Set();
         dfRep.filter(r => r.rango_tier !== "D").forEach(r => {
-            String(r.artista || "").split(";").forEach(a => {
+            String(r.artista || "").split(/[;,]/).forEach(a => {
                 if (a.trim()) setArt.add(a.trim());
             });
         });
@@ -278,7 +507,8 @@
             if (busq) {
                 const t = String(r.titulo || "").toLowerCase();
                 const a = String(r.artista || "").toLowerCase();
-                if (!t.includes(busq) && !a.includes(busq)) return false;
+                const g = String(r.genero || "").toLowerCase();
+                if (!t.includes(busq) && !a.includes(busq) && !g.includes(busq)) return false;
             }
             return true;
         });
@@ -288,7 +518,7 @@
         const lista = obtenerFiltradas();
         const sel = document.getElementById("cancion_dd");
         sel.innerHTML = lista.map(r =>
-            `<option value="${r._id}">[${r.rango_tier}] ${r.titulo} — ${r.artista}</option>`
+            `<option value="${r._id}">[${r.rango_tier}] ${r.titulo} — ${r.artista} (${r.genero || "General"})</option>`
         ).join("");
         if (reproducir) construirReproductor();
     }
@@ -311,8 +541,8 @@
             <div style="background:#091322; border:1px solid #00f0ff; border-radius:12px; padding:12px 16px; display:flex; align-items:center; gap:14px;">
                 <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#00f0ff,#0077ff); color:#050a14; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:20px;">🎄</div>
                 <div>
-                    <strong style="font-size:15px; color:#ffffff;">CATÁLOGO CURADO (${activas.length} JOYAS ACTIVAS) — CLUB TEMPO REAL</strong>
-                    <div style="font-size:12px; color:#80deea;">Filtra por Tier o Artista, o abre el panel inferior para aprobar música nueva y reprobar géneros detestados.</div>
+                    <strong style="font-size:15px; color:#ffffff;">CATÁLOGO CURADO (${activas.length} APROBADAS • ${pistasReprobadas.length} REPROBADAS) — CLUB TEMPO REAL</strong>
+                    <div style="font-size:12px; color:#80deea;">Filtra por Tier o Artista, o usa el formulario inferior para aprobar o reprobar canciones por género.</div>
                 </div>
             </div>`;
             return;
@@ -320,8 +550,8 @@
 
         const sub = activas.filter(r => String(r.artista || "").toLowerCase().includes(artista.toLowerCase()));
         const rangos = [...new Set(sub.map(r => r.rango_tier))].sort().join(", ");
-        const generos = sub.length ? String(sub[0].genero || "Curaduría Club") : "Curaduría Club";
-        const artLimpio = artista.split(";")[0].split(",")[0].trim();
+        const generos = sub.length ? [...new Set(sub.map(r => r.genero).filter(Boolean))].join(", ") : "Curaduría Club";
+        const artLimpio = artista.split(/[;,]/)[0].trim();
 
         let foto = cacheFotos[artLimpio] || "";
         if (!foto && !(artLimpio in cacheFotos)) {
@@ -345,20 +575,16 @@
             <div>
                 <strong style="font-size:16px; color:#ffffff;">${artista}</strong>
                 <div style="font-size:12px; color:#00ffa3;">🎵 <b>${sub.length}</b> pistas aprobadas • 🏆 Rangos: <b>${rangos}</b></div>
-                <div style="font-size:11px; color:#80deea;">🏷️ ${generos.slice(0, 90)}</div>
+                <div style="font-size:11px; color:#80deea;">🏷️ ${generos.slice(0, 120)}</div>
             </div>
         </div>`;
     }
 
-
-
-
-
-		function alCambiarArtista() {
-			const artista = document.getElementById("artista_dd").value;
-			const rangoSel = document.getElementById("rango_dd");
+    function alCambiarArtista() {
+        const artista = document.getElementById("artista_dd").value;
+        const rangoSel = document.getElementById("rango_dd");
         if (artista === "TODOS") {
-            rangoSel.value = "S+";
+            rangoSel.value = "TODOS";
         } else {
             const sub = dfRep.filter(r => r.rango_tier !== "D" && String(r.artista || "").toLowerCase().includes(artista.toLowerCase()));
             const tiers = [...new Set(sub.map(r => r.rango_tier))];
@@ -381,22 +607,35 @@
             return;
         }
 
-        const vetosGen = GENEROS_VETADOS.filter(v => g.includes(v) || c.toLowerCase().includes(v));
-        const vetosArt = ARTISTAS_VETADOS.filter(v => a.toLowerCase().includes(v));
+        const dictamen = auditarPorGenero(c, a, g);
 
-        if (vetosGen.length || vetosArt.length) {
-            const detalle = [...vetosGen, ...vetosArt].join(", ");
+        if (!dictamen.aprobada) {
+            pistasReprobadas.push({
+                titulo: c,
+                artista: a,
+                genero: g,
+                rango_tier: "D",
+                estado_auditoria: "Reprobada",
+                motivo: dictamen.motivo
+            });
+            guardarEstadoLocal();
+            renderizarAuditoriaGeneros();
+            actualizarFichaArtista();
+
             box.innerHTML = `
             <div style="background:rgba(255,42,109,0.15); border:1px solid #ff2a6d; color:#ff8fa3; padding:12px; border-radius:10px;">
-                <strong>🚫 PISTA REPROBADA (RANGO D — VETADA DEL CLUB)</strong><br>
-                <span style="font-size:13px;"><b>${c} — ${a}</b> fue rechazada por coincidir con criterios detestados: <u>${detalle}</u>. ¡Aquí solo entra música real!</span>
+                <strong>🚫 PISTA REPROBADA POR GÉNERO (RANGO D)</strong><br>
+                <span style="font-size:13px;"><b>${c} — ${a}</b> (${g}) fue enviada a la lista de reprobadas. ${dictamen.motivo}</span>
             </div>`;
+
+            document.getElementById("in_cancion").value = "";
+            document.getElementById("in_artista").value = "";
+            document.getElementById("in_genero").value = "";
+            document.getElementById("in_spotify").value = "";
             return;
         }
 
-        const esAdorado = GENEROS_ADORADOS.some(ad => g.includes(ad));
-        const sello = esAdorado ? "🔥 Género Adorado Verificado" : "✅ Aprobado por Consenso";
-        const nuevoId = dfRep.length;
+        const nuevoId = dfRep.length ? Math.max(...dfRep.map(x => Number(x._id) || 0)) + 1 : 0;
 
         dfRep.push({
             _id: nuevoId,
@@ -406,24 +645,27 @@
             rango_tier: t,
             track_id: extraerTrackId(sp),
             yt_audio: [],
-            yt_video: []
+            yt_video: [],
+            estado_auditoria: "Aprobada",
+            motivo: dictamen.motivo
         });
         guardarEstadoLocal();
 
-        document.getElementById("rango_dd").value = t;
+        document.getElementById("rango_dd").value = "TODOS";
         document.getElementById("artista_dd").value = "TODOS";
         document.getElementById("busqueda_tb").value = "";
 
         actualizarSelectorArtistas();
         actualizarFichaArtista();
         filtrarCanciones(false);
+        renderizarAuditoriaGeneros();
         document.getElementById("cancion_dd").value = nuevoId;
         construirReproductor();
 
         box.innerHTML = `
         <div style="background:rgba(0,255,163,0.12); border:1px solid #00ffa3; color:#00ffa3; padding:12px; border-radius:10px;">
-            <strong>🎄 ¡PISTA APROBADA Y AÑADIDA AL CATÁLOGO! (${sello})</strong><br>
-            <span style="font-size:13px; color:#e0f7fa;">Se agregó <b>${c} — ${a}</b> en <b>Rango ${t}</b> (${g}). Ya está lista en el reproductor.</span>
+            <strong>✅ ¡PISTA APROBADA Y AÑADIDA AL CATÁLOGO!</strong><br>
+            <span style="font-size:13px; color:#e0f7fa;"><b>${c} — ${a}</b> en <b>Rango ${t}</b> (${g}). ${dictamen.motivo}</span>
         </div>`;
 
         document.getElementById("in_cancion").value = "";
@@ -438,11 +680,20 @@
         if (!fila) return;
 
         fila.rango_tier = "D";
+        pistasReprobadas.push({
+            titulo: fila.titulo,
+            artista: fila.artista,
+            genero: fila.genero || "Sin género",
+            rango_tier: "D",
+            estado_auditoria: "Reprobada",
+            motivo: "Reprobada manualmente desde la consola Auto-DJ (Rango D)."
+        });
         guardarEstadoLocal();
+        renderizarAuditoriaGeneros();
 
         document.getElementById("estado_curaduria").innerHTML = `
         <div style="background:rgba(255,42,109,0.15); border:1px solid #ff2a6d; color:#ff8fa3; padding:10px 14px; border-radius:10px;">
-            🚫 <b>Pista Reprobada (Rango D):</b> <i>${fila.titulo} — ${fila.artista}</i> fue purgada del catálogo activo.
+            🚫 <b>Pista Reprobada (Rango D):</b> <i>${fila.titulo} — ${fila.artista}</i> movida a reprobadas.
         </div>`;
 
         actualizarSelectorArtistas();
@@ -451,7 +702,7 @@
     }
 
     async function obtenerLetra(artista, cancion) {
-        const artP = String(artista).split(";")[0].split(",")[0].trim();
+        const artP = String(artista).split(/[;,]/)[0].trim();
         const canLimpia = String(cancion).replace(/\(.*?\)|\[.*?\]|- .*?remaster.*/gi, "").trim() || cancion;
         const clave = `${artP}_${canLimpia}`.toLowerCase();
         if (cacheLyrics[clave]) return cacheLyrics[clave];
@@ -478,32 +729,25 @@
         const fila = dfRep.find(r => r._id === idx);
         if (!fila) return;
 
-        if (fila.yt_audio.length > 1) {
-            const primero = fila.yt_audio.shift();
-            fila.yt_audio.push(primero);
+        if (fila.yt_audio && fila.yt_audio.length > 1) {
+            fila.yt_audio.push(fila.yt_audio.shift());
         }
-        if (fila.yt_video.length > 1) {
-            const primeroV = fila.yt_video.shift();
-            fila.yt_video.push(primeroV);
+        if (fila.yt_video && fila.yt_video.length > 1) {
+            fila.yt_video.push(fila.yt_video.shift());
         }
         guardarEstadoLocal();
         construirReproductor();
     }
 
-
-
-
-
-	function cambiarModo(nuevoModo, el) {
+    function cambiarModo(nuevoModo, el) {
         modoActual = nuevoModo;
         document.querySelectorAll(".radio-btn").forEach(b => b.classList.remove("active"));
         el.classList.add("active");
         construirReproductor();
     }
 
-
-		    async function buscarIdsEnVivo(artista, cancion, esAudio) {
-        const artP = String(artista).split(";")[0].split(",")[0].trim();
+    async function buscarIdsEnVivo(artista, cancion, esAudio) {
+        const artP = String(artista).split(/[;,]/)[0].trim();
         const canLimpia = String(cancion).replace(/\(.*?\)|\[.*?\]|- .*?remaster.*/gi, "").trim() || cancion;
         const q = `${artP} ${canLimpia} ${esAudio ? "official audio" : "official music video"}`;
 
@@ -528,7 +772,6 @@
         return [];
     }
 
-
     async function construirReproductor() {
         const visor = document.getElementById("visor_reproductor");
         const idx = parseInt(document.getElementById("cancion_dd").value);
@@ -547,7 +790,7 @@
             ? `https:${slash}${slash}${domSp}${slash}track${slash}${fila.track_id}`
             : `https:${slash}${slash}${domSp}${slash}search${slash}${encodeURIComponent(fila.artista + " " + fila.titulo)}`;
 
-        const qYt = encodeURIComponent(`${fila.artista.split(";")[0]} ${fila.titulo} ${modoActual === "audio" ? "official audio" : "official video"}`);
+        const qYt = encodeURIComponent(`${fila.artista.split(/[;,]/)[0]} ${fila.titulo} ${modoActual === "audio" ? "official audio" : "official video"}`);
         const urlYtBusq = `https:${slash}${slash}${domYt}${slash}results?search_query=${qYt}`;
 
         const letra = await obtenerLetra(fila.artista, fila.titulo);
@@ -649,16 +892,12 @@
             }
             visor.innerHTML = header + `<div style="margin-top:12px; border-radius:10px; overflow:hidden;"><div id="yt_media_slot" data-vid="${vidOficial}" data-mode="video"></div></div>` + bloqueLyrics + `</div>`;
         }
-
     }
 
-
-
-
-
-	function inicializarInterfaz() {
+    function inicializarInterfaz() {
         actualizarSelectorArtistas();
         actualizarFichaArtista();
+        renderizarAuditoriaGeneros();
         filtrarCanciones(true);
     }
 
@@ -797,4 +1036,3 @@
 </script>
 </body>
 </html>
-
