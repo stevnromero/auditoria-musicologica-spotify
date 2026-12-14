@@ -354,9 +354,9 @@
 
 
 
-		    function alCambiarArtista() {
-        const artista = document.getElementById("artista_dd").value;
-        const rangoSel = document.getElementById("rango_dd");
+		function alCambiarArtista() {
+			const artista = document.getElementById("artista_dd").value;
+			const rangoSel = document.getElementById("rango_dd");
         if (artista === "TODOS") {
             rangoSel.value = "S+";
         } else {
@@ -494,7 +494,7 @@
 
 
 
-		    function cambiarModo(nuevoModo, el) {
+	function cambiarModo(nuevoModo, el) {
         modoActual = nuevoModo;
         document.querySelectorAll(".radio-btn").forEach(b => b.classList.remove("active"));
         el.classList.add("active");
@@ -656,7 +656,7 @@
 
 
 
-		    function inicializarInterfaz() {
+	function inicializarInterfaz() {
         actualizarSelectorArtistas();
         actualizarFichaArtista();
         filtrarCanciones(true);
