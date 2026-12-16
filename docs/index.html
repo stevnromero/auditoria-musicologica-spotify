@@ -334,9 +334,12 @@
             }
         }
 
-        async function filtrarIdsPurosYt(listaIds, modo) {
+        async function filtrarIdsPurosYt(listaIds, modo, artistaOrig = "") {
             const idsUnicos = [...new Set((listaIds || []).filter(Boolean))];
             if (idsUnicos.length === 0) return "";
+
+            const listaArt = String(artistaOrig || "").split(/[;,]/).map(a => a.trim().toLowerCase()).filter(Boolean);
+            const artClean = listaArt.map(a => a.replace(/[^a-z0-9]/g, ""));
 
             const verificados = await Promise.all(idsUnicos.map(async (vid) => {
                 try {
@@ -346,7 +349,23 @@
                     if (!resp.ok) return null;
                     const meta = await resp.json();
                     const tit = (meta.title || "").toLowerCase();
-                    const aut = (meta.author_name || "").toLowerCase();
+                    const aut = (meta.author_name || "").toLowerCase().trim();
+                    const autClean = aut.replace(/[^a-z0-9]/g, "");
+
+                    // 1. Bloquear canales de fans ("britney Spears lovers", covers, hd video, etc.)
+                    const vetadosTitulo = ["hd video", "fan made", "fan video", "unofficial", "cover", "karaoke", "live", "en vivo", "nightcore", "slowed", "reverb", "remix", "tribute"];
+                    if (vetadosTitulo.some(v => tit.includes(v))) return null;
+
+                    const vetadosAutor = ["lovers", "fan", "fans", "hd", "4k", "lyrics", "lyric", "karaoke", "cover", "tribute", "channel", "videos", "hits"];
+                    if (vetadosAutor.some(v => aut.includes(v))) return null;
+
+                    // 2. Exigir canal oficial (Artista exacto, VEVO, - Topic o sello oficial)
+                    const sellos = ["vevo", "sony", "universal", "warner", "jive", "zomba", "rca", "emi", "atlantic", "interscope", "columbia", "capitol", "polydor", "parlophone", "island", "defjam", "bmg", "arista", "virgin", "nintendo", "disney"];
+                    const esCanalOficial = aut.includes("- topic")
+                        || sellos.some(s => autClean.includes(s))
+                        || artClean.some(a => a.length >= 3 && (autClean === a || autClean === a + "vevo" || autClean === a + "official"));
+
+                    if (!esCanalOficial) return null;
 
                     if (modo === "audio") {
                         const esVideo = ["official music video", "official video", "music video", "video oficial", "videoclip", "official mv", "mv"].some(tag => tit.includes(tag));
@@ -356,12 +375,13 @@
                         return esSoloAudio ? null : vid;
                     }
                 } catch (e) {
-                    return vid;
+                    return null;
                 }
             }));
 
             return verificados.filter(Boolean).join(",");
         }
+
 
         async function construirReproductor() {
             currentUri = null;
@@ -429,7 +449,8 @@
 
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const vidAudio = await filtrarIdsPurosYt(todosIdsPista, "audio");
+                const vidAudio = await filtrarIdsPurosYt(todosIdsPista, "audio", artista);
+
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -466,7 +487,8 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const vidOficial = await filtrarIdsPurosYt(todosIdsPista, "video");
+                const vidOficial = await filtrarIdsPurosYt(todosIdsPista, "video", artista);
+
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -883,4 +905,5 @@
     </script>
 </body>
 </html>
+
 
