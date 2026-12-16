@@ -421,12 +421,67 @@
             </details>`;
 
             let cuerpo = "";
+        async function construirReproductor() {
+            const visor = document.getElementById("visor_html");
+            const idxSel = document.getElementById("cancion_dd").value;
+            if (idxSel === "" || !pistasFiltradas[idxSel]) {
+                visor.innerHTML = "<div style='color:#80deea; padding:20px;'>🎛️ No hay canciones que coincidan con el filtro.</div>";
+                return;
+            }
+
+            const pista = pistasFiltradas[idxSel];
+            const cancion = pista.titulo || "";
+            const artista = pista.artista || "";
+            const rango = pista.rango_tier || "N/A";
+            const genero = pista.genero || "";
+            const trackId = extraerTrackId(pista.spotify_uri);
+
+            const urlSpExterno = "https:" + slash + slash + "open" + dot + "spotify" + dot + "com" + slash + "track" + slash + trackId;
+            const urlEmbedSp = "https:" + slash + slash + "open" + dot + "spotify" + dot + "com" + slash + "embed" + slash + "track" + slash + trackId + "?utm_source=generator&theme=0";
+
+            const iframeSpDirecto = `
+            <div style="margin-top:12px; border-radius:12px; overflow:hidden; border:1px solid #1DB954;">
+                <iframe src="${urlEmbedSp}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            </div>`;
+
+            const header = `
+            <div style="background:#091322; border:1px solid #00ffa3; border-radius:12px; padding:16px; color:#e0f7fa;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <div>
+                        <span style="background:#00ffa3; color:#050a14; font-weight:bold; padding:3px 8px; border-radius:4px; font-size:12px; margin-right:8px;">RANGO ${rango}</span>
+                        <strong style="font-size:16px; color:#fff;">${cancion}</strong>
+                        <div style="color:#80deea; font-size:13px; margin-top:4px;">🎤 ${artista} &nbsp;•&nbsp; 🏷️ ${genero}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span style="background:rgba(0,255,163,0.15); border:1px solid #00ffa3; color:#00ffa3; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold;">🔄 AUTO-DJ ALEATORIO</span>
+                        <a href="${urlSpExterno}" target="_blank" style="background-color:#1DB954; color:#050a14; padding:6px 14px; border-radius:16px; text-decoration:none; font-weight:bold; font-size:12px;">🟢 Abrir en Spotify</a>
+                    </div>
+                </div>`;
+
+            const bloqueRespaldoLicenciado = `
+            <div id="licensed_fallback_box" style="display:none; margin-top:12px; background:#060d1a; border:1px solid #1DB954; border-radius:12px; padding:12px;">
+                <div style="color:#00ffa3; font-size:12px; font-weight:bold; margin-bottom:8px;">
+                    🛡️ Transmisión Oficial Licenciada (Respaldo automático ante restricción de sello en YouTube)
+                </div>
+                <div id="sp_fallback_slot" data-uri="spotify:track:${trackId}" style="min-height:152px; border-radius:10px; overflow:hidden;"></div>
+            </div>`;
+
+            const bloqueLyrics = `
+            <details style="margin-top:14px; background:#050a14; border:1px solid rgba(0,240,255,0.25); border-radius:10px; padding:10px 14px;">
+                <summary style="cursor:pointer; color:#00f0ff; font-weight:bold; font-size:13px;">📜 Ver Letra / Lyrics Oficial</summary>
+                <div id="lyrics_content" style="margin-top:10px; max-height:220px; overflow-y:auto; color:#e0f7fa; font-size:13px; line-height:1.6; padding-right:8px;">
+                    <i>Buscando letra oficial...</i>
+                </div>
+            </details>`;
+
+            let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const combinadosAudio = [...new Set([
-                    ...(pista.youtube_audio_ids || []),
-                    ...(pista.youtube_video_ids || [])
-                ])];
-                const vidAudio = combinadosAudio.join(",");
+                // Respeta exactamente la prioridad de audio de estudio de tu .ipynb
+                let idsAudio = (pista.youtube_audio_ids || []).filter(Boolean);
+                if (idsAudio.length === 0) {
+                    idsAudio = (pista.youtube_video_ids || []).filter(Boolean);
+                }
+                const vidAudio = idsAudio.join(",");
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -452,7 +507,6 @@
                                 </span>
                                 <span id="vec_time" style="color:#80deea; font-size:12px; font-family:monospace;">00:00 / 00:00</span>
                             </div>
-
                             <div id="vec_track" style="width:100%; height:8px; background:#10233f; border-radius:6px; cursor:pointer; overflow:hidden; border:1px solid rgba(0,240,255,0.25);">
                                 <div id="vec_bar_fill" style="width:0%; height:100%; background:linear-gradient(90deg,#00f0ff,#00ffa3); transition:width 0.2s;"></div>
                             </div>
@@ -464,11 +518,12 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const combinadosVideo = [...new Set([
-                    ...(pista.youtube_video_ids || []),
-                    ...(pista.youtube_audio_ids || [])
-                ])];
-                const vidOficial = combinadosVideo.join(",");
+                // Respeta exactamente la prioridad de videoclip oficial de tu .ipynb
+                let idsVideo = (pista.youtube_video_ids || []).filter(Boolean);
+                if (idsVideo.length === 0) {
+                    idsVideo = (pista.youtube_audio_ids || []).filter(Boolean);
+                }
+                const vidOficial = idsVideo.join(",");
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -763,5 +818,4 @@
     </script>
 </body>
 </html>
-
 
