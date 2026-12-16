@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>📱 CLUB TEMPO REAL — Jairo, Bernard & Andrea</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23050a14' stroke='%2300ffa3' stroke-width='4'/%3E%3Cpath d='M18 22h28a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H29l-8 6v-6h-3a5 5 0 0 1-5-5V27a5 5 0 0 1 5-5z' fill='none' stroke='%2300f0ff' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='33' r='2.5' fill='%2300ffa3'/%3E%3Ccircle cx='32' cy='33' r='2.5' fill='%2300ffa3'/%3E%3Ccircle cx='39' cy='33' r='2.5' fill='%2300ffa3'/%3E%3C/svg%3E">
+    <link rel="manifest" href="./manifest-chat.json">
+    <meta name="theme-color" content="#050a14">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Chat TEMPO REAL">
+
 
     <style>
         * {
@@ -163,7 +167,8 @@
     <div class="container">
         <div class="header-bar">
             <h1>📱 GRUPO WHATSAPP: CLUB TEMPO REAL (Jairo, Bernard & Andrea)</h1>
-            <a href="./index.html" class="nav-link">🎛️ Ir a Consola Auto-DJ</a>
+            <a href="./index.html" class="nav-link">🎛️ Ir a Consola Auto-DJ</a><button type="button" id="btn_instalar_app" style="background:linear-gradient(135deg,#00f0ff,#00ffa3); color:#050a14; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:900; cursor:pointer;">📲 Instalar App en Celular / PC</button>
+ 
         </div>
 
         <div class="api-box">
@@ -443,7 +448,28 @@ FORMATO EXACTO (usa siempre [Jairo]:, [Bernard]: y [Andrea]:, nunca escribas por
             if (e.key === "Enter") enviarMensaje();
         });
         document.getElementById("btn_salir").addEventListener("click", finalizarYGuardar);
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+        }
+        let eventoInstalacion = null;
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            eventoInstalacion = e;
+        });
+        document.getElementById("btn_instalar_app").addEventListener("click", async () => {
+            if (eventoInstalacion) {
+                eventoInstalacion.prompt();
+                await eventoInstalacion.userChoice;
+                eventoInstalacion = null;
+            } else {
+                alert("📲 Para instalar la app:\n• En Chrome/Edge (PC o Android): Toca el menú (⋮) -> 'Instalar aplicación' o 'Agregar a pantalla principal'.\n• En Safari (iPhone): Toca Compartir -> 'Agregar a inicio'.");
+            }
+        });
+
     </script>
+</body>
+</html>
+
 </body>
 </html>
 
