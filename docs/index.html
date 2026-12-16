@@ -176,10 +176,10 @@
         <div id="visor_html"></div>
     </div>
 
+
     <script>
         const ARCHIVO_JSON_PRINCIPAL = "playlist_aprobada_20261216_155604.json";
         const ARCHIVOS_JSON_RESPALDO = [
-            "playlist_aprobada_20261216_041310.json",
             "playlist_aprobada.json",
             "playlist_curada.json"
         ];
@@ -309,7 +309,6 @@
             }
         }
 
-
         function activarRespaldoLicenciado() {
             if (timerArranque) clearTimeout(timerArranque);
             const fallbackBox = document.getElementById("licensed_fallback_box");
@@ -356,9 +355,9 @@
                     timerArranque = setTimeout(function() {
                         try {
                             const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
-                            if (st === -1 || st === 5) probarSiguienteVideo();
+                            if (st === -1) probarSiguienteVideo();
                         } catch (err) { activarRespaldoLicenciado(); }
-                    }, 12000);
+                    }, 18000);
                 } catch (err) {
                     activarRespaldoLicenciado();
                 }
@@ -368,60 +367,7 @@
         }
 
         async function construirReproductor() {
-            const visor = document.getElementById("visor_html");
-            const idxSel = document.getElementById("cancion_dd").value;
-            if (idxSel === "" || !pistasFiltradas[idxSel]) {
-                visor.innerHTML = "<div style='color:#80deea; padding:20px;'>🎛️ No hay canciones que coincidan con el filtro.</div>";
-                return;
-            }
 
-            const pista = pistasFiltradas[idxSel];
-            const cancion = pista.titulo || "";
-            const artista = pista.artista || "";
-            const rango = pista.rango_tier || "N/A";
-            const genero = pista.genero || "";
-            const trackId = extraerTrackId(pista.spotify_uri);
-
-            const urlSpExterno = "https:" + slash + slash + "open" + dot + "spotify" + dot + "com" + slash + "track" + slash + trackId;
-            const urlEmbedSp = "https:" + slash + slash + "open" + dot + "spotify" + dot + "com" + slash + "embed" + slash + "track" + slash + trackId + "?utm_source=generator&theme=0";
-
-            const iframeSpDirecto = `
-            <div style="margin-top:12px; border-radius:12px; overflow:hidden; border:1px solid #1DB954;">
-                <iframe src="${urlEmbedSp}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-            </div>`;
-
-            const header = `
-            <div style="background:#091322; border:1px solid #00ffa3; border-radius:12px; padding:16px; color:#e0f7fa;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                    <div>
-                        <span style="background:#00ffa3; color:#050a14; font-weight:bold; padding:3px 8px; border-radius:4px; font-size:12px; margin-right:8px;">RANGO ${rango}</span>
-                        <strong style="font-size:16px; color:#fff;">${cancion}</strong>
-                        <div style="color:#80deea; font-size:13px; margin-top:4px;">🎤 ${artista} &nbsp;•&nbsp; 🏷️ ${genero}</div>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:8px;">
-                        <span style="background:rgba(0,255,163,0.15); border:1px solid #00ffa3; color:#00ffa3; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold;">🔄 AUTO-DJ ALEATORIO</span>
-                        <a href="${urlSpExterno}" target="_blank" style="background-color:#1DB954; color:#050a14; padding:6px 14px; border-radius:16px; text-decoration:none; font-weight:bold; font-size:12px;">🟢 Abrir en Spotify</a>
-                    </div>
-                </div>`;
-
-            const bloqueRespaldoLicenciado = `
-            <div id="licensed_fallback_box" style="display:none; margin-top:12px; background:#060d1a; border:1px solid #1DB954; border-radius:12px; padding:12px;">
-                <div style="color:#00ffa3; font-size:12px; font-weight:bold; margin-bottom:8px;">
-                    🛡️ Transmisión Oficial Licenciada (Respaldo automático ante restricción de sello en YouTube)
-                </div>
-                <div id="sp_fallback_slot" data-uri="spotify:track:${trackId}" style="min-height:152px; border-radius:10px; overflow:hidden;"></div>
-            </div>`;
-
-            const bloqueLyrics = `
-            <details style="margin-top:14px; background:#050a14; border:1px solid rgba(0,240,255,0.25); border-radius:10px; padding:10px 14px;">
-                <summary style="cursor:pointer; color:#00f0ff; font-weight:bold; font-size:13px;">📜 Ver Letra / Lyrics Oficial</summary>
-                <div id="lyrics_content" style="margin-top:10px; max-height:220px; overflow-y:auto; color:#e0f7fa; font-size:13px; line-height:1.6; padding-right:8px;">
-                    <i>Buscando letra oficial...</i>
-                </div>
-            </details>`;
-
-            let cuerpo = "";
-        async function construirReproductor() {
             const visor = document.getElementById("visor_html");
             const idxSel = document.getElementById("cancion_dd").value;
             if (idxSel === "" || !pistasFiltradas[idxSel]) {
@@ -476,7 +422,6 @@
 
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                // Respeta exactamente la prioridad de audio de estudio de tu .ipynb
                 let idsAudio = (pista.youtube_audio_ids || []).filter(Boolean);
                 if (idsAudio.length === 0) {
                     idsAudio = (pista.youtube_video_ids || []).filter(Boolean);
@@ -518,7 +463,6 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                // Respeta exactamente la prioridad de videoclip oficial de tu .ipynb
                 let idsVideo = (pista.youtube_video_ids || []).filter(Boolean);
                 if (idsVideo.length === 0) {
                     idsVideo = (pista.youtube_audio_ids || []).filter(Boolean);
@@ -537,8 +481,6 @@
             const lyrBox = document.getElementById("lyrics_content");
             if (lyrBox) lyrBox.innerHTML = letra;
         }
-
-
 
         function filtrarCanciones(seleccionarAleatoria = false) {
             const rango = document.getElementById("rango_dd").value;
@@ -577,23 +519,6 @@
             const tiers = [...new Set(sub.map(p => p.rango_tier))];
             rangoDd.value = tiers.length === 1 ? tiers[0] : "TODOS";
         }
-
-        let interaccionUsuario = false;
-        ["click", "touchstart", "keydown"].forEach(ev => {
-            document.addEventListener(ev, function() {
-                interaccionUsuario = true;
-                if (ytPlayer && typeof ytPlayer.getPlayerState === "function") {
-                    const st = ytPlayer.getPlayerState();
-                    if (st === -1 || st === 5) {
-                        try {
-                            ytPlayer.unMute();
-                            ytPlayer.setVolume(100);
-                            ytPlayer.playVideo();
-                        } catch (e) {}
-                    }
-                }
-            }, { once: false });
-        });
 
         setInterval(function() {
             const spSlot = document.getElementById("sp_embed_slot");
@@ -667,6 +592,12 @@
                                         }
                                     } catch (err) {}
                                 }, 1500);
+                                timerArranque = setTimeout(function() {
+                                    try {
+                                        const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
+                                        if (st === -1) probarSiguienteVideo();
+                                    } catch (err) { activarRespaldoLicenciado(); }
+                                }, 18000);
                             },
                             onError: function() {
                                 probarSiguienteVideo();
@@ -737,6 +668,9 @@
                 document.querySelectorAll(".radio-btn").forEach(b => b.classList.remove("active"));
                 this.classList.add("active");
                 modoActual = this.getAttribute("data-modo");
+
+
+
                 construirReproductor();
             });
         });
@@ -814,7 +748,7 @@
             document.getElementById("visor_html").innerHTML = `
             <div style="background:#091322; border:1px solid #00f0ff; border-radius:12px; padding:18px; color:#e0f7fa;">
                 <div style="color:#ff8c00; font-weight:bold; margin-bottom:8px;">
-                    ⚠️ No se pudo leer <b>${ARCHIVO_JSON_PRINCIPAL}</b> automáticamente (si lo abres localmente sin servidor o si tiene otro nombre en GitHub).
+                    ⚠️ No se pudo leer <b>${ARCHIVO_JSON_PRINCIPAL}</b> automáticamente.
                 </div>
                 <div style="font-size:13px; color:#80deea; margin-bottom:12px;">
                     Selecciona tu archivo <b>.json</b> aquí para iniciar la consola al instante:
@@ -842,4 +776,3 @@
     </script>
 </body>
 </html>
-
