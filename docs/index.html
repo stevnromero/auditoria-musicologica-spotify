@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎛️ Consola Oficial Auto-DJ — Club TEMPO REAL</title>
+    <title>🎧 Consola Oficial Auto-DJ — Club TEMPO REAL</title>
     <style>
         * {
             box-sizing: border-box;
@@ -129,9 +129,9 @@
             <div class="control-box">
                 <span class="control-label">⚡ Modo de Transmisión</span>
                 <div class="radio-group" id="modo_group">
-                    <button type="button" class="radio-btn active" data-modo="🎧 Audio Original">🎧 Audio</button>
-                    <button type="button" class="radio-btn" data-modo="🟢 Spotify Oficial">🟢 Spotify</button>
-                    <button type="button" class="radio-btn" data-modo="🎬 Video Completo">🎬 Video</button>
+                    <button type="button" class="radio-btn active" data-modo="🎧 Audio Original">🎧 Audio Original</button>
+                    <button type="button" class="radio-btn" data-modo="🟢 Spotify Oficial">🟢 Spotify Oficial</button>
+                    <button type="button" class="radio-btn" data-modo="🎬 Video Completo">🎬 Video Completo</button>
                 </div>
             </div>
 
@@ -176,10 +176,13 @@
         <div id="visor_html"></div>
     </div>
 
-
     <script>
-        const ARCHIVO_JSON_PRINCIPAL = "playlist_aprobada_20261216_041310.json";;
-        const ARCHIVO_JSON_RESPALDO = "playlist_curada.json";
+        const ARCHIVO_JSON_PRINCIPAL = "playlist_aprobada_20261216_155604.json";
+        const ARCHIVOS_JSON_RESPALDO = [
+            "playlist_aprobada_20261216_041310.json",
+            "playlist_aprobada.json",
+            "playlist_curada.json"
+        ];
 
         let todasLasPistas = [];
         let pistasFiltradas = [];
@@ -305,7 +308,6 @@
                 }
             }
         }
-
 
 
         function activarRespaldoLicenciado() {
@@ -450,6 +452,7 @@
                                 </span>
                                 <span id="vec_time" style="color:#80deea; font-size:12px; font-family:monospace;">00:00 / 00:00</span>
                             </div>
+
                             <div id="vec_track" style="width:100%; height:8px; background:#10233f; border-radius:6px; cursor:pointer; overflow:hidden; border:1px solid rgba(0,240,255,0.25);">
                                 <div id="vec_bar_fill" style="width:0%; height:100%; background:linear-gradient(90deg,#00f0ff,#00ffa3); transition:width 0.2s;"></div>
                             </div>
@@ -461,7 +464,11 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const vidOficial = (pista.youtube_video_ids || []).join(",");
+                const combinadosVideo = [...new Set([
+                    ...(pista.youtube_video_ids || []),
+                    ...(pista.youtube_audio_ids || [])
+                ])];
+                const vidOficial = combinadosVideo.join(",");
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -475,6 +482,8 @@
             const lyrBox = document.getElementById("lyrics_content");
             if (lyrBox) lyrBox.innerHTML = letra;
         }
+
+
 
         function filtrarCanciones(seleccionarAleatoria = false) {
             const rango = document.getElementById("rango_dd").value;
@@ -513,7 +522,6 @@
             const tiers = [...new Set(sub.map(p => p.rango_tier))];
             rangoDd.value = tiers.length === 1 ? tiers[0] : "TODOS";
         }
-
 
         setInterval(function() {
             const spSlot = document.getElementById("sp_embed_slot");
@@ -558,7 +566,6 @@
                     if (acBox) acBox.style.display = "flex";
                     if (ywBox) ywBox.style.display = "block";
 
-
                     if (timerArranque) clearTimeout(timerArranque);
                     if (ytPlayer && typeof ytPlayer.destroy === "function") {
                         try { ytPlayer.destroy(); } catch (e) {}
@@ -583,12 +590,11 @@
                                     } catch (err) { activarRespaldoLicenciado(); }
                                 }, 18000);
                             },
-
                             onError: function() {
                                 probarSiguienteVideo();
                             },
                             onStateChange: function(e) {
-                                if (e.data === 1 || e.data === 3) {
+                                if (e.data === 1 || e.data === 2 || e.data === 3) {
                                     if (timerArranque) clearTimeout(timerArranque);
                                 }
                                 if (e.data === 1) {
@@ -628,6 +634,7 @@
             }
         }, 400);
 
+
         document.addEventListener("click", function(e) {
             if (e.target.closest("#vec_btn_toggle") && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
                 const st = ytPlayer.getPlayerState();
@@ -663,30 +670,26 @@
 
         document.getElementById("rango_dd").addEventListener("change", () => filtrarCanciones(false));
         document.getElementById("busqueda_tb").addEventListener("input", () => filtrarCanciones(false));
+        document.getElementById("busqueda_tb").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                const txt = this.value.trim().toLowerCase();
+                if (txt) {
+                    const artDet = artistasUnicos.slice(1).find(a => a.toLowerCase().includes(txt));
+                    if (artDet) {
+                        const artDd = document.getElementById("artista_dd");
+                        artDd.value = artDet;
+                        actualizarTierPorArtista(artDet);
+                        renderizarFichaArtista(artDet);
+                    }
+                }
+                filtrarCanciones(false);
+            }
+        });
         document.getElementById("cancion_dd").addEventListener("change", construirReproductor);
         document.getElementById("btn_aleatoria_3d").addEventListener("click", () => filtrarCanciones(true));
 
-        async function inicializarConsola() {
-            let data = null;
-            for (const archivo of [ARCHIVO_JSON_PRINCIPAL, ARCHIVO_JSON_RESPALDO]) {
-                try {
-                    const resp = await fetch(archivo);
-                    if (resp.ok) {
-                        data = await resp.json();
-                        break;
-                    }
-                } catch (e) {}
-            }
-
-            if (!data || !data.pistas) {
-                document.getElementById("visor_html").innerHTML = `
-                <div style="background:#091322; border:1px solid #ff8c00; border-radius:12px; padding:16px; color:#ff8c00;">
-                    ⚠️ No se encontró el archivo <b>${ARCHIVO_JSON_PRINCIPAL}</b> en la misma carpeta que <b>index.html</b>.
-                </div>`;
-                return;
-            }
-
-            todasLasPistas = data.pistas;
+        function cargarDatosEnConsola(data) {
+            todasLasPistas = data.pistas || data;
             const setArtistas = new Set();
             todasLasPistas.forEach(p => {
                 String(p.artista || "").split(";").forEach(a => {
@@ -708,7 +711,57 @@
             filtrarCanciones(false);
         }
 
+        async function inicializarConsola() {
+            let data = null;
+            const candidatos = [ARCHIVO_JSON_PRINCIPAL, ...ARCHIVOS_JSON_RESPALDO];
+            for (const archivo of candidatos) {
+                try {
+                    const resp = await fetch("./" + archivo);
+                    if (resp.ok) {
+                        const json = await resp.json();
+                        if (json && (json.pistas || Array.isArray(json))) {
+                            data = json;
+                            break;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            if (data) {
+                cargarDatosEnConsola(data);
+                return;
+            }
+
+            document.getElementById("visor_html").innerHTML = `
+            <div style="background:#091322; border:1px solid #00f0ff; border-radius:12px; padding:18px; color:#e0f7fa;">
+                <div style="color:#ff8c00; font-weight:bold; margin-bottom:8px;">
+                    ⚠️ No se pudo leer <b>${ARCHIVO_JSON_PRINCIPAL}</b> automáticamente (si lo abres localmente sin servidor o si tiene otro nombre en GitHub).
+                </div>
+                <div style="font-size:13px; color:#80deea; margin-bottom:12px;">
+                    Selecciona tu archivo <b>.json</b> aquí para iniciar la consola al instante:
+                </div>
+                <input type="file" id="input_json_manual" accept=".json" style="background:#050a14; color:#00ffa3; border:1px solid #00ffa3; padding:8px; border-radius:8px; cursor:pointer;">
+            </div>`;
+
+            document.getElementById("input_json_manual").addEventListener("change", function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    try {
+                        const parsed = JSON.parse(ev.target.result);
+                        cargarDatosEnConsola(parsed);
+                    } catch (err) {
+                        alert("❌ El archivo seleccionado no es un JSON válido.");
+                    }
+                };
+                reader.readAsText(file);
+            });
+        }
+
         inicializarConsola();
     </script>
 </body>
 </html>
+
+
