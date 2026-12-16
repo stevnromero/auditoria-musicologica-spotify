@@ -420,12 +420,16 @@
 
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const vidAudio = (pista.youtube_audio_ids || []).join(",");
+                const combinadosAudio = [...new Set([
+                    ...(pista.youtube_audio_ids || []),
+                    ...(pista.youtube_video_ids || [])
+                ])];
+                const vidAudio = combinadosAudio.join(",");
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
                     cuerpo = `
-                    <div style="position:fixed; bottom:0; right:0; width:200px; height:200px; opacity:0.001; pointer-events:none; z-index:-1;">
+                    <div style="position:fixed; left:-9999px; top:0; width:200px; height:200px; opacity:0.01; pointer-events:none;">
                         <div id="yt_media_slot" data-vid="${vidAudio}" data-mode="audio"></div>
                     </div>
                     <div id="vec_audio_console" style="margin-top:14px; background:linear-gradient(145deg,#0c192e,#060d1a); border:1px solid #00f0ff; border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:16px; box-shadow:inset 0 1px 2px rgba(0,240,255,0.25);">
@@ -547,6 +551,14 @@
                     listaVids = rawVid.split(",").map(x => x.trim()).filter(Boolean);
                     idxVid = 0;
 
+                    const fbBox = document.getElementById("licensed_fallback_box");
+                    const acBox = document.getElementById("vec_audio_console");
+                    const ywBox = document.getElementById("yt_video_wrapper");
+                    if (fbBox) fbBox.style.display = "none";
+                    if (acBox) acBox.style.display = "flex";
+                    if (ywBox) ywBox.style.display = "block";
+
+
                     if (timerArranque) clearTimeout(timerArranque);
                     if (ytPlayer && typeof ytPlayer.destroy === "function") {
                         try { ytPlayer.destroy(); } catch (e) {}
@@ -560,16 +572,18 @@
                         events: {
                             onReady: function(e) {
                                 try {
+                                    e.target.unMute();
                                     e.target.setVolume(100);
                                     e.target.playVideo();
                                 } catch (err) {}
                                 timerArranque = setTimeout(function() {
                                     try {
                                         const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
-                                        if (st === -1 || st === 5) probarSiguienteVideo();
+                                        if (st === -1) probarSiguienteVideo();
                                     } catch (err) { activarRespaldoLicenciado(); }
-                                }, 12000);
+                                }, 18000);
                             },
+
                             onError: function() {
                                 probarSiguienteVideo();
                             },
@@ -698,4 +712,3 @@
     </script>
 </body>
 </html>
-
