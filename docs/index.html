@@ -421,9 +421,15 @@
                 </div>
             </details>`;
 
+            const todosIdsPista = [...new Set([
+                ...(pista.youtube_audio_ids || []),
+                ...(pista.youtube_video_ids || [])
+            ].filter(Boolean))];
+
+
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const vidAudio = await filtrarIdsPurosYt(pista.youtube_audio_ids, "audio");
+                const vidAudio = await filtrarIdsPurosYt(todosIdsPista, "audio");
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -460,7 +466,7 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const vidOficial = await filtrarIdsPurosYt(pista.youtube_video_ids, "video");
+                const vidOficial = await filtrarIdsPurosYt(todosIdsPista, "video");
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
