@@ -1,0 +1,16 @@
+{
+  "name": "Chat Grupal IA — Club TEMPO REAL",
+  "short_name": "Chat TEMPO REAL",
+  "start_url": "./chat.html",
+  "display": "standalone",
+  "background_color": "#050a14",
+  "theme_color": "#050a14",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='240' fill='%23050a14' stroke='%2300ffa3' stroke-width='24'/%3E%3Cpath d='M144 176h224a40 40 0 0 1 40 40v96a40 40 0 0 1-40 40H232l-64 48v-48h-24a40 40 0 0 1-40-40v-96a40 40 0 0 1 40-40z' fill='none' stroke='%2300f0ff' stroke-width='22' stroke-linejoin='round'/%3E%3Ccircle cx='200' cy='264' r='20' fill='%2300ffa3'/%3E%3Ccircle cx='256' cy='264' r='20' fill='%2300ffa3'/%3E%3Ccircle cx='312' cy='264' r='20' fill='%2300ffa3'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
