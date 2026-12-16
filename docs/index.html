@@ -578,6 +578,23 @@
             rangoDd.value = tiers.length === 1 ? tiers[0] : "TODOS";
         }
 
+        let interaccionUsuario = false;
+        ["click", "touchstart", "keydown"].forEach(ev => {
+            document.addEventListener(ev, function() {
+                interaccionUsuario = true;
+                if (ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+                    const st = ytPlayer.getPlayerState();
+                    if (st === -1 || st === 5) {
+                        try {
+                            ytPlayer.unMute();
+                            ytPlayer.setVolume(100);
+                            ytPlayer.playVideo();
+                        } catch (e) {}
+                    }
+                }
+            }, { once: false });
+        });
+
         setInterval(function() {
             const spSlot = document.getElementById("sp_embed_slot");
             if (spSlot && window.SpotifyAPI) {
@@ -638,12 +655,17 @@
                                     e.target.setVolume(100);
                                     e.target.playVideo();
                                 } catch (err) {}
-                                timerArranque = setTimeout(function() {
+                                setTimeout(function() {
                                     try {
                                         const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
-                                        if (st === -1) probarSiguienteVideo();
-                                    } catch (err) { activarRespaldoLicenciado(); }
-                                }, 18000);
+                                        const ip = document.getElementById("vec_play");
+                                        const ipa = document.getElementById("vec_pause");
+                                        if (st !== 1 && ip && ipa) {
+                                            ip.style.display = "block";
+                                            ipa.style.display = "none";
+                                        }
+                                    } catch (err) {}
+                                }, 1500);
                             },
                             onError: function() {
                                 probarSiguienteVideo();
@@ -689,7 +711,6 @@
             }
         }, 400);
 
-
         document.addEventListener("click", function(e) {
             if (e.target.closest("#vec_btn_toggle") && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
                 const st = ytPlayer.getPlayerState();
@@ -707,6 +728,7 @@
                 ytPlayer.seekTo((ytPlayer.getDuration() || 0) * ratio, true);
             }
         });
+
 
         document.querySelectorAll(".radio-btn").forEach(btn => {
             btn.addEventListener("click", function() {
