@@ -1,0 +1,16 @@
+{
+  "name": "Consola Oficial Auto-DJ — Club TEMPO REAL",
+  "short_name": "Auto-DJ TEMPO REAL",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050a14",
+  "theme_color": "#050a14",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='240' fill='%23050a14' stroke='%2300f0ff' stroke-width='24'/%3E%3Ccircle cx='256' cy='256' r='136' fill='none' stroke='%2300ffa3' stroke-width='18'/%3E%3Ccircle cx='256' cy='256' r='48' fill='%2300f0ff'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
