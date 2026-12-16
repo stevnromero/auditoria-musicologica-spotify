@@ -458,7 +458,7 @@
 
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const vidAudio = await filtrarIdsPurosYt(pista.youtube_audio_ids, "audio", artista);
+                const vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -474,8 +474,7 @@
                         <div style="flex:1;">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                                 <span style="color:#00ffa3; font-size:12px; font-weight:bold; display:flex; align-items:center; gap:6px;">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ffa3">
-
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ffa3"><rect class="eq-bar" x="2" y="10" width="3" height="10" rx="1"/><rect class="eq-bar" x="7" y="5" width="3" height="15" rx="1"/><rect class="eq-bar" x="12" y="8" width="3" height="12" rx="1"/><rect class="eq-bar" x="17" y="3" width="3" height="17" rx="1"/></svg>
                                     AUDIO DE ESTUDIO • DERECHOS CONTENT ID ACTIVOS
                                 </span>
                                 <span id="vec_time" style="color:#80deea; font-size:12px; font-family:monospace;">00:00 / 00:00</span>
@@ -491,7 +490,7 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const vidOficial = await filtrarIdsPurosYt(pista.youtube_video_ids, "video", artista);
+                const vidOficial = (pista.youtube_video_ids || []).filter(Boolean).join(",");
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -505,6 +504,7 @@
             const lyrBox = document.getElementById("lyrics_content");
             if (lyrBox) lyrBox.innerHTML = letra;
         }
+
 
         function filtrarCanciones(seleccionarAleatoria = false) {
             const rango = document.getElementById("rango_dd").value;
@@ -690,17 +690,14 @@
                         events: {
                             "onReady": function(e) {
                                 try {
-                                    var info = e.target.getVideoData ? e.target.getVideoData() : {};
+                                       var info = e.target.getVideoData ? e.target.getVideoData() : {};
                                     var tit = (info.title || "").toLowerCase();
                                     var aut = (info.author || "").toLowerCase();
-                                    if (modeTag === "audio" && (tit.includes("official video") || tit.includes("music video") || tit.includes("video oficial"))) {
+                                    if (tit.includes("hd video") || aut.includes("lovers") || aut.includes("fan")) {
                                         probarSiguienteVideo();
                                         return;
                                     }
-                                    if (modeTag === "video" && (tit.includes("official audio") || tit.includes("audio only") || aut.includes("- topic"))) {
-                                        probarSiguienteVideo();
-                                        return;
-                                    }
+
                                     e.target.unMute();
                                     e.target.setVolume(100);
                                     e.target.playVideo();
@@ -906,5 +903,4 @@
     </script>
 </body>
 </html>
-
 
