@@ -641,6 +641,7 @@
                     if (timerArranque) clearTimeout(timerArranque);
                     if (ytPlayer && typeof ytPlayer.destroy === "function") {
                         try { ytPlayer.destroy(); } catch (e) {}
+                        ytPlayer = null;
                     }
 
                     ytPlayer = new YT.Player("yt_media_slot", {
@@ -701,15 +702,17 @@
             }
 
             if (ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
-                const c = ytPlayer.getCurrentTime() || 0, d = ytPlayer.getDuration() || 0;
-                if (d > 0) {
-                    const bar = document.getElementById("vec_bar_fill");
-                    const timeTxt = document.getElementById("vec_time");
-                    if (bar) bar.style.width = Math.min(100, (c / d) * 100) + "%";
-                    if (timeTxt) timeTxt.textContent = fmt(c) + " / " + fmt(d);
-                }
+                try {
+                    const c = ytPlayer.getCurrentTime() || 0, d = ytPlayer.getDuration() || 0;
+                    if (d > 0) {
+                        const bar = document.getElementById("vec_bar_fill");
+                        const timeTxt = document.getElementById("vec_time");
+                        if (bar) bar.style.width = Math.min(100, (c / d) * 100) + "%";
+                        if (timeTxt) timeTxt.textContent = fmt(c) + " / " + fmt(d);
+                    }
+                } catch (e) {}
             }
-        }, 400);
+        }, 500);
 
         document.addEventListener("click", function(e) {
             if (e.target.closest("#vec_btn_toggle") && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
@@ -728,7 +731,6 @@
                 ytPlayer.seekTo((ytPlayer.getDuration() || 0) * ratio, true);
             }
         });
-
 
         document.querySelectorAll(".radio-btn").forEach(btn => {
             btn.addEventListener("click", function() {
