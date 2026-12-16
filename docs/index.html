@@ -9,6 +9,7 @@
     <meta name="apple-mobile-web-app-title" content="Auto-DJ TEMPO REAL">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23050a14' stroke='%2300f0ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%2300ffa3' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2300f0ff'/%3E%3C/svg%3E">
 
+
     <style>
         * {
             box-sizing: border-box;
@@ -129,6 +130,11 @@
 <body>
     <div class="container">
         <h1>🎛️ CONSOLA MULTIMEDIA OFICIAL AUTO-DJ — CLUB TEMPO REAL</h1>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+            <a href="./chat.html" style="background:#091322; color:#00ffa3; border:1px solid #00ffa3; padding:7px 14px; border-radius:8px; text-decoration:none; font-size:12px; font-weight:bold;">💬 Abrir Chat Grupal IA</a>
+            <button type="button" id="btn_descargar_json_web" style="background:#091322; color:#00f0ff; border:1px solid #00f0ff; padding:7px 14px; border-radius:8px; font-size:12px; font-weight:bold; cursor:pointer;">💾 Descargar Playlist (.json)</button>
+        </div>
+
 
         <div class="controls-grid">
             <div class="control-box">
@@ -808,6 +814,23 @@
                 reader.readAsText(file);
             });
         }
+        document.getElementById("btn_descargar_json_web").addEventListener("click", () => {
+            if (!todasLasPistas || todasLasPistas.length === 0) return;
+            const payload = {
+                generado_en: new Date().toLocaleString("es-CO"),
+                total_pistas: todasLasPistas.length,
+                pistas: todasLasPistas
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "playlist_aprobada_club_tempo_real.json";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
 
         inicializarConsola();
     </script>
