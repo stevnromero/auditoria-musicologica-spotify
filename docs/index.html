@@ -180,7 +180,7 @@
     <script>
         const ARCHIVO_JSON_PRINCIPAL = "playlist_aprobada.json";
         const ARCHIVOS_JSON_RESPALDO = [
-            "playlist_aprobada.json",
+            "playlist_aprobada_20261216_155604.json",
             "playlist_curada.json"
         ];
 
@@ -367,7 +367,6 @@
         }
 
         async function construirReproductor() {
-
             const visor = document.getElementById("visor_html");
             const idxSel = document.getElementById("cancion_dd").value;
             if (idxSel === "" || !pistasFiltradas[idxSel]) {
@@ -481,6 +480,7 @@
             const lyrBox = document.getElementById("lyrics_content");
             if (lyrBox) lyrBox.innerHTML = letra;
         }
+
 
         function filtrarCanciones(seleccionarAleatoria = false) {
             const rango = document.getElementById("rango_dd").value;
@@ -727,7 +727,7 @@
             const candidatos = [ARCHIVO_JSON_PRINCIPAL, ...ARCHIVOS_JSON_RESPALDO];
             for (const archivo of candidatos) {
                 try {
-                    const resp = await fetch("./" + archivo);
+                    const resp = await fetch("./" + archivo + "?t=" + Date.now(), { cache: "no-store" });
                     if (resp.ok) {
                         const json = await resp.json();
                         if (json && (json.pistas || Array.isArray(json))) {
