@@ -284,7 +284,10 @@
         }
 
         async function construirReproductor() {
+            currentUri = null;
+            currentYtKey = null;
             const visor = document.getElementById("visor_html");
+
             const idxSel = document.getElementById("cancion_dd").value;
             if (idxSel === "" || !pistasFiltradas[idxSel]) {
                 visor.innerHTML = "<div style='color:#80deea; padding:20px;'>🎛️ No hay canciones que coincidan con el filtro.</div>";
@@ -763,4 +766,5 @@
     </script>
 </body>
 </html>
+
 
