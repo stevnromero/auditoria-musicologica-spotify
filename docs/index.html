@@ -334,6 +334,35 @@
             }
         }
 
+        async function filtrarIdsPurosYt(listaIds, modo) {
+            const idsUnicos = [...new Set((listaIds || []).filter(Boolean))];
+            if (idsUnicos.length === 0) return "";
+
+            const verificados = await Promise.all(idsUnicos.map(async (vid) => {
+                try {
+                    const ytUrl = "https:" + slash + slash + "www" + dot + "youtube" + dot + "com" + slash + "watch?v=" + vid;
+                    const oembedUrl = "https:" + slash + slash + "www" + dot + "youtube" + dot + "com" + slash + "oembed?url=" + encodeURIComponent(ytUrl) + "&format=json";
+                    const resp = await fetch(oembedUrl);
+                    if (!resp.ok) return null;
+                    const meta = await resp.json();
+                    const tit = (meta.title || "").toLowerCase();
+                    const aut = (meta.author_name || "").toLowerCase();
+
+                    if (modo === "audio") {
+                        const esVideo = ["official music video", "official video", "music video", "video oficial", "videoclip", "official mv", "mv"].some(tag => tit.includes(tag));
+                        return esVideo ? null : vid;
+                    } else {
+                        const esSoloAudio = aut.includes("- topic") || ["official audio", "audio official", "solo audio", "audio only"].some(tag => tit.includes(tag));
+                        return esSoloAudio ? null : vid;
+                    }
+                } catch (e) {
+                    return vid;
+                }
+            }));
+
+            return verificados.filter(Boolean).join(",");
+        }
+
         async function construirReproductor() {
             currentUri = null;
             currentYtKey = null;
@@ -353,7 +382,6 @@
             const trackId = extraerTrackId(pista.spotify_uri);
 
             const urlSpExterno = "https:" + slash + slash + "open" + dot + "spotify" + dot + "com" + slash + "track" + slash + trackId;
-            const urlEmbedSp = "https:" + slash + slash + "open" + dot + "spotify" + dot + "com" + slash + "embed" + slash + "track" + slash + trackId + "?utm_source=generator&theme=0";
 
             const iframeSpDirecto = `
             <div style="margin-top:12px; background:#060d1a; border:1px solid #1DB954; border-radius:12px; padding:12px;">
@@ -395,9 +423,7 @@
 
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const videoSet = new Set((pista.youtube_video_ids || []).filter(Boolean));
-                const soloAudios = (pista.youtube_audio_ids || []).filter(id => id && !videoSet.has(id));
-                const vidAudio = soloAudios.join(",");
+                const vidAudio = await filtrarIdsPurosYt(pista.youtube_audio_ids, "audio");
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -434,17 +460,13 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const audioSet = new Set((pista.youtube_audio_ids || []).filter(Boolean));
-                const soloVideos = (pista.youtube_video_ids || []).filter(id => id && !audioSet.has(id));
-                const vidOficial = soloVideos.join(",");
+                const vidOficial = await filtrarIdsPurosYt(pista.youtube_video_ids, "video");
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
                     cuerpo = `<div id="yt_video_wrapper" style="margin-top:12px; border-radius:10px; overflow:hidden;"><div id="yt_media_slot" data-vid="${vidOficial}" data-mode="video"></div></div>` + bloqueRespaldoLicenciado;
                 }
             }
-
-
 
             visor.innerHTML = header + cuerpo + bloqueLyrics + "</div>";
 
