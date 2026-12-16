@@ -394,11 +394,14 @@
             </details>`;
 
             let cuerpo = "";
-            if (modoActual === "🎧 Audio Original") {
-                const vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
-                if (!vidAudio) {
-                    cuerpo = iframeSpDirecto;
-                } else {
+         if (modoActual === "🎧 Audio Original") {
+             const videoSet = new Set((pista.youtube_video_ids || []).filter(Boolean));
+             const soloAudios = (pista.youtube_audio_ids || []).filter(id => id && !videoSet.has(id));
+             const vidAudio = soloAudios.join(",");
+             if (!vidAudio) {
+                 cuerpo = iframeSpDirecto;
+             } else {
+
                     cuerpo = `
                     <div style="position:fixed; left:-9999px; top:0; width:200px; height:200px; opacity:0.01; pointer-events:none;">
                         <div id="yt_media_slot" data-vid="${vidAudio}" data-mode="audio"></div>
