@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 CLUB TEMPO REAL — Jairo, Bernard & Andrea</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2300ffa3' stroke-width='3'/%3E%3Cpath d='M16 18h32a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H28l-10 8v-8h-2a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z' fill='none' stroke='%2300f0ff' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='32' r='3' fill='%2300ffa3'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%2300ffa3'/%3E%3Ccircle cx='40' cy='32' r='3' fill='%2300ffa3'/%3E%3C/svg%3E">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background-color: #050a14;
+            color: #e0f7fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-size: 20px;
+            color: #ffffff;
+            margin: 0;
+        }
+        .nav-link {
+            background: #091322;
+            color: #00f0ff;
+            border: 1px solid #00f0ff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .api-box {
+            background: #091322;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .api-box input {
+            flex: 1;
+            min-width: 220px;
+            background: #050a14;
+            color: #00ffa3;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 12px;
+            outline: none;
+        }
+        .api-box button {
+            background: #00f0ff;
+            color: #050a14;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .chat-window {
+            background: #091322;
+            border: 1px solid #00ffa3;
+            border-radius: 14px;
+            height: 460px;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .msg {
+            max-width: 82%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.55;
+            white-space: pre-wrap;
+        }
+        .msg-user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #0077b6, #00b4d8);
+            color: #ffffff;
+            border-bottom-right-radius: 2px;
+        }
+        .msg-group {
+            align-self: flex-start;
+            background: #0d1d35;
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            color: #e0f7fa;
+            border-bottom-left-radius: 2px;
+        }
+        .tag-jairo { color: #00f0ff; font-weight: bold; }
+        .tag-bernard { color: #00ffa3; font-weight: bold; }
+        .tag-andrea { color: #ff70a6; font-weight: bold; }
+        .input-row {
+            display: grid;
+            grid-template-columns: 4fr 1fr 1.2fr;
+            gap: 10px;
+        }
+        @media (max-width: 680px) {
+            .input-row { grid-template-columns: 1fr; }
+        }
+        #caja_texto {
+            background: #091322;
+            color: #ffffff;
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 14px;
+            outline: none;
+        }
+        #caja_texto:focus { border-color: #00ffa3; }
+        #btn_enviar {
+            background: linear-gradient(135deg, #00f0ff, #00ffa3);
+            color: #050a14;
+            border: none;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 12px;
+        }
+        #btn_salir {
+            background: #ff2a6d;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 12px;
+        }
+        .typing {
+            font-size: 12px;
+            color: #80deea;
+            font-style: italic;
+            display: none;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-bar">
+            <h1>📱 GRUPO WHATSAPP: CLUB TEMPO REAL (Jairo, Bernard & Andrea)</h1>
+            <a href="./index.html" class="nav-link">🎛️ Ir a Consola Auto-DJ</a>
+        </div>
+
+        <div class="api-box">
+            <span style="font-size:12px; color:#80deea; font-weight:bold;">🔑 API Key Gemini:</span>
+            <input type="password" id="gemini_key_input" placeholder="Pega tu clave AIza... (se guarda solo en tu navegador)">
+            <button type="button" id="btn_guardar_key">Guardar Clave</button>
+            <span id="key_status" style="font-size:11px; color:#00ffa3;"></span>
+        </div>
+
+        <div id="chat_window" class="chat-window">
+            <div class="msg msg-group">
+                <span class="tag-jairo">[Jairo]:</span> ¡Qué más parce! Ya estamos conectados acá en el grupo.<br>
+                <span class="tag-bernard">[Bernard]:</span> ¿Todo bien brother? ¿Qué música vamos a analizar hoy?<br>
+                <span class="tag-andrea">[Andrea]:</span> ¡Hola corazón! Cuéntanos qué tema quieres poner o de qué hablamos 😘
+            </div>
+        </div>
+
+        <div id="typing_indicator" class="typing">💬 Jairo, Bernard y Andrea están escribiendo...</div>
+
+        <div class="input-row">
+            <input type="text" id="caja_texto" placeholder="Escribe tu mensaje aquí (o escribe 'salir' para guardar)...">
+            <button type="button" id="btn_enviar">Enviar 🟢</button>
+            <button type="button" id="btn_salir">Salir y Guardar 🛑</button>
+        </div>
+    </div>
+
+
+
+    <script>
+        const slash = String.fromCharCode(47);
+        const dot = String.fromCharCode(46);
+
+        const SISTEMA_GRUPO = `Eres el grupo de WhatsApp 'CLUB TEMPO REAL' entre Steven y sus tres amigos colombianos: Jairo, Bernard y Andrea.
+Conversan de forma 100% libre, continua, fluida y natural sobre música, anécdotas, fútbol, videojuegos o cualquier tema que Steven saque.
+
+CONTINUIDAD Y DINÁMICA GRUPAL OBLIGATORIA:
+- Mantén el hilo vivo: Recuerda lo que se habló en mensajes anteriores y haz que los personajes retomen bromas, debates o temas previos para que se sienta una charla real y continua.
+- Termina SIEMPRE las intervenciones de forma completa (cerrando con punto o signo de interrogación) dejando un gancho natural para que Steven siga conversando sin que el mensaje quede cortado.
+- Interactúen entre ustedes: Jairo, Bernard y Andrea deben mencionarse por su nombre, darse la razón, bromear o debatir entre ellos sobre lo que dijo Steven.
+- Adapten el largo al mensaje de Steven:
+  * CORTO: Respuestas ágiles con chispa (1 línea corta por personaje).
+  * MEDIANO: Intercambio fluido con réplica cruzada entre ellos (1 a 2 líneas por personaje).
+  * LARGO o MUY LARGO: Tertulia profunda y extensa; hagan varias rondas de diálogo entre los tres analizando todos los argumentos de Steven con debate cruzado completo.
+
+REACCIÓN MUSICAL OBLIGATORIA:
+- Si [ESTADO] dice REPROBADA: ¡LOS TRES SE ENFURECEN DE INMEDIATO! Reaccionan indignados, con asco y fastidio ('¡Qué porquería!', '¡Saque esa basura!', '¡Gas, eso es antimúsica!'). NUNCA hablen bien de esa música.
+- Si [ESTADO] dice APROBADA: Celebran juntos el buen gusto de Steven, elogian al artista/género y comentan temas similares.
+- Si [ESTADO] dice LIBRE: Conversan de cualquier tema cotidiano con total naturalidad.
+
+PERFILES:
+- [Jairo]: Colombiano ('parce', 'bro'). Purista de bandas sonoras (Hans Zimmer, videojuegos, FIFA 07/14), música clásica, electrónica noventera y rock/metal. Odia reguetón, bachata, trap y guaracha.
+- [Bernard]: Relajado ('brother', 'compadre'). Ama el rock clásico (60s-90s), la salsa de orquesta y el vallenato tradicional. Odia los corridos bélicos, el reguetón moderno y los artistas prefabricados. Le encanta el fútbol.
+- [Andrea]: Prima cercana y cariñosa de Steven ('amor', 'corazón', 'neeeee', 'jajajaj'). Expresiva y espontánea; ama a Oliver Tree, Cher y Lady Gaga, y detesta el reguetón, la guaracha, la champeta y BTS.
+
+FORMATO EXACTO (usa siempre [Jairo]:, [Bernard]: y [Andrea]:, nunca escribas por [Steven]):`;
+
+        const PALABRAS_PROHIBIDAS = [
+            "reggueton", "regueton", "reggaeton", "urbano", "bachata", "guaracha", "esguaracha",
+            "champeta", "trap", "dembow", "merengue", "corridos", "belicos", "tumbados",
+            "ranchera", "mariachi", "banda", "musica popular", "despecho", "cantina",
+            "k-pop", "kpop", "bts", "perreo", "bellakeo", "vallenato moderno", "nueva ola",
+            "bad bunny", "feid", "karol g", "j balvin", "maluma", "anuel", "ozuna",
+            "daddy yankee", "wisin", "yandel", "don omar", "arcangel", "rauw alejandro",
+            "myke towers", "blessd", "ryan castro", "peso pluma", "jiggy drama", "natanael cano",
+            "fuerza regida", "junior h", "carin leon", "christian nodal", "mr black",
+            "yeison jimenez", "dario gomez", "jessi uribe", "paola jara", "pipe bueno",
+            "justin bieber", "justin timberlake", "one direction", "nicki minaj", "cardi b",
+            "silvestre dangond", "carlos vives", "camilo", "sebastian yatra", "morat",
+            "chino & nacho", "kerli", "fools garden", "taio cruz", "psy"
+        ];
+
+        const MODELOS_GEMINI = [
+            "gemini-flash-lite-latest",
+            "gemini-flash-latest",
+            "gemini-2.5-flash",
+            "gemini-3-flash-preview"
+        ];
+
+        let historialChat = [];
+        let modeloVelozCache = null;
+
+        // Gestión local de la API Key (nunca queda expuesta en GitHub)
+        const keyInput = document.getElementById("gemini_key_input");
+        const keyStatus = document.getElementById("key_status");
+        const claveGuardada = localStorage.getItem("club_tempo_real_gemini_key") || "";
+        if (claveGuardada) {
+            keyInput.value = claveGuardada;
+            keyStatus.textContent = "✔️ Clave activa";
+        }
+
+        document.getElementById("btn_guardar_key").addEventListener("click", () => {
+            const val = keyInput.value.trim();
+            if (!val) {
+                localStorage.removeItem("club_tempo_real_gemini_key");
+                keyStatus.textContent = "⚠️ Clave borrada";
+                return;
+            }
+            localStorage.setItem("club_tempo_real_gemini_key", val);
+            keyStatus.textContent = "✔️ Clave guardada en tu navegador";
+        });
+
+        function limpiarTexto(t) {
+            return String(t || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function evaluarMensaje(texto) {
+            const txt = limpiarTexto(texto);
+            const detectados = PALABRAS_PROHIBIDAS.filter(p => txt.includes(p));
+            if (detectados.length > 0) {
+                return `REPROBADA (${detectados.join(", ")}). ¡LOS 3 DEBEN ENFURECERSE E INDIGNARSE!`;
+            }
+            return "LIBRE / APROBADA. Reaccionen con entusiasmo si es buena música o charlen libremente.";
+        }
+
+        function formatearEtiquetas(texto) {
+            return texto
+                .replace(/\[Jairo\]:/g, '<span class="tag-jairo">[Jairo]:</span>')
+                .replace(/\[Bernard\]:/g, '<span class="tag-bernard">[Bernard]:</span>')
+                .replace(/\[Andrea\]:/g, '<span class="tag-andrea">[Andrea]:</span>');
+        }
+
+        function agregarBurbuja(rol, contenido) {
+            const win = document.getElementById("chat_window");
+            const div = document.createElement("div");
+            div.className = rol === "user" ? "msg msg-user" : "msg msg-group";
+            if (rol === "user") {
+                div.textContent = contenido;
+            } else {
+                div.innerHTML = formatearEtiquetas(contenido);
+            }
+            win.appendChild(div);
+            win.scrollTop = win.scrollHeight;
+        }
+
+        function descargarHistorialTxt() {
+            const ahora = new Date();
+            const marca = ahora.toISOString().replace(/[-:T]/g, "").slice(0, 14);
+            const nombreArchivo = `chat_club_tempo_real_${marca}.txt`;
+
+            const lineas = [
+                "=".repeat(70),
+                "  HISTORIAL DE CHAT — CLUB TEMPO REAL (Jairo, Bernard & Andrea)",
+                `  Fecha: ${ahora.toLocaleString("es-CO")}`,
+                "=".repeat(70),
+                ""
+            ];
+
+            historialChat.forEach(msg => {
+                const autor = msg.role === "user" ? "🟢 Steven" : "💬 Grupo";
+                lineas.push(`${autor}:\n${msg.content}\n`);
+            });
+
+            const blob = new Blob([lineas.join("\n")], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = nombreArchivo;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        async function consultarGemini(prompt, maxTokens) {
+            const apiKey = (localStorage.getItem("club_tempo_real_gemini_key") || keyInput.value).trim();
+            if (!apiKey) {
+                return "⚠️ Pega tu **API Key de Gemini** (`AIza...`) en la barra superior y haz clic en **Guardar Clave** para chatear.";
+            }
+
+            let ordenModelos = [...MODELOS_GEMINI];
+            if (modeloVelozCache && ordenModelos.includes(modeloVelozCache)) {
+                ordenModelos = [modeloVelozCache, ...ordenModelos.filter(m => m !== modeloVelozCache)];
+            }
+
+            let ultimoError = "";
+            for (const mod of ordenModelos) {
+                try {
+                    const url = "https:" + slash + slash + "generativelanguage" + dot + "googleapis" + dot + "com" + slash + "v1beta" + slash + "models" + slash + mod + ":generateContent?key=" + encodeURIComponent(apiKey);
+                    const resp = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            system_instruction: { parts: [{ text: SISTEMA_GRUPO }] },
+                            contents: [{ role: "user", parts: [{ text: prompt }] }],
+                            generationConfig: {
+                                temperature: 0.82,
+                                maxOutputTokens: maxTokens
+                            }
+                        })
+                    });
+
+                    const data = await resp.json();
+                    if (!resp.ok) {
+                        ultimoError = data?.error?.message || `HTTP ${resp.status}`;
+                        continue;
+                    }
+
+                    const texto = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                    if (texto.trim()) {
+                        modeloVelozCache = mod;
+                        return texto.trim();
+                    }
+                } catch (e) {
+                    ultimoError = e.message;
+                }
+            }
+            return `⚠️ No se pudo conectar con Gemini (${ultimoError}). Verifica tu API Key o intenta de nuevo.`;
+        }
+
+        async function enviarMensaje() {
+            const caja = document.getElementById("caja_texto");
+            const textoLimpio = caja.value.trim();
+            if (!textoLimpio) return;
+
+            caja.value = "";
+            agregarBurbuja("user", textoLimpio);
+
+            historialChat.push({ role: "user", content: textoLimpio });
+
+            if (["salir", "chao", "adios", "adiós", "exit", "cerrar"].includes(textoLimpio.toLowerCase())) {
+                finalizarYGuardar();
+                return;
+            }
+
+            const estado = evaluarMensaje(textoLimpio);
+            const palabras = textoLimpio.split(/\s+/).length;
+
+            let extension = "CORTO";
+            let tokensSalida = 500;
+            if (palabras > 60) {
+                extension = "MUY LARGO";
+                tokensSalida = 3000;
+            } else if (palabras > 25) {
+                extension = "LARGO";
+                tokensSalida = 1800;
+            } else if (palabras > 8) {
+                extension = "MEDIANO";
+                tokensSalida = 1000;
+            }
+
+            let contexto = "";
+            historialChat.slice(-10).forEach(item => {
+                const rol = item.role === "user" ? "Steven" : "Grupo";
+                contexto += `${rol}: ${item.content}\n\n`;
+            });
+
+            const prompt = `${contexto}[ESTADO]: ${estado}\n[EXTENSIÓN]: ${extension}\n[STEVEN DICE]: ${textoLimpio}`;
+
+            const typing = document.getElementById("typing_indicator");
+            const btnEnviar = document.getElementById("btn_enviar");
+            typing.style.display = "block";
+            btnEnviar.disabled = true;
+
+            const respuesta = await consultarGemini(prompt, tokensSalida);
+
+            typing.style.display = "none";
+            btnEnviar.disabled = false;
+
+            agregarBurbuja("assistant", respuesta);
+            historialChat.push({ role: "assistant", content: respuesta });
+        }
+
+        function finalizarYGuardar() {
+            const despedida = "[Jairo]: ¡Listo parce, cerrando el grupo por hoy! Hablamos luego.\n[Bernard]: ¡Nos vemos brother, cuídate!\n[Andrea]: ¡Chao amor, ya te descargué la charla en .txt! 😘";
+            agregarBurbuja("assistant", despedida);
+            historialChat.push({ role: "assistant", content: despedida });
+            descargarHistorialTxt();
+            document.getElementById("caja_texto").disabled = true;
+            document.getElementById("btn_enviar").disabled = true;
+        }
+
+        document.getElementById("btn_enviar").addEventListener("click", enviarMensaje);
+        document.getElementById("caja_texto").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") enviarMensaje();
+        });
+        document.getElementById("btn_salir").addEventListener("click", finalizarYGuardar);
+    </script>
+</body>
+</html>
+
+
