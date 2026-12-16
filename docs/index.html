@@ -338,12 +338,7 @@
 
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                // Idéntico a Python: usa youtube_audio_ids y si está vacío respalda con youtube_video_ids
-
-                let vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
-                if (!vidAudio) {
-                    vidAudio = (pista.youtube_video_ids || []).filter(Boolean).join(",");
-                }
+                const vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -387,6 +382,7 @@
                     cuerpo = `<div id="yt_video_wrapper" style="margin-top:12px; border-radius:10px; overflow:hidden;"><div id="yt_media_slot" data-vid="${vidOficial}" data-mode="video"></div></div>` + bloqueRespaldoLicenciado;
                 }
             }
+
 
             visor.innerHTML = header + cuerpo + bloqueLyrics + "</div>";
 
