@@ -832,8 +832,8 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
         });
-
         inicializarConsola();
+
         if ("serviceWorker" in navigator) {
             navigator.serviceWorker.register("./sw.js").catch(() => {});
         }
@@ -851,7 +851,6 @@
                 alert("📲 Para instalar la app:\n• En Chrome/Edge (PC o Android): Toca el menú (⋮) -> 'Instalar aplicación' o 'Agregar a pantalla principal'.\n• En Safari (iPhone): Toca Compartir -> 'Agregar a inicio'.");
             }
         });
-
     </script>
 </body>
 </html>
