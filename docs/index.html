@@ -394,14 +394,13 @@
             </details>`;
 
             let cuerpo = "";
-         if (modoActual === "🎧 Audio Original") {
-             const videoSet = new Set((pista.youtube_video_ids || []).filter(Boolean));
-             const soloAudios = (pista.youtube_audio_ids || []).filter(id => id && !videoSet.has(id));
-             const vidAudio = soloAudios.join(",");
-             if (!vidAudio) {
-                 cuerpo = iframeSpDirecto;
-             } else {
-
+            if (modoActual === "🎧 Audio Original") {
+                const videoSet = new Set((pista.youtube_video_ids || []).filter(Boolean));
+                const soloAudios = (pista.youtube_audio_ids || []).filter(id => id && !videoSet.has(id));
+                const vidAudio = soloAudios.join(",");
+                if (!vidAudio) {
+                    cuerpo = iframeSpDirecto;
+                } else {
                     cuerpo = `
                     <div style="position:fixed; left:-9999px; top:0; width:200px; height:200px; opacity:0.01; pointer-events:none;">
                         <div id="yt_media_slot" data-vid="${vidAudio}" data-mode="audio"></div>
@@ -435,13 +434,16 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const vidOficial = (pista.youtube_video_ids || []).filter(Boolean).join(",");
+                const audioSet = new Set((pista.youtube_audio_ids || []).filter(Boolean));
+                const soloVideos = (pista.youtube_video_ids || []).filter(id => id && !audioSet.has(id));
+                const vidOficial = soloVideos.join(",");
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
                     cuerpo = `<div id="yt_video_wrapper" style="margin-top:12px; border-radius:10px; overflow:hidden;"><div id="yt_media_slot" data-vid="${vidOficial}" data-mode="video"></div></div>` + bloqueRespaldoLicenciado;
                 }
             }
+
 
 
             visor.innerHTML = header + cuerpo + bloqueLyrics + "</div>";
@@ -637,10 +639,22 @@
                         events: {
                             "onReady": function(e) {
                                 try {
+                                    var info = e.target.getVideoData ? e.target.getVideoData() : {};
+                                    var tit = (info.title || "").toLowerCase();
+                                    var aut = (info.author || "").toLowerCase();
+                                    if (modeTag === "audio" && (tit.includes("official video") || tit.includes("music video") || tit.includes("video oficial"))) {
+                                        probarSiguienteVideo();
+                                        return;
+                                    }
+                                    if (modeTag === "video" && (tit.includes("official audio") || tit.includes("audio only") || aut.includes("- topic"))) {
+                                        probarSiguienteVideo();
+                                        return;
+                                    }
                                     e.target.unMute();
                                     e.target.setVolume(100);
                                     e.target.playVideo();
                                 } catch (err) {}
+
                                 timerArranque = setTimeout(function() {
                                     try {
                                         const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
