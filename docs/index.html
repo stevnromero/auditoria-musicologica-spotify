@@ -352,18 +352,34 @@
                     const aut = (meta.author_name || "").toLowerCase().trim();
                     const autClean = aut.replace(/[^a-z0-9]/g, "");
 
-                    // 1. Bloquear canales de fans ("britney Spears lovers", covers, hd video, etc.)
-                    const vetadosTitulo = ["hd video", "fan made", "fan video", "unofficial", "cover", "karaoke", "live", "en vivo", "nightcore", "slowed", "reverb", "remix", "tribute"];
+                    const vetadosTitulo = [
+                        "live", "en vivo", "concert", "concierto", "cover", "karaoke",
+                        "instrumental", "nightcore", "slowed", "reverb", "8d audio",
+                        "teaser", "trailer", "preview", "snippet", "short", "#shorts",
+                        "acoustic", "acústico", "unplugged", "reaction", "tutorial",
+                        "sped up", "tribute", "sung by", "fan made", "fan video", "amv",
+                        "hd video", "unofficial", "remix"
+                    ];
                     if (vetadosTitulo.some(v => tit.includes(v))) return null;
 
-                    const vetadosAutor = ["lovers", "fan", "fans", "hd", "4k", "lyrics", "lyric", "karaoke", "cover", "tribute", "channel", "videos", "hits"];
+                    const vetadosAutor = [
+                        "lovers", "fan", "fans", "hd", "4k", "lyrics", "lyric",
+                        "letra", "letras", "subtitul", "traduc", "karaoke", "cover",
+                        "tribute", "top hits", "best songs"
+                    ];
                     if (vetadosAutor.some(v => aut.includes(v))) return null;
 
-                    // 2. Exigir canal oficial (Artista exacto, VEVO, - Topic o sello oficial)
-                    const sellos = ["vevo", "sony", "universal", "warner", "jive", "zomba", "rca", "emi", "atlantic", "interscope", "columbia", "capitol", "polydor", "parlophone", "island", "defjam", "bmg", "arista", "virgin", "nintendo", "disney"];
-                    const esCanalOficial = aut.includes("- topic")
+                    const sellos = [
+                        "rhino", "warner", "universal", "sony", "emi", "polydor",
+                        "atlantic", "capitol", "interscope", "island", "columbia",
+                        "rca", "parlophone", "decca", "fania", "discosfuentes",
+                        "codiscos", "spinnin", "armada", "ultra", "monstercat", "ncs",
+                        "vevo", "jive", "zomba", "bmg", "arista", "virgin", "geffen", "nintendo", "disney"
+                    ];
+                    const esTopic = listaArt.some(a => aut === `${a} - topic`) || aut.includes("- topic");
+                    const esCanalOficial = esTopic
                         || sellos.some(s => autClean.includes(s))
-                        || artClean.some(a => a.length >= 3 && (autClean === a || autClean === a + "vevo" || autClean === a + "official"));
+                        || artClean.some(a => a.length >= 3 && (autClean === a || autClean === a + "vevo" || autClean === a + "official" || autClean.includes(a)));
 
                     if (!esCanalOficial) return null;
 
@@ -371,7 +387,7 @@
                         const esVideo = ["official music video", "official video", "music video", "video oficial", "videoclip", "official mv", "mv"].some(tag => tit.includes(tag));
                         return esVideo ? null : vid;
                     } else {
-                        const esSoloAudio = aut.includes("- topic") || ["official audio", "audio official", "solo audio", "audio only"].some(tag => tit.includes(tag));
+                        const esSoloAudio = esTopic || ["official audio", "audio official", "solo audio", "audio only"].some(tag => tit.includes(tag));
                         return esSoloAudio ? null : vid;
                     }
                 } catch (e) {
@@ -381,7 +397,6 @@
 
             return verificados.filter(Boolean).join(",");
         }
-
 
         async function construirReproductor() {
             currentUri = null;
@@ -441,16 +456,9 @@
                 </div>
             </details>`;
 
-            const todosIdsPista = [...new Set([
-                ...(pista.youtube_audio_ids || []),
-                ...(pista.youtube_video_ids || [])
-            ].filter(Boolean))];
-
-
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const vidAudio = await filtrarIdsPurosYt(todosIdsPista, "audio", artista);
-
+                const vidAudio = await filtrarIdsPurosYt(pista.youtube_audio_ids, "audio", artista);
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -467,11 +475,7 @@
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                                 <span style="color:#00ffa3; font-size:12px; font-weight:bold; display:flex; align-items:center; gap:6px;">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ffa3">
-                                        <rect class="eq-bar" x="2" y="10" width="3" height="10" rx="1"/>
-                                        <rect class="eq-bar" x="7" y="5" width="3" height="15" rx="1"/>
-                                        <rect class="eq-bar" x="12" y="8" width="3" height="12" rx="1"/>
-                                        <rect class="eq-bar" x="17" y="3" width="3" height="17" rx="1"/>
-                                    </svg>
+
                                     AUDIO DE ESTUDIO • DERECHOS CONTENT ID ACTIVOS
                                 </span>
                                 <span id="vec_time" style="color:#80deea; font-size:12px; font-family:monospace;">00:00 / 00:00</span>
@@ -487,8 +491,7 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const vidOficial = await filtrarIdsPurosYt(todosIdsPista, "video", artista);
-
+                const vidOficial = await filtrarIdsPurosYt(pista.youtube_video_ids, "video", artista);
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -502,8 +505,6 @@
             const lyrBox = document.getElementById("lyrics_content");
             if (lyrBox) lyrBox.innerHTML = letra;
         }
-
-
 
         function filtrarCanciones(seleccionarAleatoria = false) {
             const rango = document.getElementById("rango_dd").value;
