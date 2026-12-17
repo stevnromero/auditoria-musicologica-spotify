@@ -382,12 +382,14 @@
                 </div>
             </details>`;
 
+            const todosIds = [...new Set([
+                ...(pista.youtube_audio_ids || []),
+                ...(pista.youtube_video_ids || [])
+            ].filter(Boolean))].join(",");
+
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                let vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
-                if (!vidAudio) {
-                    vidAudio = (pista.youtube_video_ids || []).filter(Boolean).join(",");
-                }
+                const vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",") || todosIds;
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -401,7 +403,9 @@
                             <svg id="vec_pause" width="20" height="20" viewBox="0 0 24 24" fill="#050a14"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                         </button>
                         <div style="flex:1;">
-
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                <span style="color:#00ffa3; font-size:12px; font-weight:bold; display:flex; align-items:center; gap:6px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ffa3"><rect class="eq-bar" x="2" y="10" width="3" height="10" rx="1"/><rect class="eq-bar" x="7" y="5" width="3" height="15" rx="1"/><rect class="eq-bar" x="12" y="8" width="3" height="12" rx="1"/><rect class="eq-bar" x="17" y="3" width="3" height="17" rx="1"/></svg>
                                     AUDIO DE ESTUDIO • DERECHOS CONTENT ID ACTIVOS
                                 </span>
                                 <span id="vec_time" style="color:#80deea; font-size:12px; font-family:monospace;">00:00 / 00:00</span>
