@@ -146,14 +146,15 @@
             <div class="control-box">
                 <label class="control-label" for="rango_dd">🏆 Jerarquía Tier</label>
                 <select id="rango_dd">
-                    <option value="TODOS">TODOS</option>
-                    <option value="S+" selected>S+</option>
+                    <option value="TODOS" selected>TODOS</option>
+                    <option value="S+">S+</option>
                     <option value="S">S</option>
                     <option value="A+">A+</option>
                     <option value="A">A</option>
                     <option value="B">B</option>
                     <option value="C">C</option>
                 </select>
+
             </div>
 
             <div class="control-box">
@@ -486,20 +487,56 @@
 
 
 
+        function actualizarArtistasPorTier(rangoSel) {
+            const artistaDd = document.getElementById("artista_dd");
+            const artistaActual = artistaDd.value;
+            const setArt = new Set();
+
+            todasLasPistas.forEach(p => {
+                if (!rangoSel || rangoSel === "TODOS" || p.rango_tier === rangoSel) {
+                    String(p.artista || "").split(";").forEach(a => {
+                        if (a.trim()) setArt.add(a.trim());
+                    });
+                }
+            });
+
+            const lista = ["TODOS", ...Array.from(setArt).sort()];
+            artistaDd.innerHTML = "";
+            lista.forEach(a => {
+                const opt = document.createElement("option");
+                opt.value = a;
+                opt.textContent = a;
+                artistaDd.appendChild(opt);
+            });
+
+            artistaDd.value = lista.includes(artistaActual) ? artistaActual : "TODOS";
+        }
 
 
 
 
         function actualizarTierPorArtista(artistaSel) {
             const rangoDd = document.getElementById("rango_dd");
+            const orden = ["S+", "S", "A+", "A", "B", "C"];
             if (!artistaSel || artistaSel === "TODOS") {
-                rangoDd.value = "S+";
+                rangoDd.innerHTML = ["TODOS", ...orden].map(t => `<option value="${t}">${t}</option>`).join("");
+                rangoDd.value = "TODOS";
                 return;
             }
             const sub = todasLasPistas.filter(p => p.artista.toLowerCase().includes(artistaSel.toLowerCase()));
-            const tiers = [...new Set(sub.map(p => p.rango_tier))];
-            rangoDd.value = tiers.length === 1 ? tiers[0] : "TODOS";
+            const tiersArt = orden.filter(t => sub.some(p => p.rango_tier === t));
+            const opcionesTier = tiersArt.length === 1 ? tiersArt : ["TODOS", ...tiersArt];
+
+            rangoDd.innerHTML = opcionesTier.map(t => `<option value="${t}">${t}</option>`).join("");
+            rangoDd.value = tiersArt.length === 1 ? tiersArt[0] : "TODOS";
         }
+
+
+
+
+
+
+
 
         if (!window.SpotifyIframeLoaded) {
             window.SpotifyIframeLoaded = true;
@@ -816,7 +853,12 @@
             filtrarCanciones(false, false);
         });
 
-        document.getElementById("rango_dd").addEventListener("change", () => filtrarCanciones(false, false));
+        document.getElementById("rango_dd").addEventListener("change", function() {
+            actualizarArtistasPorTier(this.value);
+            renderizarFichaArtista(document.getElementById("artista_dd").value);
+            filtrarCanciones(false, false);
+        });
+
         document.getElementById("busqueda_tb").addEventListener("input", () => filtrarCanciones(false, false));
         document.getElementById("busqueda_tb").addEventListener("keydown", function(e) {
             if (e.key === "Enter") {
@@ -943,5 +985,4 @@
     </script>
 </body>
 </html>
-
 
