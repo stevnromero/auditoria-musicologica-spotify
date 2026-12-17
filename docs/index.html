@@ -651,17 +651,26 @@
 
 
 
-function probarSiguienteVideo() {
-    if (timerArranque) clearTimeout(timerArranque);
-    idxVid++;
-    if (idxVid < listaVids.length && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-        try {
-            ytPlayer.loadVideoById(listaVids[idxVid]);
-            ytPlayer.playVideo();
-        } catch (err) {}
-    }
-}
-
+        function probarSiguienteVideo() {
+            if (timerArranque) clearTimeout(timerArranque);
+            idxVid++;
+            if (idxVid < listaVids.length && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+                try {
+                    ytPlayer.loadVideoById(listaVids[idxVid]);
+                    ytPlayer.playVideo();
+                    timerArranque = setTimeout(function() {
+                        try {
+                            const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
+                            if (st === -1) probarSiguienteVideo();
+                        } catch (err) { activarRespaldoLicenciado(); }
+                    }, 12000);
+                } catch (err) {
+                    activarRespaldoLicenciado();
+                }
+            } else {
+                activarRespaldoLicenciado();
+            }
+        }
 
 
 
@@ -760,35 +769,26 @@ function probarSiguienteVideo() {
                                 }
 
 
-if (e.data === 1) {
-    var infoV = ytPlayer.getVideoData ? ytPlayer.getVideoData() : {};
-    var titV = (infoV.title || '').toLowerCase();
-    var autorV = (infoV.author || '').toLowerCase();
+                                if (e.data === 1) {
+                                    var infoV = ytPlayer.getVideoData ? ytPlayer.getVideoData() : {};
+                                    var titV = (infoV.title || "").toLowerCase();
+                                    var durV = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+                                    var minSegV = (modeTag === "video") ? 125 : 90;
 
-    var vetadasKaraoke = [
-        'karaoke', 'sin voz', 'pista', 'minus one', 'only music',
-        'solo musica', 'solo música', 'no vocals', 'vocals removed',
-        'backing track', 'sing king', 'karafun', 'piano version', 'guitar version', '8-bit', 'midi'
-    ];
-    var esKaraoke = vetadasKaraoke.some(function(pal) {
-        return titV.includes(pal) || autorV.includes(pal);
-    });
+                                    // Solo evalúa si ya cargó el video real (título presente, no anuncio comercial)
+                                    if (titV.length > 0 && ((durV > 0 && durV < minSegV) || titV.includes("#"))) {
+                                        activarRespaldoLicenciado();
+                                        return;
+                                    }
 
-    if (esKaraoke) {
-        probarSiguienteVideo();
-        return;
-    }
-
-    if (spCtrl) {
-        try { spCtrl.pause(); } catch (err) {}
-        try { spCtrl.destroy(); } catch (err) {}
-        spCtrl = null;
-    }
-    var fbBox = document.getElementById('licensed_fallback_box');
-    if (fbBox) fbBox.style.display = 'none';
-}
-
-
+                                    if (spCtrl) {
+                                        try { spCtrl.pause(); } catch (err) {}
+                                        try { spCtrl.destroy(); } catch (err) {}
+                                        spCtrl = null;
+                                    }
+                                    const fbBox = document.getElementById("licensed_fallback_box");
+                                    if (fbBox) fbBox.style.display = "none";
+                                }
 
 
                                 const ip = document.getElementById("vec_play");
@@ -1042,5 +1042,3 @@ if (e.data === 1) {
     </script>
 </body>
 </html>
-
-
