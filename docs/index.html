@@ -420,17 +420,14 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const todosVideo = [...new Set([
-                    ...(pista.youtube_video_ids || []),
-                    ...(pista.youtube_audio_ids || [])
-                ].filter(Boolean))];
-                const vidOficial = todosVideo.join(",");
+                const vidOficial = (pista.youtube_video_ids || []).filter(Boolean).join(",");
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
                     cuerpo = `<div id="yt_video_wrapper" style="margin-top:12px; border-radius:10px; overflow:hidden;"><div id="yt_media_slot" data-vid="${vidOficial}" data-mode="video"></div></div>` + bloqueRespaldoLicenciado;
                 }
             }
+
 
 
 
@@ -688,38 +685,11 @@
                             "fs": 1,
                             "playsinline": 1
                         },
+
+
                         events: {
                             "onReady": function(e) {
                                 try {
-                                    var info = e.target.getVideoData ? e.target.getVideoData() : {};
-                                    var vidActual = info.video_id || "";
-                                    var esAnuncio = (vidActual && listaVids[idxVid] && vidActual !== listaVids[idxVid]);
-
-                                    if (!esAnuncio) {
-                                        var tit = (info.title || "").toLowerCase();
-                                        var aut = (info.author || "").toLowerCase();
-                                        var durIni = e.target.getDuration ? e.target.getDuration() : 0;
-                                        var minSeg = (modeTag === "video") ? 125 : 90;
-                                        var esOficial = tit.includes("official") || tit.includes("vevo") || aut.includes("vevo") || aut.includes("- topic");
-
-                                        // Bloquea Shorts y canales de fans, pero RESPETA videos oficiales (incluyendo "Official HD Video")
-                                        if ((durIni > 0 && durIni < minSeg) || tit.includes("#") || aut.includes("lovers") || aut.includes("fan")) {
-                                            probarSiguienteVideo();
-                                            return;
-                                        }
-                                        if (tit.includes("hd video") && !esOficial) {
-                                            probarSiguienteVideo();
-                                            return;
-                                        }
-                                        if (modeTag === "audio" && (tit.includes("official video") || tit.includes("music video") || tit.includes("video oficial") || tit.includes("videoclip"))) {
-                                            probarSiguienteVideo();
-                                            return;
-                                        }
-                                        if (modeTag === "video" && (tit.includes("official audio") || tit.includes("audio only") || aut.includes("- topic"))) {
-                                            probarSiguienteVideo();
-                                            return;
-                                        }
-                                    }
                                     e.target.unMute();
                                     e.target.setVolume(100);
                                     e.target.playVideo();
@@ -741,37 +711,6 @@
                                 if (e.data === 1 || e.data === 2 || e.data === 3 || e.data === 5) {
                                     if (timerArranque) clearTimeout(timerArranque);
                                 }
-                                if (e.data === 5 || e.data === 1) {
-                                    var infoS = ytPlayer.getVideoData ? ytPlayer.getVideoData() : {};
-                                    var vidActualYt = infoS.video_id || "";
-                                    var esAnuncio = (vidActualYt && listaVids[idxVid] && vidActualYt !== listaVids[idxVid]);
-
-                                    if (!esAnuncio) {
-                                        var titS = (infoS.title || "").toLowerCase();
-                                        var autS = (infoS.author || "").toLowerCase();
-                                        var durS = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
-                                        var minS = (modeTag === "video") ? 125 : 90;
-                                        var esOficialS = titS.includes("official") || titS.includes("vevo") || autS.includes("vevo") || autS.includes("- topic");
-
-                                        if ((durS > 0 && durS < minS) || titS.includes("#") || autS.includes("lovers") || autS.includes("fan")) {
-                                            probarSiguienteVideo();
-                                            return;
-                                        }
-                                        if (titS.includes("hd video") && !esOficialS) {
-                                            probarSiguienteVideo();
-                                            return;
-                                        }
-                                        if (modeTag === "video" && (titS.includes("official audio") || titS.includes("audio only") || autS.includes("- topic"))) {
-                                            probarSiguienteVideo();
-                                            return;
-                                        }
-                                        if (modeTag === "audio" && (titS.includes("official video") || titS.includes("music video") || titS.includes("video oficial") || titS.includes("videoclip"))) {
-                                            probarSiguienteVideo();
-                                            return;
-                                        }
-                                    }
-                                }
-
                                 if (e.data === 1) {
                                     if (spCtrl) {
                                         try { spCtrl.pause(); } catch (err) {}
@@ -798,6 +737,7 @@
                                 }
                             }
                         }
+
 
 
                     });
