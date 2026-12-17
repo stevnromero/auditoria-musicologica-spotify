@@ -690,6 +690,14 @@
                                     var info = e.target.getVideoData ? e.target.getVideoData() : {};
                                     var tit = (info.title || "").toLowerCase();
                                     var aut = (info.author || "").toLowerCase();
+                                    var durIni = e.target.getDuration ? e.target.getDuration() : 0;
+                                    var minSeg = (modeTag === "video") ? 125 : 90;
+
+                                    // 1. Bloquear Shorts (#hashtags) y clips cortos antes de reproducir (0:00)
+                                    if ((durIni > 0 && durIni < minSeg) || tit.includes("#")) {
+                                        probarSiguienteVideo();
+                                        return;
+                                    }
                                     if (tit.includes("hd video") || aut.includes("lovers") || aut.includes("fan")) {
                                         probarSiguienteVideo();
                                         return;
@@ -716,6 +724,7 @@
                                     }, 18000);
                                 }
                             },
+
                             "onError": function() {
                                 probarSiguienteVideo();
                             },
