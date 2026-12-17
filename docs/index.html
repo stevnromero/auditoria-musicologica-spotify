@@ -8,9 +8,6 @@
     <meta name="theme-color" content="#050a14">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Auto-DJ TEMPO REAL">
-
-
-
     <style>
         * {
             box-sizing: border-box;
@@ -136,7 +133,6 @@
             <button type="button" id="btn_instalar_app" style="background:linear-gradient(135deg,#00f0ff,#00ffa3); color:#050a14; border:none; padding:7px 14px; border-radius:8px; font-size:12px; font-weight:900; cursor:pointer;">📲 Instalar App en Celular / PC</button>
         </div>
 
-
         <div class="controls-grid">
             <div class="control-box">
                 <span class="control-label">⚡ Modo de Transmisión</span>
@@ -188,11 +184,11 @@
         <div id="visor_html"></div>
     </div>
 
-
     <script>
         const ARCHIVO_JSON_PRINCIPAL = "playlist_aprobada.json";
         const ARCHIVOS_JSON_RESPALDO = [
             "playlist_aprobada_20261216_155604.json",
+            "playlist_aprobada_20261216_194716.json",
             "playlist_curada.json"
         ];
 
@@ -214,8 +210,6 @@
             if (u.includes("track/")) return u.split("track/").pop().split("?")[0];
             return u;
         }
-
-
 
         function obtenerFotoArtista(nombreArtista) {
             const artLimpio = String(nombreArtista).split(";")[0].split(",")[0].trim();
@@ -240,7 +234,6 @@
                         return;
                     }
 
-                    // Respaldo automático con Wikipedia API (sin bloqueo CORS)
                     try {
                         const wikiUrl = "https:" + slash + slash + "en" + dot + "wikipedia" + dot + "org" + slash + "w" + slash + "api" + dot + "php?action=query&titles=" + encodeURIComponent(artLimpio) + "&prop=pageimages&format=json&pithumbsize=300&origin=*";
                         const resp = await fetch(wikiUrl);
@@ -265,11 +258,11 @@
                 setTimeout(() => finalizar(""), 3500);
 
                 const q = encodeURIComponent(artLimpio);
+
                 script.src = "https:" + slash + slash + "api" + dot + "deezer" + dot + "com" + slash + "search" + slash + "artist?q=" + q + "&limit=1&output=jsonp&callback=" + cbName;
                 document.body.appendChild(script);
             });
         }
-
 
         async function obtenerLetraCancion(artista, cancion) {
             const artLimpio = String(artista).split(";")[0].split(",")[0].trim();
@@ -334,75 +327,8 @@
             }
         }
 
-        async function filtrarIdsPurosYt(listaIds, modo, artistaOrig = "") {
-            const idsUnicos = [...new Set((listaIds || []).filter(Boolean))];
-            if (idsUnicos.length === 0) return "";
-
-            const listaArt = String(artistaOrig || "").split(/[;,]/).map(a => a.trim().toLowerCase()).filter(Boolean);
-            const artClean = listaArt.map(a => a.replace(/[^a-z0-9]/g, ""));
-
-            const verificados = await Promise.all(idsUnicos.map(async (vid) => {
-                try {
-                    const ytUrl = "https:" + slash + slash + "www" + dot + "youtube" + dot + "com" + slash + "watch?v=" + vid;
-                    const oembedUrl = "https:" + slash + slash + "www" + dot + "youtube" + dot + "com" + slash + "oembed?url=" + encodeURIComponent(ytUrl) + "&format=json";
-                    const resp = await fetch(oembedUrl);
-                    if (!resp.ok) return null;
-                    const meta = await resp.json();
-                    const tit = (meta.title || "").toLowerCase();
-                    const aut = (meta.author_name || "").toLowerCase().trim();
-                    const autClean = aut.replace(/[^a-z0-9]/g, "");
-
-                    const vetadosTitulo = [
-                        "live", "en vivo", "concert", "concierto", "cover", "karaoke",
-                        "instrumental", "nightcore", "slowed", "reverb", "8d audio",
-                        "teaser", "trailer", "preview", "snippet", "short", "#shorts",
-                        "acoustic", "acústico", "unplugged", "reaction", "tutorial",
-                        "sped up", "tribute", "sung by", "fan made", "fan video", "amv",
-                        "hd video", "unofficial", "remix"
-                    ];
-                    if (vetadosTitulo.some(v => tit.includes(v))) return null;
-
-                    const vetadosAutor = [
-                        "lovers", "fan", "fans", "hd", "4k", "lyrics", "lyric",
-                        "letra", "letras", "subtitul", "traduc", "karaoke", "cover",
-                        "tribute", "top hits", "best songs"
-                    ];
-                    if (vetadosAutor.some(v => aut.includes(v))) return null;
-
-                    const sellos = [
-                        "rhino", "warner", "universal", "sony", "emi", "polydor",
-                        "atlantic", "capitol", "interscope", "island", "columbia",
-                        "rca", "parlophone", "decca", "fania", "discosfuentes",
-                        "codiscos", "spinnin", "armada", "ultra", "monstercat", "ncs",
-                        "vevo", "jive", "zomba", "bmg", "arista", "virgin", "geffen", "nintendo", "disney"
-                    ];
-                    const esTopic = listaArt.some(a => aut === `${a} - topic`) || aut.includes("- topic");
-                    const esCanalOficial = esTopic
-                        || sellos.some(s => autClean.includes(s))
-                        || artClean.some(a => a.length >= 3 && (autClean === a || autClean === a + "vevo" || autClean === a + "official" || autClean.includes(a)));
-
-                    if (!esCanalOficial) return null;
-
-                    if (modo === "audio") {
-                        const esVideo = ["official music video", "official video", "music video", "video oficial", "videoclip", "official mv", "mv"].some(tag => tit.includes(tag));
-                        return esVideo ? null : vid;
-                    } else {
-                        const esSoloAudio = esTopic || ["official audio", "audio official", "solo audio", "audio only"].some(tag => tit.includes(tag));
-                        return esSoloAudio ? null : vid;
-                    }
-                } catch (e) {
-                    return null;
-                }
-            }));
-
-            return verificados.filter(Boolean).join(",");
-        }
-
         async function construirReproductor() {
-            currentUri = null;
-            currentYtKey = null;
             const visor = document.getElementById("visor_html");
-
             const idxSel = document.getElementById("cancion_dd").value;
             if (idxSel === "" || !pistasFiltradas[idxSel]) {
                 visor.innerHTML = "<div style='color:#80deea; padding:20px;'>🎛️ No hay canciones que coincidan con el filtro.</div>";
@@ -465,7 +391,6 @@
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
-
                     cuerpo = `
                     <div style="position:fixed; left:-9999px; top:0; width:200px; height:200px; opacity:0.01; pointer-events:none;">
                         <div id="yt_media_slot" data-vid="${vidAudio}" data-mode="audio"></div>
@@ -476,9 +401,7 @@
                             <svg id="vec_pause" width="20" height="20" viewBox="0 0 24 24" fill="#050a14"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                         </button>
                         <div style="flex:1;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                                <span style="color:#00ffa3; font-size:12px; font-weight:bold; display:flex; align-items:center; gap:6px;">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ffa3"><rect class="eq-bar" x="2" y="10" width="3" height="10" rx="1"/><rect class="eq-bar" x="7" y="5" width="3" height="15" rx="1"/><rect class="eq-bar" x="12" y="8" width="3" height="12" rx="1"/><rect class="eq-bar" x="17" y="3" width="3" height="17" rx="1"/></svg>
+
                                     AUDIO DE ESTUDIO • DERECHOS CONTENT ID ACTIVOS
                                 </span>
                                 <span id="vec_time" style="color:#80deea; font-size:12px; font-family:monospace;">00:00 / 00:00</span>
@@ -508,6 +431,12 @@
             const lyrBox = document.getElementById("lyrics_content");
             if (lyrBox) lyrBox.innerHTML = letra;
         }
+
+
+
+
+
+
 
 
         function filtrarCanciones(seleccionarAleatoria = false) {
@@ -630,7 +559,6 @@
             }
         }
 
-
         setInterval(function() {
             const spSlot = document.getElementById("sp_embed_slot");
             if (spSlot && window.SpotifyAPI) {
@@ -694,17 +622,17 @@
                         events: {
                             "onReady": function(e) {
                                 try {
-                                       var info = e.target.getVideoData ? e.target.getVideoData() : {};
+                                    var info = e.target.getVideoData ? e.target.getVideoData() : {};
                                     var tit = (info.title || "").toLowerCase();
                                     var aut = (info.author || "").toLowerCase();
                                     if (tit.includes("hd video") || aut.includes("lovers") || aut.includes("fan")) {
                                         probarSiguienteVideo();
                                         return;
                                     }
-
                                     e.target.unMute();
                                     e.target.setVolume(100);
                                     e.target.playVideo();
+
                                 } catch (err) {}
 
                                 timerArranque = setTimeout(function() {
@@ -839,7 +767,7 @@
 
         async function inicializarConsola() {
             let data = null;
-             const candidatos = [ARCHIVO_JSON_PRINCIPAL, ...ARCHIVOS_JSON_RESPALDO];
+            const candidatos = [ARCHIVO_JSON_PRINCIPAL, ...ARCHIVOS_JSON_RESPALDO];
             for (const archivo of candidatos) {
                 try {
                     const resp = await fetch("./" + archivo + "?t=" + Date.now(), { cache: "no-store" });
@@ -886,6 +814,7 @@
         }
 
         inicializarConsola();
+
         if ("serviceWorker" in navigator) {
             navigator.serviceWorker.register("./sw.js").catch(() => {});
         }
@@ -903,8 +832,6 @@
                 alert("📲 Para instalar la app:\n• En Chrome/Edge (PC o Android): Toca el menú (⋮) -> 'Instalar aplicación' o 'Agregar a pantalla principal'.\n• En Safari (iPhone): Toca Compartir -> 'Agregar a inicio'.");
             }
         });
-
     </script>
 </body>
 </html>
-
