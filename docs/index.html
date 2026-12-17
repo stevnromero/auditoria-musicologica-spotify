@@ -769,26 +769,52 @@
                                 }
 
 
-                                if (e.data === 1) {
-                                    var infoV = ytPlayer.getVideoData ? ytPlayer.getVideoData() : {};
-                                    var titV = (infoV.title || "").toLowerCase();
-                                    var durV = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
-                                    var minSegV = (modeTag === "video") ? 125 : 90;
+// Escudo en tiempo real en docs/index.html dentro de onStateChange(e) cuando e.data === 1 (PLAYING)
+if (e.data === 1) {
+    var infoV = ytPlayer.getVideoData ? ytPlayer.getVideoData() : {};
+    var titV = (infoV.title || '').toLowerCase();
+    var autorV = (infoV.author || '').toLowerCase();
+    var durV = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+    var minSegV = (modeTag === 'video') ? 125 : 85;
 
-                                    // Solo evalúa si ya cargó el video real (título presente, no anuncio comercial)
-                                    if (titV.length > 0 && ((durV > 0 && durV < minSegV) || titV.includes("#"))) {
-                                        activarRespaldoLicenciado();
-                                        return;
-                                    }
+    // 1. Lista negra de términos de karaoke, instrumentales y versiones sin voz
+    var vetadasLive = [
+        'karaoke', 'instrumental', 'sin voz', 'pista', 'minus one',
+        'only music', 'solo musica', 'solo música', 'no vocals', 'vocals removed',
+        'backing track', 'cover', 'tribute', 'sing king', 'karafun',
+        'nightcore', 'slowed', 'reverb', '8d audio', 'acapella', 'a capella',
+        'lullaby', 'music box', 'piano version', 'guitar version', '8-bit', 'midi', '#'
+    ];
 
-                                    if (spCtrl) {
-                                        try { spCtrl.pause(); } catch (err) {}
-                                        try { spCtrl.destroy(); } catch (err) {}
-                                        spCtrl = null;
-                                    }
-                                    const fbBox = document.getElementById("licensed_fallback_box");
-                                    if (fbBox) fbBox.style.display = "none";
-                                }
+    var tituloOrigCancion = (window.pistaActualObj && window.pistaActualObj.titulo ? window.pistaActualObj.titulo : '').toLowerCase();
+    var esInstrumentalOriginal = tituloOrigCancion.includes('instrumental') || (window.pistaActualObj && window.pistaActualObj.es_instrumental === true);
+
+    var esBasuraOInstrumental = vetadasLive.some(function(palabra) {
+        if (palabra === 'instrumental' && esInstrumentalOriginal) return false;
+        if (tituloOrigCancion.includes(palabra)) return false;
+        return titV.includes(palabra) || autorV.includes(palabra);
+    });
+
+    // 2. Validar duración real contra Spotify (si el JSON trae duracion_seg)
+    var durSpotify = (window.pistaActualObj && window.pistaActualObj.duracion_seg) ? window.pistaActualObj.duracion_seg : 0;
+    var diferenciaDuracion = (durSpotify > 60 && durV > 0) ? Math.abs(durV - durSpotify) > 30 : false;
+
+    if (titV.length > 0 && ((durV > 0 && durV < minSegV) || esBasuraOInstrumental || diferenciaDuracion)) {
+        console.warn('🛡️ Pista bloqueada por filtro Anti-Karaoke/Instrumental:', titV);
+        probarSiguienteVideo(); // Salta al siguiente ID o activa Spotify Oficial automáticamente
+        return;
+    }
+
+    // Si pasó todas las pruebas, detiene cualquier respaldo de Spotify previo
+    if (spCtrl) {
+        try { spCtrl.pause(); } catch (err) {}
+        try { spCtrl.destroy(); } catch (err) {}
+        spCtrl = null;
+    }
+    var fbBox = document.getElementById('licensed_fallback_box');
+    if (fbBox) fbBox.style.display = 'none';
+}
+
 
 
                                 const ip = document.getElementById("vec_play");
@@ -1042,3 +1068,4 @@
     </script>
 </body>
 </html>
+
