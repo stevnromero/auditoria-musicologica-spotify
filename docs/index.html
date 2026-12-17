@@ -733,10 +733,12 @@
                                     if (fbBox) fbBox.style.display = "none";
 
                                     const durReal = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
-                                    if (durReal > 0 && durReal < 65 && idxVid + 1 < listaVids.length) {
+                                    const minSegundos = (modeTag === "video") ? 125 : 90;
+                                    if (durReal > 0 && durReal < minSegundos) {
                                         probarSiguienteVideo();
                                         return;
                                     }
+
                                 }
 
                                 const ip = document.getElementById("vec_play");
@@ -920,8 +922,6 @@
     </script>
 </body>
 </html>
-
-
 
 
 
