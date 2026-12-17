@@ -444,7 +444,7 @@
 
 
 
-        function filtrarCanciones(seleccionarAleatoria = false) {
+        function filtrarCanciones(seleccionarAleatoria = false, autoPlay = true) {
             const rango = document.getElementById("rango_dd").value;
             const artistaSel = document.getElementById("artista_dd").value;
             const txt = document.getElementById("busqueda_tb").value.trim().toLowerCase();
@@ -468,8 +468,27 @@
             if (pistasFiltradas.length > 0) {
                 dd.value = seleccionarAleatoria ? Math.floor(Math.random() * pistasFiltradas.length) : 0;
             }
+
+            if (!autoPlay) {
+                detenerTodoAudio();
+                const visor = document.getElementById("visor_html");
+                visor.innerHTML = `
+                <div style="background:#091322; border:1px dashed #00f0ff; border-radius:12px; padding:18px; color:#e0f7fa; text-align:center;">
+                    ⏸️ <b>Reproducción detenida por filtro/búsqueda (${pistasFiltradas.length} pistas encontradas).</b><br>
+                    <span style="font-size:13px; color:#80deea;">Selecciona una canción en <b>💿 Pista Actual</b> (o pulsa <b>🎲 Siguiente Aleatoria</b>) para iniciar; al terminar, el Auto-DJ continuará automáticamente.</span>
+                </div>`;
+                return;
+            }
+
             construirReproductor();
         }
+
+
+
+
+
+
+
 
         function actualizarTierPorArtista(artistaSel) {
             const rangoDd = document.getElementById("rango_dd");
@@ -785,14 +804,20 @@
             });
         });
 
+
+
+
+
+
+
         document.getElementById("artista_dd").addEventListener("change", function() {
             actualizarTierPorArtista(this.value);
             renderizarFichaArtista(this.value);
-            filtrarCanciones(false);
+            filtrarCanciones(false, false);
         });
 
-        document.getElementById("rango_dd").addEventListener("change", () => filtrarCanciones(false));
-        document.getElementById("busqueda_tb").addEventListener("input", () => filtrarCanciones(false));
+        document.getElementById("rango_dd").addEventListener("change", () => filtrarCanciones(false, false));
+        document.getElementById("busqueda_tb").addEventListener("input", () => filtrarCanciones(false, false));
         document.getElementById("busqueda_tb").addEventListener("keydown", function(e) {
             if (e.key === "Enter") {
                 const txt = this.value.trim().toLowerCase();
@@ -805,11 +830,25 @@
                         renderizarFichaArtista(artDet);
                     }
                 }
-                filtrarCanciones(false);
+                filtrarCanciones(false, false);
             }
         });
+
+
+
         document.getElementById("cancion_dd").addEventListener("change", construirReproductor);
-        document.getElementById("btn_aleatoria_3d").addEventListener("click", () => filtrarCanciones(true));
+        document.getElementById("cancion_dd").addEventListener("click", () => {
+            if (pistasFiltradas.length === 1 && !ytPlayer && !spCtrl) {
+                construirReproductor();
+            }
+        });
+        document.getElementById("btn_aleatoria_3d").addEventListener("click", () => filtrarCanciones(true, true));
+
+
+
+
+
+
 
         function cargarDatosEnConsola(data) {
             todasLasPistas = data.pistas || data;
@@ -904,8 +943,5 @@
     </script>
 </body>
 </html>
-
-
-
 
 
