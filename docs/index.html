@@ -536,8 +536,17 @@
             currentYtKey = null;
         }
 
+
+
         function activarRespaldoLicenciado() {
             if (timerArranque) clearTimeout(timerArranque);
+            // Apaga y destruye YouTube por completo para que NUNCA suene tapado detrás de Spotify
+            if (ytPlayer) {
+                try { ytPlayer.mute(); } catch (e) {}
+                try { ytPlayer.stopVideo(); } catch (e) {}
+                try { ytPlayer.destroy(); } catch (e) {}
+                ytPlayer = null;
+            }
             const fallbackBox = document.getElementById("licensed_fallback_box");
             const fallbackSlot = document.getElementById("sp_fallback_slot");
             const audioConsole = document.getElementById("vec_audio_console");
@@ -576,6 +585,7 @@
                 }
             }
         }
+
 
 
 
@@ -712,12 +722,22 @@
                                     if (timerArranque) clearTimeout(timerArranque);
                                 }
                                 if (e.data === 1) {
+                                    // Si YouTube está sonando, garantiza que Spotify esté apagado y el video visible
+                                    if (spCtrl) {
+                                        try { spCtrl.pause(); } catch (err) {}
+                                        try { spCtrl.destroy(); } catch (err) {}
+                                        spCtrl = null;
+                                    }
+                                    const fbBox = document.getElementById("licensed_fallback_box");
+                                    if (fbBox) fbBox.style.display = "none";
+
                                     const durReal = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
                                     if (durReal > 0 && durReal < 65 && idxVid + 1 < listaVids.length) {
                                         probarSiguienteVideo();
                                         return;
                                     }
                                 }
+
 
                                 const ip = document.getElementById("vec_play");
                                 const ipa = document.getElementById("vec_pause");
