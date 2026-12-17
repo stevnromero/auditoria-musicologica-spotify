@@ -769,15 +769,11 @@
                                 }
 
 
-var autorV = (infoV.author || "").toLowerCase();
-var esKaraoke = ["karaoke", "sin voz", "pista", "minus one", "only music", "solo musica", "solo música", "no vocals", "vocals removed", "backing track", "sing king", "karafun", "piano version", "guitar version", "8-bit", "midi"].some(function(pal) {
-    return titV.includes(pal) || autorV.includes(pal);
-});
-if (esKaraoke) {
-    probarSiguienteVideo();
-    return;
-}
-
+                                if (e.data === 1) {
+                                    var infoV = ytPlayer.getVideoData ? ytPlayer.getVideoData() : {};
+                                    var titV = (infoV.title || "").toLowerCase();
+                                    var durV = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+                                    var minSegV = (modeTag === "video") ? 125 : 90;
 
                                     // Solo evalúa si ya cargó el video real (título presente, no anuncio comercial)
                                     if (titV.length > 0 && ((durV > 0 && durV < minSegV) || titV.includes("#"))) {
