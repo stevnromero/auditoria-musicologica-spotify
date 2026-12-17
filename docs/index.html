@@ -328,6 +328,7 @@
         }
 
         async function construirReproductor() {
+            detenerTodoAudio();
             const visor = document.getElementById("visor_html");
             const idxSel = document.getElementById("cancion_dd").value;
             if (idxSel === "" || !pistasFiltradas[idxSel]) {
@@ -382,14 +383,9 @@
                 </div>
             </details>`;
 
-            const todosIds = [...new Set([
-                ...(pista.youtube_audio_ids || []),
-                ...(pista.youtube_video_ids || [])
-            ].filter(Boolean))].join(",");
-
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",") || todosIds;
+                const vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -435,7 +431,6 @@
             const lyrBox = document.getElementById("lyrics_content");
             if (lyrBox) lyrBox.innerHTML = letra;
         }
-
 
 
 
@@ -502,8 +497,31 @@
             return (m < 10 ? "0" + m : m) + ":" + (r < 10 ? "0" + r : r);
         }
 
-        let currentUri = null, yaSaltoSp = false;
+
+
+
+
+
+
+
+        let currentUri = null, yaSaltoSp = false, spCtrl = null;
         let currentYtKey = null, ytPlayer = null, listaVids = [], idxVid = 0, timerArranque = null;
+
+        function detenerTodoAudio() {
+            if (timerArranque) clearTimeout(timerArranque);
+            if (ytPlayer) {
+                try { ytPlayer.stopVideo(); } catch (e) {}
+                try { ytPlayer.destroy(); } catch (e) {}
+                ytPlayer = null;
+            }
+            if (spCtrl) {
+                try { spCtrl.pause(); } catch (e) {}
+                try { spCtrl.destroy(); } catch (e) {}
+                spCtrl = null;
+            }
+            currentUri = null;
+            currentYtKey = null;
+        }
 
         function activarRespaldoLicenciado() {
             if (timerArranque) clearTimeout(timerArranque);
@@ -525,6 +543,7 @@
                         document.getElementById("sp_fb_target"),
                         { uri: uri, width: "100%", height: "152", theme: "0" },
                         function(ctrl) {
+                            spCtrl = ctrl;
                             try { ctrl.play(); } catch (e) {}
                             ctrl.addListener("playback_update", function(e) {
                                 if (e && e.data && e.data.duration > 0 && e.data.position >= (e.data.duration - 1200) && !yaSaltoSp) {
@@ -575,6 +594,7 @@
                         document.getElementById("sp_target"),
                         { uri: uri, width: "100%", height: "152", theme: "0" },
                         function(ctrl) {
+                            spCtrl = ctrl;
                             try { ctrl.play(); } catch (e) {}
                             ctrl.addListener("playback_update", function(e) {
                                 if (e && e.data && e.data.duration > 0 && e.data.position >= (e.data.duration - 1200) && !yaSaltoSp) {
@@ -610,6 +630,7 @@
                     if (timerArranque) clearTimeout(timerArranque);
                     if (ytPlayer && typeof ytPlayer.destroy === "function") {
                         try { ytPlayer.destroy(); } catch (e) {}
+                        ytPlayer = null;
                     }
 
                     ytPlayer = new YT.Player("yt_media_slot", {
@@ -623,7 +644,6 @@
                             "fs": 1,
                             "playsinline": 1
                         },
-
                         events: {
                             "onReady": function(e) {
                                 try {
@@ -631,6 +651,14 @@
                                     var tit = (info.title || "").toLowerCase();
                                     var aut = (info.author || "").toLowerCase();
                                     if (tit.includes("hd video") || aut.includes("lovers") || aut.includes("fan")) {
+                                        probarSiguienteVideo();
+                                        return;
+                                    }
+                                    if (modeTag === "audio" && (tit.includes("official video") || tit.includes("music video") || tit.includes("video oficial") || tit.includes("videoclip"))) {
+                                        probarSiguienteVideo();
+                                        return;
+                                    }
+                                    if (modeTag === "video" && (tit.includes("official audio") || tit.includes("audio only") || aut.includes("- topic"))) {
                                         probarSiguienteVideo();
                                         return;
                                     }
@@ -646,7 +674,6 @@
                                     } catch (err) { activarRespaldoLicenciado(); }
                                 }, 18000);
                             },
-
                             "onError": function() {
                                 probarSiguienteVideo();
                             },
@@ -661,6 +688,7 @@
                                         return;
                                     }
                                 }
+
                                 const ip = document.getElementById("vec_play");
                                 const ipa = document.getElementById("vec_pause");
                                 const bars = document.querySelectorAll(".eq-bar");
@@ -693,6 +721,7 @@
                 } catch (e) {}
             }
         }, 400);
+
 
         document.addEventListener("click", function(e) {
             if (e.target.closest("#vec_btn_toggle") && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
@@ -840,3 +869,4 @@
     </script>
 </body>
 </html>
+
