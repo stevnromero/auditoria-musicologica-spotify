@@ -620,6 +620,7 @@
                             "playsinline": 1
                         },
                         events: {
+                        events: {
                             "onReady": function(e) {
                                 try {
                                     var info = e.target.getVideoData ? e.target.getVideoData() : {};
@@ -632,7 +633,6 @@
                                     e.target.unMute();
                                     e.target.setVolume(100);
                                     e.target.playVideo();
-
                                 } catch (err) {}
 
                                 timerArranque = setTimeout(function() {
@@ -642,6 +642,7 @@
                                     } catch (err) { activarRespaldoLicenciado(); }
                                 }, 18000);
                             },
+
                             "onError": function() {
                                 probarSiguienteVideo();
                             },
