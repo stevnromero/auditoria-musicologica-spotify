@@ -400,17 +400,15 @@ FORMATO EXACTO (usa siempre [Jairo]:, [Bernard]: y [Andrea]:, nunca escribas por
             const palabras = textoLimpio.split(/\s+/).length;
 
             let extension = "CORTO";
-            let tokensSalida = 500;
             if (palabras > 60) {
                 extension = "MUY LARGO";
-                tokensSalida = 3000;
             } else if (palabras > 25) {
                 extension = "LARGO";
-                tokensSalida = 1800;
             } else if (palabras > 8) {
                 extension = "MEDIANO";
-                tokensSalida = 1000;
             }
+            const tokensSalida = 8192;
+
 
             let contexto = "";
             historialChat.slice(-10).forEach(item => {
@@ -469,8 +467,3 @@ FORMATO EXACTO (usa siempre [Jairo]:, [Bernard]: y [Andrea]:, nunca escribas por
     </script>
 </body>
 </html>
-
-</body>
-</html>
-
-
