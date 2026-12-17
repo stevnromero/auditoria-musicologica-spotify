@@ -772,8 +772,24 @@
                                 if (e.data === 1) {
                                     var infoV = ytPlayer.getVideoData ? ytPlayer.getVideoData() : {};
                                     var titV = (infoV.title || "").toLowerCase();
+                                    var autorV = (infoV.author || "").toLowerCase();
                                     var durV = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
                                     var minSegV = (modeTag === "video") ? 125 : 90;
+
+                                    var vetadasKaraoke = [
+                                        "karaoke", "sin voz", "pista", "minus one", "only music",
+                                        "solo musica", "solo música", "no vocals", "vocals removed",
+                                        "backing track", "sing king", "karafun", "piano version", "guitar version", "8-bit", "midi"
+                                    ];
+                                    var esKaraoke = vetadasKaraoke.some(function(pal) {
+                                        return titV.includes(pal) || autorV.includes(pal);
+                                    });
+
+                                    // Si es karaoke, salta al siguiente ID válido (sin irse a Spotify si hay más IDs)
+                                    if (esKaraoke) {
+                                        probarSiguienteVideo();
+                                        return;
+                                    }
 
                                     // Solo evalúa si ya cargó el video real (título presente, no anuncio comercial)
                                     if (titV.length > 0 && ((durV > 0 && durV < minSegV) || titV.includes("#"))) {
@@ -789,6 +805,7 @@
                                     const fbBox = document.getElementById("licensed_fallback_box");
                                     if (fbBox) fbBox.style.display = "none";
                                 }
+
 
 
                                 const ip = document.getElementById("vec_play");
