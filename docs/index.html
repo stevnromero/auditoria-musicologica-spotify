@@ -859,22 +859,64 @@
             filtrarCanciones(false, false);
         });
 
+
+
+        document.getElementById("rango_dd").addEventListener("change", () => filtrarCanciones(false, false));
         document.getElementById("busqueda_tb").addEventListener("input", () => filtrarCanciones(false, false));
+
+
+
+        function sincronizarBusquedaConFiltros(textoRaw) {
+            const txt = textoRaw.trim().toLowerCase();
+            const artDd = document.getElementById("artista_dd");
+
+            if (!txt) {
+                actualizarArtistasPorTier("TODOS");
+                artDd.value = "TODOS";
+                actualizarTierPorArtista("TODOS");
+                renderizarFichaArtista("TODOS");
+                filtrarCanciones(false, false);
+                return;
+            }
+
+            let artDet = artistasUnicos.slice(1).find(a => a.toLowerCase().startsWith(txt))
+                      || artistasUnicos.slice(1).find(a => a.toLowerCase().includes(txt));
+
+            if (!artDet) {
+                const pistaCoincidente = todasLasPistas.find(p => p.titulo.toLowerCase().includes(txt));
+                if (pistaCoincidente) {
+                    artDet = String(pistaCoincidente.artista || "").split(";")[0].trim();
+                }
+            }
+
+            if (artDet) {
+                actualizarArtistasPorTier("TODOS");
+                artDd.value = artDet;
+                actualizarTierPorArtista(artDet);
+                renderizarFichaArtista(artDet);
+            }
+            filtrarCanciones(false, false);
+        }
+
+        document.getElementById("busqueda_tb").addEventListener("input", function() {
+            sincronizarBusquedaConFiltros(this.value);
+        });
         document.getElementById("busqueda_tb").addEventListener("keydown", function(e) {
             if (e.key === "Enter") {
-                const txt = this.value.trim().toLowerCase();
-                if (txt) {
-                    const artDet = artistasUnicos.slice(1).find(a => a.toLowerCase().includes(txt));
-                    if (artDet) {
-                        const artDd = document.getElementById("artista_dd");
-                        artDd.value = artDet;
-                        actualizarTierPorArtista(artDet);
-                        renderizarFichaArtista(artDet);
-                    }
-                }
-                filtrarCanciones(false, false);
+                sincronizarBusquedaConFiltros(this.value);
             }
         });
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -912,8 +954,9 @@
             });
 
             renderizarFichaArtista("TODOS");
-            filtrarCanciones(false);
+            filtrarCanciones(false, false);
         }
+
 
         async function inicializarConsola() {
             let data = null;
