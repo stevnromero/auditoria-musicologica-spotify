@@ -651,26 +651,17 @@
 
 
 
-        function probarSiguienteVideo() {
-            if (timerArranque) clearTimeout(timerArranque);
-            idxVid++;
-            if (idxVid < listaVids.length && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
-                try {
-                    ytPlayer.loadVideoById(listaVids[idxVid]);
-                    ytPlayer.playVideo();
-                    timerArranque = setTimeout(function() {
-                        try {
-                            const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
-                            if (st === -1) probarSiguienteVideo();
-                        } catch (err) { activarRespaldoLicenciado(); }
-                    }, 12000);
-                } catch (err) {
-                    activarRespaldoLicenciado();
-                }
-            } else {
-                activarRespaldoLicenciado();
-            }
-        }
+function probarSiguienteVideo() {
+    if (timerArranque) clearTimeout(timerArranque);
+    idxVid++;
+    if (idxVid < listaVids.length && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        try {
+            ytPlayer.loadVideoById(listaVids[idxVid]);
+            ytPlayer.playVideo();
+        } catch (err) {}
+    }
+}
+
 
 
 
@@ -773,8 +764,6 @@ if (e.data === 1) {
     var infoV = ytPlayer.getVideoData ? ytPlayer.getVideoData() : {};
     var titV = (infoV.title || '').toLowerCase();
     var autorV = (infoV.author || '').toLowerCase();
-    var durV = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
-    var minSegV = (modeTag === 'video') ? 125 : 90;
 
     var vetadasKaraoke = [
         'karaoke', 'sin voz', 'pista', 'minus one', 'only music',
@@ -785,7 +774,7 @@ if (e.data === 1) {
         return titV.includes(pal) || autorV.includes(pal);
     });
 
-    if (titV.length > 0 && ((durV > 0 && durV < minSegV) || titV.includes('#') || esKaraoke)) {
+    if (esKaraoke) {
         probarSiguienteVideo();
         return;
     }
@@ -798,6 +787,7 @@ if (e.data === 1) {
     var fbBox = document.getElementById('licensed_fallback_box');
     if (fbBox) fbBox.style.display = 'none';
 }
+
 
 
 
