@@ -385,10 +385,10 @@
 
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
-
-
-
+                let vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
+                if (!vidAudio) {
+                    vidAudio = (pista.youtube_video_ids || []).filter(Boolean).join(",");
+                }
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -707,50 +707,37 @@
                                     e.target.playVideo();
                                 } catch (err) {}
 
-                                timerArranque = setTimeout(function() {
-                                    try {
-                                        const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
-                                        if (st === -1) probarSiguienteVideo();
-                                    } catch (err) { activarRespaldoLicenciado(); }
-                                }, 20000);
-                            },
-                            "onError": function() {
-                                probarSiguienteVideo();
-                            },
-                        events: {
-                            "onReady": function(e) {
-                                try {
-                                    var info = e.target.getVideoData ? e.target.getVideoData() : {};
-                                    var tit = (info.title || "").toLowerCase();
-                                    var aut = (info.author || "").toLowerCase();
-                                    if (tit.includes("hd video") || aut.includes("lovers") || aut.includes("fan")) {
-                                        probarSiguienteVideo();
-                                        return;
-                                    }
-                                    if (modeTag === "audio" && (tit.includes("official video") || tit.includes("music video") || tit.includes("video oficial") || tit.includes("videoclip"))) {
-                                        probarSiguienteVideo();
-                                        return;
-                                    }
-                                    if (modeTag === "video" && (tit.includes("official audio") || tit.includes("audio only") || aut.includes("- topic"))) {
-                                        probarSiguienteVideo();
-                                        return;
-                                    }
-                                    e.target.unMute();
-                                    e.target.setVolume(100);
-                                    e.target.playVideo();
-                                } catch (err) {}
-
-                                // En modo Video Completo, si el video oficial ya cargó (st === 5 cued), se queda visible en pantalla sin saltar a Spotify
                                 if (modeTag === "audio") {
                                     timerArranque = setTimeout(function() {
                                         try {
                                             const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
                                             if (st === -1) probarSiguienteVideo();
                                         } catch (err) { activarRespaldoLicenciado(); }
-                                    }, 20000);
+                                    }, 18000);
                                 }
                             },
+                            "onError": function() {
+                                probarSiguienteVideo();
+                            },
+                            "onStateChange": function(e) {
+                                if (e.data === 1 || e.data === 2 || e.data === 3) {
+                                    if (timerArranque) clearTimeout(timerArranque);
+                                }
+                                if (e.data === 1) {
+                                    if (spCtrl) {
+                                        try { spCtrl.pause(); } catch (err) {}
+                                        try { spCtrl.destroy(); } catch (err) {}
+                                        spCtrl = null;
+                                    }
+                                    const fbBox = document.getElementById("licensed_fallback_box");
+                                    if (fbBox) fbBox.style.display = "none";
 
+                                    const durReal = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+                                    if (durReal > 0 && durReal < 65 && idxVid + 1 < listaVids.length) {
+                                        probarSiguienteVideo();
+                                        return;
+                                    }
+                                }
 
                                 const ip = document.getElementById("vec_play");
                                 const ipa = document.getElementById("vec_pause");
@@ -768,6 +755,7 @@
                                 }
                             }
                         }
+
                     });
                 }
             }
@@ -932,3 +920,12 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
