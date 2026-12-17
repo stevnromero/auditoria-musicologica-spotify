@@ -738,24 +738,31 @@
                                 }
                                 if (e.data === 5 || e.data === 1) {
                                     var infoS = ytPlayer.getVideoData ? ytPlayer.getVideoData() : {};
-                                    var titS = (infoS.title || "").toLowerCase();
-                                    var autS = (infoS.author || "").toLowerCase();
-                                    var durS = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
-                                    var minS = (modeTag === "video") ? 125 : 90;
+                                    var vidActualYt = infoS.video_id || "";
+                                    var esAnuncio = (vidActualYt && listaVids[idxVid] && vidActualYt !== listaVids[idxVid]);
 
-                                    if ((durS > 0 && durS < minS) || titS.includes("#") || titS.includes("hd video") || autS.includes("lovers") || autS.includes("fan")) {
-                                        probarSiguienteVideo();
-                                        return;
-                                    }
-                                    if (modeTag === "video" && (titS.includes("official audio") || titS.includes("audio only") || autS.includes("- topic"))) {
-                                        probarSiguienteVideo();
-                                        return;
-                                    }
-                                    if (modeTag === "audio" && (titS.includes("official video") || titS.includes("music video") || titS.includes("video oficial") || titS.includes("videoclip"))) {
-                                        probarSiguienteVideo();
-                                        return;
+                                    // Si es un anuncio pre-roll de YouTube, NO lo confundas con video corto ni saltes de pista
+                                    if (!esAnuncio) {
+                                        var titS = (infoS.title || "").toLowerCase();
+                                        var autS = (infoS.author || "").toLowerCase();
+                                        var durS = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+                                        var minS = (modeTag === "video") ? 125 : 90;
+
+                                        if ((durS > 0 && durS < minS) || titS.includes("#") || titS.includes("hd video") || autS.includes("lovers") || autS.includes("fan")) {
+                                            probarSiguienteVideo();
+                                            return;
+                                        }
+                                        if (modeTag === "video" && (titS.includes("official audio") || titS.includes("audio only") || autS.includes("- topic"))) {
+                                            probarSiguienteVideo();
+                                            return;
+                                        }
+                                        if (modeTag === "audio" && (titS.includes("official video") || titS.includes("music video") || titS.includes("video oficial") || titS.includes("videoclip"))) {
+                                            probarSiguienteVideo();
+                                            return;
+                                        }
                                     }
                                 }
+
 
 
                                 const ip = document.getElementById("vec_play");
