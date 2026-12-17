@@ -385,7 +385,8 @@
 
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",") || todosIds;
+                const vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
+
 
 
                 if (!vidAudio) {
@@ -419,7 +420,7 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const vidOficial = (pista.youtube_video_ids || []).filter(Boolean).join(",") || todosIds;
+                const vidOficial = (pista.youtube_video_ids || []).filter(Boolean).join(",");
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -610,9 +611,10 @@
 
         setInterval(function() {
             const spSlot = document.getElementById("sp_embed_slot");
-            if (spSlot && window.SpotifyAPI) {
+            if (spSlot && window.SpotifyAPI && !isCreatingSp) {
                 const uri = spSlot.getAttribute("data-uri");
                 if (uri && uri !== currentUri) {
+		    isCreatingSp = true
                     currentUri = uri;
                     yaSaltoSp = false;
                     spSlot.innerHTML = '<div id="sp_target"></div>';
@@ -620,7 +622,7 @@
                         document.getElementById("sp_target"),
                         { uri: uri, width: "100%", height: "152", theme: "0" },
                         function(ctrl) {
-                            spCtrl = ctrl;
+                            isCreatingSp = false; spCtrl = ctrl;
                             try { ctrl.play(); } catch (e) {}
                             ctrl.addListener("playback_update", function(e) {
                                 if (e && e.data && e.data.duration > 0 && e.data.position >= (e.data.duration - 1200) && !yaSaltoSp) {
@@ -895,3 +897,4 @@
     </script>
 </body>
 </html>
+
