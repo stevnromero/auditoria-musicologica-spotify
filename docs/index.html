@@ -1,3 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎧 Consola Oficial Auto-DJ — Club TEMPO REAL</title>
+    <link rel="manifest" href="./manifest-consola.json">
+    <meta name="theme-color" content="#050a14">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Auto-DJ TEMPO REAL">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background-color: #050a14;
+            color: #e0f7fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 22px;
+            color: #ffffff;
+            margin: 0 0 18px 0;
+            letter-spacing: 0.5px;
+        }
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .control-box {
+            background: #091322;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+        .control-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #80deea;
+            margin-bottom: 8px;
+        }
+        .radio-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .radio-btn {
+            flex: 1;
+            min-width: 75px;
+            background: #050a14;
+            color: #e0f7fa;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 8px;
+            padding: 7px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .radio-btn.active {
+            background: linear-gradient(135deg, #00f0ff, #00ffa3);
+            color: #050a14;
+            border-color: #00ffa3;
+            box-shadow: 0 0 12px rgba(0, 255, 163, 0.35);
+        }
+        select, input[type="text"] {
+            width: 100%;
+            background: #050a14;
+            color: #e0f7fa;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        select:focus, input[type="text"]:focus {
+            border-color: #00ffa3;
+        }
+        .track-row {
+            display: grid;
+            grid-template-columns: 4fr 1fr;
+            gap: 14px;
+            margin: 16px 0;
+        }
+        @media (max-width: 700px) {
+            .track-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        #btn_aleatoria_3d {
+            background: linear-gradient(145deg, #00f0ff, #0077b6);
+            color: #050a14;
+            font-weight: 900;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
+            transition: transform 0.15s;
+        }
+        #btn_aleatoria_3d:active {
+            transform: scale(0.97);
+        }
+        @keyframes eqPulse {
+            0%, 100% { transform: scaleY(0.4); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            transform-origin: bottom;
+            animation: eqPulse 0.8s infinite ease-in-out;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎛️ CONSOLA MULTIMEDIA OFICIAL AUTO-DJ — CLUB TEMPO REAL</h1>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+            <a href="./chat.html" style="background:#091322; color:#00ffa3; border:1px solid #00ffa3; padding:7px 14px; border-radius:8px; text-decoration:none; font-size:12px; font-weight:bold;">💬 Ir al Chat Grupal IA</a>
+            <button type="button" id="btn_instalar_app" style="background:linear-gradient(135deg,#00f0ff,#00ffa3); color:#050a14; border:none; padding:7px 14px; border-radius:8px; font-size:12px; font-weight:900; cursor:pointer;">📲 Instalar App en Celular / PC</button>
+        </div>
+
+        <div class="controls-grid">
+            <div class="control-box">
+                <span class="control-label">⚡ Modo de Transmisión</span>
+                <div class="radio-group" id="modo_group">
+                    <button type="button" class="radio-btn active" data-modo="🎧 Audio Original">🎧 Audio Original</button>
+                    <button type="button" class="radio-btn" data-modo="🟢 Spotify Oficial">🟢 Spotify Oficial</button>
+                    <button type="button" class="radio-btn" data-modo="🎬 Video Completo">🎬 Video Completo</button>
+                </div>
+            </div>
+
+            <div class="control-box">
+                <label class="control-label" for="rango_dd">🏆 Jerarquía Tier</label>
+                <select id="rango_dd">
+                    <option value="TODOS">TODOS</option>
+                    <option value="S+" selected>S+</option>
+                    <option value="S">S</option>
+                    <option value="A+">A+</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                </select>
+            </div>
+
+            <div class="control-box">
+                <label class="control-label" for="artista_dd">🎤 Artista</label>
+                <select id="artista_dd">
+                    <option value="TODOS">TODOS</option>
+                </select>
+            </div>
+
+            <div class="control-box">
+                <label class="control-label" for="busqueda_tb">🔍 Búsqueda Rápida</label>
+                <input type="text" id="busqueda_tb" placeholder="Escribe canción o artista...">
+            </div>
+        </div>
+
+        <div id="tarjeta_html"></div>
+
+        <div class="track-row">
+            <div class="control-box">
+                <label class="control-label" for="cancion_dd">💿 Pista Actual (Auto-DJ Infinito)</label>
+                <select id="cancion_dd">
+                    <option value="">Cargando pistas curadas...</option>
+                </select>
+            </div>
+            <button type="button" id="btn_aleatoria_3d">🎲 Siguiente Aleatoria</button>
+        </div>
+
+        <div id="visor_html"></div>
+    </div>
+
+    <script>
+        const ARCHIVO_JSON_PRINCIPAL = "playlist_aprobada.json";
+        const ARCHIVOS_JSON_RESPALDO = [
+            "playlist_aprobada_20261216_155604.json",
+            "playlist_aprobada_20261216_194716.json",
+            "playlist_curada.json"
+        ];
+
+        let todasLasPistas = [];
+        let pistasFiltradas = [];
+        let modoActual = "🎧 Audio Original";
+        let artistasUnicos = ["TODOS"];
+
+        const cacheFotosArtistas = {};
+        const cacheLyrics = {};
+
+        const slash = String.fromCharCode(47);
+        const dot = String.fromCharCode(46);
+
+        function extraerTrackId(uri) {
+            const u = String(uri || "").trim();
+            if (!u || u.toLowerCase() === "nan") return "";
+            if (u.includes(":")) return u.split(":").pop();
+            if (u.includes("track/")) return u.split("track/").pop().split("?")[0];
+            return u;
+        }
+
+        function obtenerFotoArtista(nombreArtista) {
+            const artLimpio = String(nombreArtista).split(";")[0].split(",")[0].trim();
+            if (cacheFotosArtistas[artLimpio] !== undefined) {
+                return Promise.resolve(cacheFotosArtistas[artLimpio]);
+            }
+
+            return new Promise((resolve) => {
+                const cbName = "dzCb_" + Math.random().toString(36).substring(2, 10);
+                const script = document.createElement("script");
+                let resuelto = false;
+
+                const finalizar = async (urlFoto) => {
+                    if (resuelto) return;
+                    resuelto = true;
+                    delete window[cbName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+
+                    if (urlFoto) {
+                        cacheFotosArtistas[artLimpio] = urlFoto;
+                        resolve(urlFoto);
+                        return;
+                    }
+
+                    try {
+                        const wikiUrl = "https:" + slash + slash + "en" + dot + "wikipedia" + dot + "org" + slash + "w" + slash + "api" + dot + "php?action=query&titles=" + encodeURIComponent(artLimpio) + "&prop=pageimages&format=json&pithumbsize=300&origin=*";
+                        const resp = await fetch(wikiUrl);
+                        const data = await resp.json();
+                        const pages = data?.query?.pages || {};
+                        const firstPage = Object.values(pages)[0];
+                        const thumb = firstPage?.thumbnail?.source || "";
+                        cacheFotosArtistas[artLimpio] = thumb;
+                        resolve(thumb);
+                    } catch (e) {
+                        cacheFotosArtistas[artLimpio] = "";
+                        resolve("");
+                    }
+                };
+
+                window[cbName] = function(data) {
+                    const pic = data?.data?.[0]?.picture_medium || data?.data?.[0]?.picture_big || "";
+                    finalizar(pic);
+                };
+
+                script.onerror = () => finalizar("");
+                setTimeout(() => finalizar(""), 3500);
+
+                const q = encodeURIComponent(artLimpio);
+
+                script.src = "https:" + slash + slash + "api" + dot + "deezer" + dot + "com" + slash + "search" + slash + "artist?q=" + q + "&limit=1&output=jsonp&callback=" + cbName;
+                document.body.appendChild(script);
+            });
+        }
+
+        async function obtenerLetraCancion(artista, cancion) {
+            const artLimpio = String(artista).split(";")[0].split(",")[0].trim();
+            const canLimpia = String(cancion).replace(/\(.*?\)|\[.*?\]|- .*?remaster.*/gi, "").trim() || cancion;
+            const clave = `${artLimpio}_${canLimpia}`.toLowerCase();
+            if (cacheLyrics[clave]) return cacheLyrics[clave];
+
+            try {
+                const qArt = encodeURIComponent(artLimpio);
+                const qCan = encodeURIComponent(canLimpia);
+                const url = "https:" + slash + slash + "lrclib" + dot + "net" + slash + "api" + slash + "get?artist_name=" + qArt + "&track_name=" + qCan;
+                const resp = await fetch(url);
+                if (resp.ok) {
+                    const data = await resp.json();
+                    if (data.plainLyrics) {
+                        cacheLyrics[clave] = data.plainLyrics.split("\n").join("<br>");
+                        return cacheLyrics[clave];
+                    }
+                }
+            } catch (e) {}
+            cacheLyrics[clave] = "<i>Pista instrumental o letra no disponible en la base pública.</i>";
+            return cacheLyrics[clave];
+        }
+
+        async function renderizarFichaArtista(artistaSel) {
+            const tarjeta = document.getElementById("tarjeta_html");
+            if (!artistaSel || artistaSel === "TODOS") {
+                tarjeta.innerHTML = `
+                <div style="background:#091322; border:1px solid #00f0ff; border-radius:12px; padding:12px 16px; color:#e0f7fa; display:flex; align-items:center; gap:14px;">
+                    <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#00f0ff,#0077ff); color:#050a14; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:20px;">🎛️</div>
+                    <div>
+                        <strong style="font-size:15px; color:#ffffff;">CATÁLOGO COMPLETO — CLUB TEMPO REAL (${todasLasPistas.length} PISTAS)</strong>
+                        <div style="font-size:12px; color:#80deea;">Filtra por Tier, Artista o Búsqueda; la reproducción completa y el Auto-DJ se activan automáticamente.</div>
+                    </div>
+                </div>`;
+                return;
+            }
+
+            const sub = todasLasPistas.filter(p =>
+                p.artista.toLowerCase().includes(artistaSel.toLowerCase())
+            );
+            const rangos = [...new Set(sub.map(p => p.rango_tier))].sort().join(", ");
+            const generos = sub.find(p => p.genero)?.genero || "Curaduría Club";
+            const iniciales = artistaSel.split(" ").slice(0, 2).map(p => p[0]).join("").toUpperCase();
+
+            tarjeta.innerHTML = `
+            <div style="background:#091322; border:1px solid #00ffa3; border-radius:12px; padding:12px 16px; color:#e0f7fa; display:flex; align-items:center; gap:14px;">
+                <div id="avatar_slot" style="width:54px; height:54px; border-radius:50%; background:linear-gradient(135deg,#00f0ff,#00ffa3); color:#050a14; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:18px;">${iniciales}</div>
+                <div>
+                    <strong style="font-size:16px; color:#ffffff;">${artistaSel}</strong>
+                    <div style="font-size:12px; color:#00ffa3;">🎵 <b>${sub.length}</b> pistas aprobadas • 🏆 Rangos: <b>${rangos}</b></div>
+                    <div style="font-size:11px; color:#80deea;">🏷️ ${generos.slice(0, 90)}</div>
+                </div>
+            </div>`;
+
+            const fotoUrl = await obtenerFotoArtista(artistaSel);
+            if (fotoUrl) {
+                const slot = document.getElementById("avatar_slot");
+                if (slot) {
+                    slot.outerHTML = `<img src="${fotoUrl}" style="width:54px; height:54px; border-radius:50%; object-fit:cover; border:2px solid #00ffa3;">`;
+                }
+            }
+        }
+
+        async function construirReproductor() {
+            detenerTodoAudio();
+            const visor = document.getElementById("visor_html");
+            const idxSel = document.getElementById("cancion_dd").value;
+            if (idxSel === "" || !pistasFiltradas[idxSel]) {
+                visor.innerHTML = "<div style='color:#80deea; padding:20px;'>🎛️ No hay canciones que coincidan con el filtro.</div>";
+                return;
+            }
+
+            const pista = pistasFiltradas[idxSel];
+            const cancion = pista.titulo || "";
+            const artista = pista.artista || "";
+            const rango = pista.rango_tier || "N/A";
+            const genero = pista.genero || "";
+            const trackId = extraerTrackId(pista.spotify_uri);
+
+            const urlSpExterno = "https:" + slash + slash + "open" + dot + "spotify" + dot + "com" + slash + "track" + slash + trackId;
+
+            const iframeSpDirecto = `
+            <div style="margin-top:12px; background:#060d1a; border:1px solid #1DB954; border-radius:12px; padding:12px;">
+                <div style="color:#00ffa3; font-size:12px; font-weight:bold; margin-bottom:8px;">
+                    🛡️ Transmisión Oficial Licenciada en Spotify (Auto-DJ Activo)
+                </div>
+                <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="min-height:152px; border-radius:10px; overflow:hidden;"></div>
+            </div>`;
+
+            const header = `
+            <div style="background:#091322; border:1px solid #00ffa3; border-radius:12px; padding:16px; color:#e0f7fa;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <div>
+                        <span style="background:#00ffa3; color:#050a14; font-weight:bold; padding:3px 8px; border-radius:4px; font-size:12px; margin-right:8px;">RANGO ${rango}</span>
+                        <strong style="font-size:16px; color:#fff;">${cancion}</strong>
+                        <div style="color:#80deea; font-size:13px; margin-top:4px;">🎤 ${artista} &nbsp;•&nbsp; 🏷️ ${genero}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span style="background:rgba(0,255,163,0.15); border:1px solid #00ffa3; color:#00ffa3; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:bold;">🔄 AUTO-DJ ALEATORIO</span>
+                        <a href="${urlSpExterno}" target="_blank" style="background-color:#1DB954; color:#050a14; padding:6px 14px; border-radius:16px; text-decoration:none; font-weight:bold; font-size:12px;">🟢 Abrir en Spotify</a>
+                    </div>
+                </div>`;
+
+            const bloqueRespaldoLicenciado = `
+            <div id="licensed_fallback_box" style="display:none; margin-top:12px; background:#060d1a; border:1px solid #1DB954; border-radius:12px; padding:12px;">
+                <div style="color:#00ffa3; font-size:12px; font-weight:bold; margin-bottom:8px;">
+                    🛡️ Transmisión Oficial Licenciada (Respaldo automático ante restricción de sello en YouTube)
+                </div>
+                <div id="sp_fallback_slot" data-uri="spotify:track:${trackId}" style="min-height:152px; border-radius:10px; overflow:hidden;"></div>
+            </div>`;
+
+            const bloqueLyrics = `
+            <details style="margin-top:14px; background:#050a14; border:1px solid rgba(0,240,255,0.25); border-radius:10px; padding:10px 14px;">
+                <summary style="cursor:pointer; color:#00f0ff; font-weight:bold; font-size:13px;">📜 Ver Letra / Lyrics Oficial</summary>
+                <div id="lyrics_content" style="margin-top:10px; max-height:220px; overflow-y:auto; color:#e0f7fa; font-size:13px; line-height:1.6; padding-right:8px;">
+                    <i>Buscando letra oficial...</i>
+                </div>
+            </details>`;
+
+            let cuerpo = "";
+            if (modoActual === "🎧 Audio Original") {
+                let vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
+                if (!vidAudio) {
+                    vidAudio = (pista.youtube_video_ids || []).filter(Boolean).join(",");
+                }
+                if (!vidAudio) {
+                    cuerpo = iframeSpDirecto;
+                } else {
+                    cuerpo = `
+                    <div style="position:fixed; left:-9999px; top:0; width:200px; height:200px; opacity:0.01; pointer-events:none;">
+                        <div id="yt_media_slot" data-vid="${vidAudio}" data-mode="audio"></div>
+                    </div>
+                    <div id="vec_audio_console" style="margin-top:14px; background:linear-gradient(145deg,#0c192e,#060d1a); border:1px solid #00f0ff; border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:16px; box-shadow:inset 0 1px 2px rgba(0,240,255,0.25);">
+                        <button id="vec_btn_toggle" type="button" style="width:46px; height:46px; border-radius:50%; border:none; background:linear-gradient(135deg,#00f0ff,#00ffa3); cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 0 14px rgba(0,240,255,0.5);">
+                            <svg id="vec_play" width="20" height="20" viewBox="0 0 24 24" fill="#050a14" style="display:none;"><polygon points="6,4 20,12 6,20"/></svg>
+                            <svg id="vec_pause" width="20" height="20" viewBox="0 0 24 24" fill="#050a14"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                        </button>
+                        <div style="flex:1;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                <span style="color:#00ffa3; font-size:12px; font-weight:bold; display:flex; align-items:center; gap:6px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ffa3"><rect class="eq-bar" x="2" y="10" width="3" height="10" rx="1"/><rect class="eq-bar" x="7" y="5" width="3" height="15" rx="1"/><rect class="eq-bar" x="12" y="8" width="3" height="12" rx="1"/><rect class="eq-bar" x="17" y="3" width="3" height="17" rx="1"/></svg>
+                                    AUDIO DE ESTUDIO • DERECHOS CONTENT ID ACTIVOS
+                                </span>
+                                <span id="vec_time" style="color:#80deea; font-size:12px; font-family:monospace;">00:00 / 00:00</span>
+                            </div>
+                            <div id="vec_track" style="width:100%; height:8px; background:#10233f; border-radius:6px; cursor:pointer; overflow:hidden; border:1px solid rgba(0,240,255,0.25);">
+                                <div id="vec_bar_fill" style="width:0%; height:100%; background:linear-gradient(90deg,#00f0ff,#00ffa3); transition:width 0.2s;"></div>
+                            </div>
+                        </div>
+                    </div>` + bloqueRespaldoLicenciado;
+                }
+            } else if (modoActual === "🟢 Spotify Oficial") {
+                cuerpo = `
+                <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
+                <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
+            } else {
+                const todosVideo = [...new Set([
+                    ...(pista.youtube_video_ids || []),
+                    ...(pista.youtube_audio_ids || [])
+                ].filter(Boolean))];
+                const vidOficial = todosVideo.join(",");
+                if (!vidOficial) {
+                    cuerpo = iframeSpDirecto;
+                } else {
+                    cuerpo = `<div id="yt_video_wrapper" style="margin-top:12px; border-radius:10px; overflow:hidden;"><div id="yt_media_slot" data-vid="${vidOficial}" data-mode="video"></div></div>` + bloqueRespaldoLicenciado;
+                }
+            }
+
+
+
+            visor.innerHTML = header + cuerpo + bloqueLyrics + "</div>";
+
+            const letra = await obtenerLetraCancion(artista, cancion);
+            const lyrBox = document.getElementById("lyrics_content");
+            if (lyrBox) lyrBox.innerHTML = letra;
+        }
+
+
+
+
+
+
+
+        function filtrarCanciones(seleccionarAleatoria = false) {
+            const rango = document.getElementById("rango_dd").value;
+            const artistaSel = document.getElementById("artista_dd").value;
+            const txt = document.getElementById("busqueda_tb").value.trim().toLowerCase();
+
+            pistasFiltradas = todasLasPistas.filter(p => {
+                if (artistaSel && artistaSel !== "TODOS" && !p.artista.toLowerCase().includes(artistaSel.toLowerCase())) return false;
+                if (rango && rango !== "TODOS" && p.rango_tier !== rango) return false;
+                if (txt && !p.titulo.toLowerCase().includes(txt) && !p.artista.toLowerCase().includes(txt)) return false;
+                return true;
+            });
+
+            const dd = document.getElementById("cancion_dd");
+            dd.innerHTML = "";
+            pistasFiltradas.forEach((p, idx) => {
+                const opt = document.createElement("option");
+                opt.value = idx;
+                opt.textContent = `[${p.rango_tier}] ${p.titulo} — ${p.artista}`;
+                dd.appendChild(opt);
+            });
+
+            if (pistasFiltradas.length > 0) {
+                dd.value = seleccionarAleatoria ? Math.floor(Math.random() * pistasFiltradas.length) : 0;
+            }
+            construirReproductor();
+        }
+
+        function actualizarTierPorArtista(artistaSel) {
+            const rangoDd = document.getElementById("rango_dd");
+            if (!artistaSel || artistaSel === "TODOS") {
+                rangoDd.value = "S+";
+                return;
+            }
+            const sub = todasLasPistas.filter(p => p.artista.toLowerCase().includes(artistaSel.toLowerCase()));
+            const tiers = [...new Set(sub.map(p => p.rango_tier))];
+            rangoDd.value = tiers.length === 1 ? tiers[0] : "TODOS";
+        }
+
+        if (!window.SpotifyIframeLoaded) {
+            window.SpotifyIframeLoaded = true;
+            const s = document.createElement("script");
+            s.src = "https:" + slash + slash + "open" + dot + "spotify" + dot + "com" + slash + "embed" + slash + "iframe-api" + slash + "v1";
+            s.async = true;
+            document.body.appendChild(s);
+        }
+        window.onSpotifyIframeApiReady = function(IFrameAPI) { window.SpotifyAPI = IFrameAPI; };
+
+        if (!window.YT) {
+            const y = document.createElement("script");
+            y.src = "https:" + slash + slash + "www" + dot + "youtube" + dot + "com" + slash + "iframe_api";
+            document.head.appendChild(y);
+        }
+
+        function fmt(s) {
+            s = Math.max(0, Math.floor(s || 0));
+            const m = Math.floor(s / 60), r = s % 60;
+            return (m < 10 ? "0" + m : m) + ":" + (r < 10 ? "0" + r : r);
+        }
+
+
+
+
+
+
+
+
+
+        let currentUri = null, yaSaltoSp = false, spCtrl = null, isCreatingSp = false;
+        let currentYtKey = null, ytPlayer = null, listaVids = [], idxVid = 0, timerArranque = null;
+
+        function detenerTodoAudio() {
+            if (timerArranque) clearTimeout(timerArranque);
+            isCreatingSp = false;
+            if (ytPlayer) {
+                try { ytPlayer.stopVideo(); } catch (e) {}
+                try { ytPlayer.destroy(); } catch (e) {}
+                ytPlayer = null;
+            }
+            if (spCtrl) {
+                try { spCtrl.pause(); } catch (e) {}
+                try { spCtrl.destroy(); } catch (e) {}
+                spCtrl = null;
+            }
+            // Limpia cualquier iframe previo de Spotify o YouTube que haya quedado sonando
+            const visor = document.getElementById("visor_html");
+            if (visor) {
+                visor.querySelectorAll("iframe").forEach(ifr => {
+                    try { ifr.src = "about:blank"; ifr.remove(); } catch (e) {}
+                });
+            }
+            currentUri = null;
+            currentYtKey = null;
+        }
+
+
+
+        function activarRespaldoLicenciado() {
+            if (timerArranque) clearTimeout(timerArranque);
+            // Apaga y destruye YouTube por completo para que NUNCA suene tapado detrás de Spotify
+            if (ytPlayer) {
+                try { ytPlayer.mute(); } catch (e) {}
+                try { ytPlayer.stopVideo(); } catch (e) {}
+                try { ytPlayer.destroy(); } catch (e) {}
+                ytPlayer = null;
+            }
+            const fallbackBox = document.getElementById("licensed_fallback_box");
+            const fallbackSlot = document.getElementById("sp_fallback_slot");
+            const audioConsole = document.getElementById("vec_audio_console");
+            const ytWrap = document.getElementById("yt_video_wrapper");
+
+            if (audioConsole) audioConsole.style.display = "none";
+            if (ytWrap) ytWrap.style.display = "none";
+
+            if (fallbackBox && fallbackSlot && !isCreatingSp) {
+                isCreatingSp = true;
+                fallbackBox.style.display = "block";
+                const uri = fallbackSlot.getAttribute("data-uri");
+                const trackId = uri ? uri.split(":").pop() : "";
+                if (window.SpotifyAPI && uri) {
+                    fallbackSlot.innerHTML = '<div id="sp_fb_target"></div>';
+                    window.SpotifyAPI.createController(
+                        document.getElementById("sp_fb_target"),
+                        { uri: uri, width: "100%", height: "152", theme: "0" },
+                        function(ctrl) {
+                            spCtrl = ctrl;
+                            isCreatingSp = false;
+                            try { ctrl.play(); } catch (e) {}
+                            ctrl.addListener("playback_update", function(e) {
+                                if (e && e.data && e.data.duration > 0 && e.data.position >= (e.data.duration - 1200) && !yaSaltoSp) {
+                                    yaSaltoSp = true;
+                                    const btn = document.getElementById("btn_aleatoria_3d");
+                                    if (btn) btn.click();
+                                }
+                            });
+                        }
+                    );
+                } else if (trackId) {
+                    isCreatingSp = false;
+                    const embUrl = "https:" + slash + slash + "open" + dot + "spotify" + dot + "com" + slash + "embed" + slash + "track" + slash + trackId + "?utm_source=generator&theme=0";
+                    fallbackSlot.innerHTML = `<iframe src="${embUrl}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+                }
+            }
+        }
+
+
+
+
+
+
+
+
+        function probarSiguienteVideo() {
+            if (timerArranque) clearTimeout(timerArranque);
+            idxVid++;
+            if (idxVid < listaVids.length && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+                try {
+                    ytPlayer.loadVideoById(listaVids[idxVid]);
+                    ytPlayer.playVideo();
+                    timerArranque = setTimeout(function() {
+                        try {
+                            const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
+                            if (st === -1) probarSiguienteVideo();
+                        } catch (err) { activarRespaldoLicenciado(); }
+                    }, 12000);
+                } catch (err) {
+                    activarRespaldoLicenciado();
+                }
+            } else {
+                activarRespaldoLicenciado();
+            }
+        }
+
+
+
+
+
+        setInterval(function() {
+         const spSlot = document.getElementById("sp_embed_slot");
+         if (spSlot && window.SpotifyAPI && !isCreatingSp) {
+             const uri = spSlot.getAttribute("data-uri");
+             if (uri && uri !== currentUri) {
+                 currentUri = uri;
+                 yaSaltoSp = false;
+                 isCreatingSp = true;
+                 spSlot.innerHTML = '<div id="sp_target"></div>';
+                 window.SpotifyAPI.createController(
+                     document.getElementById("sp_target"),
+                     { uri: uri, width: "100%", height: "152", theme: "0" },
+                     function(ctrl) {
+                         spCtrl = ctrl;
+                         isCreatingSp = false;
+                         try { ctrl.play(); } catch (e) {}
+
+                            ctrl.addListener("playback_update", function(e) {
+                                if (e && e.data && e.data.duration > 0 && e.data.position >= (e.data.duration - 1200) && !yaSaltoSp) {
+                                    yaSaltoSp = true;
+                                    const btn = document.getElementById("btn_aleatoria_3d");
+                                    if (btn) btn.click();
+                                }
+                            });
+                        }
+                    );
+                }
+            }
+
+            const ytSlot = document.getElementById("yt_media_slot");
+            if (ytSlot && window.YT && window.YT.Player) {
+                const rawVid = ytSlot.getAttribute("data-vid");
+                const modeTag = ytSlot.getAttribute("data-mode") || "video";
+                const ytKey = rawVid + "_" + modeTag;
+
+                if (rawVid && ytKey !== currentYtKey) {
+                    currentYtKey = ytKey;
+                    yaSaltoSp = false;
+                    listaVids = rawVid.split(",").map(function(x) { return x.trim(); }).filter(Boolean);
+                    idxVid = 0;
+
+                    const fbBox = document.getElementById("licensed_fallback_box");
+                    const acBox = document.getElementById("vec_audio_console");
+                    const ywBox = document.getElementById("yt_video_wrapper");
+                    if (fbBox) fbBox.style.display = "none";
+                    if (acBox) acBox.style.display = "flex";
+                    if (ywBox) ywBox.style.display = "block";
+
+                    if (timerArranque) clearTimeout(timerArranque);
+                    if (ytPlayer && typeof ytPlayer.destroy === "function") {
+                        try { ytPlayer.destroy(); } catch (e) {}
+                        ytPlayer = null;
+                    }
+
+                    ytPlayer = new YT.Player("yt_media_slot", {
+                        height: modeTag === "audio" ? "200" : "390",
+                        width: modeTag === "audio" ? "200" : "100%",
+                        videoId: listaVids[0],
+                        playerVars: {
+                            "autoplay": 1,
+                            "controls": 1,
+                            "rel": 0,
+                            "fs": 1,
+                            "playsinline": 1
+                        },
                         events: {
                             "onReady": function(e) {
                                 try {
@@ -109,6 +799,171 @@
                             }
                         }
 
+
+                    });
+                }
+            }
+
+            if (ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+                try {
+                    const c = ytPlayer.getCurrentTime() || 0, d = ytPlayer.getDuration() || 0;
+                    if (d > 0) {
+                        const bar = document.getElementById("vec_bar_fill");
+                        const timeTxt = document.getElementById("vec_time");
+                        if (bar) bar.style.width = Math.min(100, (c / d) * 100) + "%";
+                        if (timeTxt) timeTxt.textContent = fmt(c) + " / " + fmt(d);
+                    }
+                } catch (e) {}
+            }
+        }, 400);
+
+
+        document.addEventListener("click", function(e) {
+            if (e.target.closest("#vec_btn_toggle") && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+                const st = ytPlayer.getPlayerState();
+                if (st === 1) {
+                    ytPlayer.pauseVideo();
+                } else {
+                    try { ytPlayer.unMute(); ytPlayer.setVolume(100); } catch (err) {}
+                    ytPlayer.playVideo();
+                }
+            }
+            const track = e.target.closest("#vec_track");
+            if (track && ytPlayer && typeof ytPlayer.getDuration === "function") {
+                const rect = track.getBoundingClientRect();
+                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                ytPlayer.seekTo((ytPlayer.getDuration() || 0) * ratio, true);
+            }
+        });
+
+        document.querySelectorAll(".radio-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+                document.querySelectorAll(".radio-btn").forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+                modoActual = this.getAttribute("data-modo");
+                construirReproductor();
+            });
+        });
+
+        document.getElementById("artista_dd").addEventListener("change", function() {
+            actualizarTierPorArtista(this.value);
+            renderizarFichaArtista(this.value);
+            filtrarCanciones(false);
+        });
+
+        document.getElementById("rango_dd").addEventListener("change", () => filtrarCanciones(false));
+        document.getElementById("busqueda_tb").addEventListener("input", () => filtrarCanciones(false));
+        document.getElementById("busqueda_tb").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                const txt = this.value.trim().toLowerCase();
+                if (txt) {
+                    const artDet = artistasUnicos.slice(1).find(a => a.toLowerCase().includes(txt));
+                    if (artDet) {
+                        const artDd = document.getElementById("artista_dd");
+                        artDd.value = artDet;
+                        actualizarTierPorArtista(artDet);
+                        renderizarFichaArtista(artDet);
+                    }
+                }
+                filtrarCanciones(false);
+            }
+        });
+        document.getElementById("cancion_dd").addEventListener("change", construirReproductor);
+        document.getElementById("btn_aleatoria_3d").addEventListener("click", () => filtrarCanciones(true));
+
+        function cargarDatosEnConsola(data) {
+            todasLasPistas = data.pistas || data;
+            const setArtistas = new Set();
+            todasLasPistas.forEach(p => {
+                String(p.artista || "").split(";").forEach(a => {
+                    if (a.trim()) setArtistas.add(a.trim());
+                });
+            });
+            artistasUnicos = ["TODOS", ...Array.from(setArtistas).sort()];
+
+            const artistaDd = document.getElementById("artista_dd");
+            artistaDd.innerHTML = "";
+            artistasUnicos.forEach(a => {
+                const opt = document.createElement("option");
+                opt.value = a;
+                opt.textContent = a;
+                artistaDd.appendChild(opt);
+            });
+
+            renderizarFichaArtista("TODOS");
+            filtrarCanciones(false);
+        }
+
+        async function inicializarConsola() {
+            let data = null;
+            const candidatos = [ARCHIVO_JSON_PRINCIPAL, ...ARCHIVOS_JSON_RESPALDO];
+            for (const archivo of candidatos) {
+                try {
+                    const resp = await fetch("./" + archivo + "?t=" + Date.now(), { cache: "no-store" });
+                    if (resp.ok) {
+                        const json = await resp.json();
+                        if (json && (json.pistas || Array.isArray(json))) {
+                            data = json;
+                            break;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            if (data) {
+                cargarDatosEnConsola(data);
+                return;
+            }
+
+            document.getElementById("visor_html").innerHTML = `
+            <div style="background:#091322; border:1px solid #00f0ff; border-radius:12px; padding:18px; color:#e0f7fa;">
+                <div style="color:#ff8c00; font-weight:bold; margin-bottom:8px;">
+                    ⚠️ No se pudo leer <b>${ARCHIVO_JSON_PRINCIPAL}</b> automáticamente.
+                </div>
+                <div style="font-size:13px; color:#80deea; margin-bottom:12px;">
+                    Selecciona tu archivo <b>.json</b> aquí para iniciar la consola al instante:
+                </div>
+                <input type="file" id="input_json_manual" accept=".json" style="background:#050a14; color:#00ffa3; border:1px solid #00ffa3; padding:8px; border-radius:8px; cursor:pointer;">
+            </div>`;
+
+            document.getElementById("input_json_manual").addEventListener("change", function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    try {
+                        const parsed = JSON.parse(ev.target.result);
+                        cargarDatosEnConsola(parsed);
+                    } catch (err) {
+                        alert("❌ El archivo seleccionado no es un JSON válido.");
+                    }
+                };
+                reader.readAsText(file);
+            });
+        }
+
+        inicializarConsola();
+
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+        }
+        let eventoInstalacion = null;
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            eventoInstalacion = e;
+        });
+        document.getElementById("btn_instalar_app").addEventListener("click", async () => {
+            if (eventoInstalacion) {
+                eventoInstalacion.prompt();
+                await eventoInstalacion.userChoice;
+                eventoInstalacion = null;
+            } else {
+                alert("📲 Para instalar la app:\n• En Chrome/Edge (PC o Android): Toca el menú (⋮) -> 'Instalar aplicación' o 'Agregar a pantalla principal'.\n• En Safari (iPhone): Toca Compartir -> 'Agregar a inicio'.");
+            }
+        });
+    </script>
+</body>
+</html>
 
 
 
