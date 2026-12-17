@@ -420,13 +420,18 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const vidOficial = (pista.youtube_video_ids || []).filter(Boolean).join(",");
+                const todosVideo = [...new Set([
+                    ...(pista.youtube_video_ids || []),
+                    ...(pista.youtube_audio_ids || [])
+                ].filter(Boolean))];
+                const vidOficial = todosVideo.join(",");
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
                     cuerpo = `<div id="yt_video_wrapper" style="margin-top:12px; border-radius:10px; overflow:hidden;"><div id="yt_media_slot" data-vid="${vidOficial}" data-mode="video"></div></div>` + bloqueRespaldoLicenciado;
                 }
             }
+
 
 
             visor.innerHTML = header + cuerpo + bloqueLyrics + "</div>";
@@ -593,11 +598,6 @@
 
 
 
-
-
-
-
-
         function probarSiguienteVideo() {
             if (timerArranque) clearTimeout(timerArranque);
             idxVid++;
@@ -608,7 +608,7 @@
                     timerArranque = setTimeout(function() {
                         try {
                             const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
-                            if (st === -1 || st === 5) probarSiguienteVideo();
+                            if (st === -1) probarSiguienteVideo();
                         } catch (err) { activarRespaldoLicenciado(); }
                     }, 12000);
                 } catch (err) {
@@ -618,6 +618,10 @@
                 activarRespaldoLicenciado();
             }
         }
+
+
+
+
 
         setInterval(function() {
          const spSlot = document.getElementById("sp_embed_slot");
@@ -729,26 +733,30 @@
                                 probarSiguienteVideo();
                             },
                             "onStateChange": function(e) {
-                                if (e.data === 1 || e.data === 2 || e.data === 3) {
+                                if (e.data === 1 || e.data === 2 || e.data === 3 || e.data === 5) {
                                     if (timerArranque) clearTimeout(timerArranque);
                                 }
-                                if (e.data === 1) {
-                                    if (spCtrl) {
-                                        try { spCtrl.pause(); } catch (err) {}
-                                        try { spCtrl.destroy(); } catch (err) {}
-                                        spCtrl = null;
-                                    }
-                                    const fbBox = document.getElementById("licensed_fallback_box");
-                                    if (fbBox) fbBox.style.display = "none";
+                                if (e.data === 5 || e.data === 1) {
+                                    var infoS = ytPlayer.getVideoData ? ytPlayer.getVideoData() : {};
+                                    var titS = (infoS.title || "").toLowerCase();
+                                    var autS = (infoS.author || "").toLowerCase();
+                                    var durS = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+                                    var minS = (modeTag === "video") ? 125 : 90;
 
-                                    const durReal = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
-                                    const minSegundos = (modeTag === "video") ? 125 : 90;
-                                    if (durReal > 0 && durReal < minSegundos) {
+                                    if ((durS > 0 && durS < minS) || titS.includes("#") || titS.includes("hd video") || autS.includes("lovers") || autS.includes("fan")) {
                                         probarSiguienteVideo();
                                         return;
                                     }
-
+                                    if (modeTag === "video" && (titS.includes("official audio") || titS.includes("audio only") || autS.includes("- topic"))) {
+                                        probarSiguienteVideo();
+                                        return;
+                                    }
+                                    if (modeTag === "audio" && (titS.includes("official video") || titS.includes("music video") || titS.includes("video oficial") || titS.includes("videoclip"))) {
+                                        probarSiguienteVideo();
+                                        return;
+                                    }
                                 }
+
 
                                 const ip = document.getElementById("vec_play");
                                 const ipa = document.getElementById("vec_pause");
@@ -931,8 +939,6 @@
     </script>
 </body>
 </html>
-
-
 
 
 
