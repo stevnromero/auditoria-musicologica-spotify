@@ -421,13 +421,17 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const vidOficial = (pista.youtube_video_ids || []).filter(Boolean).join(",");
+                let vidOficial = (pista.youtube_video_ids || []).filter(Boolean).join(",");
+                if (!vidOficial) {
+                    vidOficial = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
+                }
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
                     cuerpo = `<div id="yt_video_wrapper" style="margin-top:12px; border-radius:10px; overflow:hidden;"><div id="yt_media_slot" data-vid="${vidOficial}" data-mode="video"></div></div>` + bloqueRespaldoLicenciado;
                 }
             }
+
 
 
 
