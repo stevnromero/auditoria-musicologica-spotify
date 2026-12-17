@@ -385,7 +385,9 @@
 
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",");
+                const vidAudio = (pista.youtube_audio_ids || []).filter(Boolean).join(",") || todosIds;
+
+
                 if (!vidAudio) {
                     cuerpo = iframeSpDirecto;
                 } else {
@@ -417,13 +419,14 @@
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 <div style="color:#80deea; font-size:11px; margin-top:8px;">💡 <b>Derechos de autor verificados:</b> Inicia sesión en Spotify para reproducción completa.</div>`;
             } else {
-                const vidOficial = (pista.youtube_video_ids || []).filter(Boolean).join(",");
+                const vidOficial = (pista.youtube_video_ids || []).filter(Boolean).join(",") || todosIds;
                 if (!vidOficial) {
                     cuerpo = iframeSpDirecto;
                 } else {
                     cuerpo = `<div id="yt_video_wrapper" style="margin-top:12px; border-radius:10px; overflow:hidden;"><div id="yt_media_slot" data-vid="${vidOficial}" data-mode="video"></div></div>` + bloqueRespaldoLicenciado;
                 }
             }
+
 
             visor.innerHTML = header + cuerpo + bloqueLyrics + "</div>";
 
@@ -504,11 +507,13 @@
 
 
 
-        let currentUri = null, yaSaltoSp = false, spCtrl = null;
+
+        let currentUri = null, yaSaltoSp = false, spCtrl = null, isCreatingSp = false;
         let currentYtKey = null, ytPlayer = null, listaVids = [], idxVid = 0, timerArranque = null;
 
         function detenerTodoAudio() {
             if (timerArranque) clearTimeout(timerArranque);
+            isCreatingSp = false;
             if (ytPlayer) {
                 try { ytPlayer.stopVideo(); } catch (e) {}
                 try { ytPlayer.destroy(); } catch (e) {}
@@ -518,6 +523,13 @@
                 try { spCtrl.pause(); } catch (e) {}
                 try { spCtrl.destroy(); } catch (e) {}
                 spCtrl = null;
+            }
+            // Limpia cualquier iframe previo de Spotify o YouTube que haya quedado sonando
+            const visor = document.getElementById("visor_html");
+            if (visor) {
+                visor.querySelectorAll("iframe").forEach(ifr => {
+                    try { ifr.src = "about:blank"; ifr.remove(); } catch (e) {}
+                });
             }
             currentUri = null;
             currentYtKey = null;
@@ -533,7 +545,8 @@
             if (audioConsole) audioConsole.style.display = "none";
             if (ytWrap) ytWrap.style.display = "none";
 
-            if (fallbackBox && fallbackSlot) {
+            if (fallbackBox && fallbackSlot && !isCreatingSp) {
+                isCreatingSp = true;
                 fallbackBox.style.display = "block";
                 const uri = fallbackSlot.getAttribute("data-uri");
                 const trackId = uri ? uri.split(":").pop() : "";
@@ -544,6 +557,7 @@
                         { uri: uri, width: "100%", height: "152", theme: "0" },
                         function(ctrl) {
                             spCtrl = ctrl;
+                            isCreatingSp = false;
                             try { ctrl.play(); } catch (e) {}
                             ctrl.addListener("playback_update", function(e) {
                                 if (e && e.data && e.data.duration > 0 && e.data.position >= (e.data.duration - 1200) && !yaSaltoSp) {
@@ -555,11 +569,23 @@
                         }
                     );
                 } else if (trackId) {
+                    isCreatingSp = false;
                     const embUrl = "https:" + slash + slash + "open" + dot + "spotify" + dot + "com" + slash + "embed" + slash + "track" + slash + trackId + "?utm_source=generator&theme=0";
                     fallbackSlot.innerHTML = `<iframe src="${embUrl}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
                 }
             }
         }
+
+
+
+
+
+
+
+
+
+
+
 
         function probarSiguienteVideo() {
             if (timerArranque) clearTimeout(timerArranque);
@@ -869,4 +895,3 @@
     </script>
 </body>
 </html>
-
