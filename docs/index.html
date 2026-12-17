@@ -666,26 +666,28 @@ window.PLAYLIST_EMBEBIDA = {"generado_en": "2026-12-17 20:30:25", "total_pistas"
 
 
 
-        function probarSiguienteVideo() {
-            if (timerArranque) clearTimeout(timerArranque);
-            idxVid++;
-            if (idxVid < listaVids.length && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
-                try {
-                    ytPlayer.loadVideoById(listaVids[idxVid]);
-                    ytPlayer.playVideo();
-                    timerArranque = setTimeout(function() {
-                        try {
-                            const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
-                            if (st === -1) probarSiguienteVideo();
-                        } catch (err) { console.warn('Pista sin respaldo adicional en YT'); }
-                    }, 12000);
-                } catch (err) {
-                    console.warn('Pista sin respaldo adicional en YT');
-                }
-            } else {
-                console.warn('Pista sin respaldo adicional en YT');
+    function probarSiguienteVideo() {
+        if (timerArranque) clearTimeout(timerArranque);
+        idxVid++;
+        if (idxVid < listaVids.length && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+            try {
+                ytPlayer.loadVideoById(listaVids[idxVid]);
+                ytPlayer.playVideo();
+                timerArranque = setTimeout(function() {
+                    try {
+                        var st = ytPlayer && typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
+                        if (st === -1) probarSiguienteVideo();
+                    } catch (err) { activarRespaldoLicenciado(); }
+                }, 4000);
+            } catch (err) {
+                activarRespaldoLicenciado();
             }
+        } else {
+            // Si todos los IDs de YouTube fueron cortos o "Video no disponible", pasa a Spotify Oficial
+            activarRespaldoLicenciado();
         }
+    }
+
 
 
 
@@ -842,18 +844,26 @@ window.PLAYLIST_EMBEBIDA = {"generado_en": "2026-12-17 20:30:25", "total_pistas"
                 }
             }
 
-            if (ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
-                try {
-                    const c = ytPlayer.getCurrentTime() || 0, d = ytPlayer.getDuration() || 0;
-                    if (d > 0) {
-                        const bar = document.getElementById("vec_bar_fill");
-                        const timeTxt = document.getElementById("vec_time");
-                        if (bar) bar.style.width = Math.min(100, (c / d) * 100) + "%";
-                        if (timeTxt) timeTxt.textContent = fmt(c) + " / " + fmt(d);
-                    }
-                } catch (e) {}
+        if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+            var c = ytPlayer.getCurrentTime() || 0, d = ytPlayer.getDuration() || 0;
+            var modeTagLive = (document.getElementById('yt_media_slot')?.getAttribute('data-mode')) || 'video';
+            var minSegLive = (modeTagLive === 'video') ? 125 : 90;
+
+            // Si detecta un Short o clip corto (< 90s audio / < 125s video), prueba el siguiente ID o pasa a Spotify
+            if (d > 0 && d < minSegLive) {
+                probarSiguienteVideo();
+                return;
             }
-        }, 400);
+
+            if (d > 0) {
+                var bar = document.getElementById('vec_bar_fill');
+                var timeTxt = document.getElementById('vec_time');
+                if (bar) bar.style.width = Math.min(100, (c / d) * 100) + '%';
+                if (timeTxt) timeTxt.textContent = fmt(c) + ' / ' + fmt(d);
+            }
+        }
+
+
 
 
         document.addEventListener("click", function(e) {
