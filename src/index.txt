@@ -8,6 +8,15 @@
     <meta name="theme-color" content="#050a14">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Auto-DJ TEMPO REAL">
+    <link rel="icon" type="image/png" href="./logo.png">
+    <link rel="apple-touch-icon" href="./logo.png">
+
+
+        document.getElementById("btn_entrar_consola").addEventListener("click", function() {
+            document.getElementById("welcome_overlay").classList.add("oculto");
+        });
+
+
     <style>
         * {
             box-sizing: border-box;
@@ -152,6 +161,13 @@
     </style>
 </head>
 <body>
+
+    <div id="welcome_overlay">
+        <img src="./logo.png" alt="TEMPO REAL — Pure Music Only" class="welcome-logo">
+        <button type="button" id="btn_entrar_consola">🎧 INGRESAR A LA CONSOLA</button>
+    </div>
+
+
     <div class="container">
         <h1>🎛️ CONSOLA MULTIMEDIA OFICIAL AUTO-DJ — CLUB TEMPO REAL</h1>
         <div class="top-actions">
@@ -916,6 +932,57 @@
                 alert("📲 Para instalar la app:\n• En Chrome/Edge (PC o Android): Toca el menú (⋮) -> 'Instalar aplicación' o 'Agregar a pantalla principal'.\n• En Safari (iPhone): Toca Compartir -> 'Agregar a inicio'.");
             }
         });
+
+
+
+        #welcome_overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #091322 0%, #02050a 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #welcome_overlay.oculto {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .welcome-logo {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.25);
+            animation: floatLogo 3s ease-in-out infinite;
+        }
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        #btn_entrar_consola {
+            background: linear-gradient(135deg, #00f0ff, #00ffa3);
+            color: #050a14;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            box-shadow: 0 0 22px rgba(0, 255, 163, 0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        #btn_entrar_consola:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.7);
+        }
+
     </script>
 </body>
 </html>
