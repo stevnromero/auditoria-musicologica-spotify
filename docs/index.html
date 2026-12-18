@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -125,21 +124,6 @@
         .eq-bar:nth-child(3) { animation-delay: 0.4s; }
         .eq-bar:nth-child(4) { animation-delay: 0.1s; }
     </style>
-<script>
-window.PLAYLIST_EMBEBIDA = {"generado_en": "2026-12-18 10:55:14", "total_pistas": 16, "pistas": [{"id": 0, "titulo": "Poker Face", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:1QV6tiMFM6fSOKOGLMHYYg", "youtube_audio_ids": [], "youtube_video_ids": ["bESGLojNYSo"]}, {"id": 1, "titulo": "Paparazzi", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:02XnQdf7sipaKBBHixz3Zp", "youtube_audio_ids": [], "youtube_video_ids": ["XC1DRAxJr_A"]}, {"id": 2, "titulo": "LoveGame", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:0eH2eHURaXUP15D8gQlfjx", "youtube_audio_ids": [], "youtube_video_ids": ["1mB0tP1I-14"]}, {"id": 3, "titulo": "Just Dance", "artista": "Lady Gaga;Colby O'Donis", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:1dzQoRqT5ucxXVaAhTcT0J", "youtube_audio_ids": [], "youtube_video_ids": ["2Abk1jAONjw"]}, {"id": 4, "titulo": "Born This Way", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:30XU4suKzCeoCK9YFzdufg", "youtube_audio_ids": [], "youtube_video_ids": []}, {"id": 5, "titulo": "Government Hooker", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:6LGwEHsFbxt7BgDwGXqFgj", "youtube_audio_ids": ["o8uMXyxvbKA", "EsrBlEpBFLo"], "youtube_video_ids": []}, {"id": 6, "titulo": "Americano", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:1sRByD63uI8ZJAOSPDczXF", "youtube_audio_ids": [], "youtube_video_ids": ["jr9LRxAuCyQ"]}, {"id": 7, "titulo": "Bloody Mary", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:53jnnqFSRGMDB9ADrNriCA", "youtube_audio_ids": [], "youtube_video_ids": []}, {"id": 8, "titulo": "The Edge Of Glory", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:57F80059mWaWFvWG3tBTbO", "youtube_audio_ids": [], "youtube_video_ids": ["QeWBS0JBNzQ"]}, {"id": 9, "titulo": "Bad Romance", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:0SiywuOBRcynK0uKGWdCnn", "youtube_audio_ids": [], "youtube_video_ids": ["qrO4YZeyl0I"]}, {"id": 10, "titulo": "Telephone", "artista": "Lady Gaga;Beyoncé", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:4TCL0qqKyqsMZml0G3M9IM", "youtube_audio_ids": [], "youtube_video_ids": ["2hsUXhlNbMs"]}, {"id": 11, "titulo": "Alejandro", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:1HHeOs6zRdF8Ck58easiAY", "youtube_audio_ids": [], "youtube_video_ids": []}, {"id": 12, "titulo": "Monster", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:2WgyOP8Z1D6GQYumCwH4Dk", "youtube_audio_ids": [], "youtube_video_ids": []}, {"id": 13, "titulo": "Judas", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:4yQmDtjax2Ye9wY8EPAO1x", "youtube_audio_ids": [], "youtube_video_ids": []}, {"id": 14, "titulo": "Applause", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:5ka2ajep9OAvU5Sgduhiex", "youtube_audio_ids": [], "youtube_video_ids": ["pco91kroVgQ", "9ld9cZ7d_2A", "uPmScCiF9KU"]}, {"id": 15, "titulo": "Replay", "artista": "Lady Gaga", "genero": "art pop,pop", "rango_tier": "S", "spotify_uri": "spotify:track:7sKbyYeJnITO1Eh9xd0lKd", "youtube_audio_ids": [], "youtube_video_ids": []}]};
-(function() {
-    const _fetchOrig = window.fetch;
-    window.fetch = function(url, opts) {
-        if (typeof url === 'string' && url.includes('playlist_aprobada')) {
-            return Promise.resolve(new Response(JSON.stringify(window.PLAYLIST_EMBEBIDA), {
-                status: 200,
-                headers: { 'Content-Type': 'application/json' }
-            }));
-        }
-        return _fetchOrig.apply(this, arguments);
-    };
-})();
-</script>
 </head>
 <body>
     <div class="container">
@@ -612,18 +596,15 @@ window.PLAYLIST_EMBEBIDA = {"generado_en": "2026-12-18 10:55:14", "total_pistas"
 
 
 
-    function activarRespaldoLicenciado() {
-        if (timerArranque) clearTimeout(timerArranque);
-        if (ytPlayer) {
-            try { ytPlayer.mute(); } catch (e) {}
-            try { ytPlayer.stopVideo(); } catch (e) {}
-            try { ytPlayer.destroy(); } catch (e) {}
-            ytPlayer = null;
-        }
-        // Cero saltos a Spotify: salta directo a la siguiente canción curada
-        var btn = document.getElementById('btn_aleatoria_3d');
-        if (btn) btn.click();
-    }
+        function activarRespaldoLicenciado() {
+            if (timerArranque) clearTimeout(timerArranque);
+            // Apaga y destruye YouTube por completo para que NUNCA suene tapado detrás de Spotify
+            if (ytPlayer) {
+                try { ytPlayer.mute(); } catch (e) {}
+                try { ytPlayer.stopVideo(); } catch (e) {}
+                try { ytPlayer.destroy(); } catch (e) {}
+                ytPlayer = null;
+            }
             const fallbackBox = document.getElementById("licensed_fallback_box");
             const fallbackSlot = document.getElementById("sp_fallback_slot");
             const audioConsole = document.getElementById("vec_audio_console");
@@ -681,13 +662,13 @@ window.PLAYLIST_EMBEBIDA = {"generado_en": "2026-12-18 10:55:14", "total_pistas"
                         try {
                             const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
                             if (st === -1) probarSiguienteVideo();
-                        } catch (err) { if (typeof siguienteAleatoria === 'function') { siguienteAleatoria(); } }
+                        } catch (err) { activarRespaldoLicenciado(); }
                     }, 12000);
                 } catch (err) {
-                    if (typeof siguienteAleatoria === 'function') { siguienteAleatoria(); }
+                    activarRespaldoLicenciado();
                 }
             } else {
-                if (typeof siguienteAleatoria === 'function') { siguienteAleatoria(); }
+                activarRespaldoLicenciado();
             }
         }
 
@@ -775,7 +756,7 @@ window.PLAYLIST_EMBEBIDA = {"generado_en": "2026-12-18 10:55:14", "total_pistas"
                                         try {
                                             const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
                                             if (st === -1) probarSiguienteVideo();
-                                        } catch (err) { if (typeof siguienteAleatoria === 'function') { siguienteAleatoria(); } }
+                                        } catch (err) { activarRespaldoLicenciado(); }
                                     }, 18000);
                                 }
                             },
@@ -796,7 +777,7 @@ window.PLAYLIST_EMBEBIDA = {"generado_en": "2026-12-18 10:55:14", "total_pistas"
 
                                     // Solo evalúa si ya cargó el video real (título presente, no anuncio comercial)
                                     if (titV.length > 0 && ((durV > 0 && durV < minSegV) || titV.includes("#"))) {
-                                        if (typeof siguienteAleatoria === 'function') { siguienteAleatoria(); }
+                                        activarRespaldoLicenciado();
                                         return;
                                     }
 
