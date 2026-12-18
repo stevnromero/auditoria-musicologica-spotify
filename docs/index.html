@@ -677,13 +677,13 @@ window.PLAYLIST_EMBEBIDA = {"generado_en": "2026-12-18 12:20:45", "total_pistas"
                         try {
                             const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
                             if (st === -1) probarSiguienteVideo();
-                        } catch (err) { activarRespaldoLicenciado(); }
+                        } catch (err) { console.warn('Pista sin respaldo adicional en YT'); }
                     }, 12000);
                 } catch (err) {
-                    activarRespaldoLicenciado();
+                    console.warn('Pista sin respaldo adicional en YT');
                 }
             } else {
-                activarRespaldoLicenciado();
+                console.warn('Pista sin respaldo adicional en YT');
             }
         }
 
@@ -771,7 +771,7 @@ window.PLAYLIST_EMBEBIDA = {"generado_en": "2026-12-18 12:20:45", "total_pistas"
                                         try {
                                             const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
                                             if (st === -1) probarSiguienteVideo();
-                                        } catch (err) { activarRespaldoLicenciado(); }
+                                        } catch (err) { console.warn('Pista sin respaldo adicional en YT'); }
                                     }, 18000);
                                 }
                             },
@@ -792,7 +792,7 @@ window.PLAYLIST_EMBEBIDA = {"generado_en": "2026-12-18 12:20:45", "total_pistas"
 
                                     // Solo evalúa si ya cargó el video real (título presente, no anuncio comercial)
                                     if (titV.length > 0 && ((durV > 0 && durV < minSegV) || titV.includes("#"))) {
-                                        activarRespaldoLicenciado();
+                                        console.warn('Pista sin respaldo adicional en YT');
                                         return;
                                     }
 
