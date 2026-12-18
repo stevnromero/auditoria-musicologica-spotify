@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-18 06:15:31",
+  "generado_en": "2026-12-18 06:32:08",
   "total_pistas": 1220,
   "pistas": [
     {
@@ -23,12 +23,8 @@
       "genero": "house francés,electrónica,electro",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:6bnF93Rx87YqUBLSgjiMU8",
-      "youtube_audio_ids": [
-        "1DpH-icPpl0"
-      ],
-      "youtube_video_ids": [
-        "1DpH-icPpl0"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 2,
@@ -75,14 +71,8 @@
       "genero": "art pop,pop",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:5jZHUZY0vQsH6A5gqFveJf",
-      "youtube_audio_ids": [
-        "mfvVf2xgj1U",
-        "Ll6kYJPLNxg"
-      ],
-      "youtube_video_ids": [
-        "mfvVf2xgj1U",
-        "Ll6kYJPLNxg"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 6,
@@ -157,7 +147,7 @@
         "vX6YA7aHUek"
       ],
       "youtube_video_ids": [
-        "L3mwyQmzuY4"
+        "iL_DI2gBGuk"
       ]
     },
     {
@@ -168,7 +158,8 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:4rYLpaNFzt6pkQnrCvVHUw",
       "youtube_audio_ids": [
-        "15XPfmADHUg"
+        "15XPfmADHUg",
+        "ygMKxBXpv2g"
       ],
       "youtube_video_ids": [
         "asQhHepS-hs"
@@ -377,12 +368,8 @@
       "genero": "aor,rock clásico",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:77NNZQSqzLNqh2A9JhLRkg",
-      "youtube_audio_ids": [
-        "1k8craCGpgs"
-      ],
-      "youtube_video_ids": [
-        "1k8craCGpgs"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 32,
@@ -407,12 +394,8 @@
       "genero": "pop, disco, eurodance",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:0GjEhVFGZW8afUYGChu3Rr",
-      "youtube_audio_ids": [
-        "DqPwypC3gx4"
-      ],
-      "youtube_video_ids": [
-        "DqPwypC3gx4"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 34,
@@ -421,12 +404,8 @@
       "genero": "jangle pop,rock alternativo,rock",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:4jLv3tDBu8ww2R07DvL12s",
-      "youtube_audio_ids": [
-        "dLxpNiF0YKs"
-      ],
-      "youtube_video_ids": [
-        "dLxpNiF0YKs"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 35,
@@ -439,7 +418,7 @@
         "OJkZJo2eMeE"
       ],
       "youtube_video_ids": [
-        "xwtdhWltSIg"
+        "OJkZJo2eMeE"
       ]
     },
     {
@@ -503,14 +482,8 @@
       "genero": "pop",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:0RZyUsKfiC7MtiGKatCtGc",
-      "youtube_audio_ids": [
-        "GO0w6nsXoCQ",
-        "6g6g2mvItp4"
-      ],
-      "youtube_video_ids": [
-        "GO0w6nsXoCQ",
-        "6g6g2mvItp4"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 42,
@@ -645,12 +618,8 @@
       "genero": "punk,pop punk",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:5kr3j5Clb9rjEposoMyLVt",
-      "youtube_audio_ids": [
-        "zQ-qFkCLqLc"
-      ],
-      "youtube_video_ids": [
-        "6Eanic2ZXTI"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 54,
@@ -746,7 +715,7 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:0mt02gJ425Xjm7c3jYkOBn",
       "youtube_audio_ids": [
-        "LCQ_1RyoD5Y"
+        "eP4eqhWc7sI"
       ],
       "youtube_video_ids": [
         "eP4eqhWc7sI"
@@ -787,8 +756,14 @@
       "genero": "banda sonora,score",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:6pWgRkpqVfxnj3WuIcJ7WP",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "JuSsvM8B4Jc",
+        "7GlsxNI4LVI"
+      ],
+      "youtube_video_ids": [
+        "JuSsvM8B4Jc",
+        "7GlsxNI4LVI"
+      ]
     },
     {
       "id": 65,
@@ -807,8 +782,12 @@
       "genero": "banda sonora,score",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:6ZFbXIJkuI1dVNWvzJzown",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "c56t7upa8Bk"
+      ],
+      "youtube_video_ids": [
+        "c56t7upa8Bk"
+      ]
     },
     {
       "id": 67,
@@ -935,12 +914,8 @@
       "genero": "pop, dance-pop, rock",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:17RxTPSIGg0WP92dAiZliC",
-      "youtube_audio_ids": [
-        "8A5QjPUHJVA"
-      ],
-      "youtube_video_ids": [
-        "8A5QjPUHJVA"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 77,
@@ -949,12 +924,8 @@
       "genero": "eurodance,hip house",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:78ePMYOtObETLaxVEVizXl",
-      "youtube_audio_ids": [
-        "V2VKbm2hp0o"
-      ],
-      "youtube_video_ids": [
-        "V2VKbm2hp0o"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 78,
@@ -1059,8 +1030,12 @@
       "genero": "pop, dance-pop, new wave, rock",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:4y1LsJpmMti1PfRQV9AWWe",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "PIb6AZdTr-A"
+      ],
+      "youtube_video_ids": [
+        "PIb6AZdTr-A"
+      ]
     },
     {
       "id": 87,
@@ -1117,12 +1092,8 @@
       "genero": "pop rock, new wave",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:05wIrZSwuaVWhcv5FfqeH0",
-      "youtube_audio_ids": [
-        "iPUmE-tne5U"
-      ],
-      "youtube_video_ids": [
-        "iPUmE-tne5U"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 92,
@@ -1131,8 +1102,12 @@
       "genero": "rock, new wave, reggae rock",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:1JSTJqkT5qHq8MDJnJbRE1",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "NblW4Q7fMrE"
+      ],
+      "youtube_video_ids": [
+        "NblW4Q7fMrE"
+      ]
     },
     {
       "id": 93,
@@ -1156,7 +1131,8 @@
         "bX9RMdcFQAw"
       ],
       "youtube_video_ids": [
-        "Niz7CsdU7SY"
+        "Niz7CsdU7SY",
+        "bX9RMdcFQAw"
       ]
     },
     {
@@ -1166,12 +1142,8 @@
       "genero": "glam metal,rock",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:0rmGAIH9LNJewFw7nKzZnc",
-      "youtube_audio_ids": [
-        "JEVrOdxLYhU"
-      ],
-      "youtube_video_ids": [
-        "JEVrOdxLYhU"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 96,
@@ -1276,12 +1248,8 @@
       "genero": "vallenato",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:01xio0goHfItC0VWrTLB83",
-      "youtube_audio_ids": [
-        "qBObZf5uKMk"
-      ],
-      "youtube_video_ids": [
-        "qBObZf5uKMk"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 105,
@@ -1305,10 +1273,10 @@
       "rango_tier": "A",
       "spotify_uri": "spotify:track:3zbrd7Tx6O1Q56rXtMAmqp",
       "youtube_audio_ids": [
-        "HSJPdcbGuX0"
+        "mr4d7l7pBdk"
       ],
       "youtube_video_ids": [
-        "HSJPdcbGuX0"
+        "mr4d7l7pBdk"
       ]
     },
     {
@@ -1318,8 +1286,12 @@
       "genero": "vallenato",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:0OEmCXtYoiZrlzYcjlTm7Z",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "Gx26ZwFj_aI"
+      ],
+      "youtube_video_ids": [
+        "Gx26ZwFj_aI"
+      ]
     },
     {
       "id": 108,
@@ -1528,12 +1500,8 @@
       "genero": "hip hop,West Coast hip hop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:77UjLW8j5UAGAGVGhR5oUK",
-      "youtube_audio_ids": [
-        "XR7Ev14vUh8"
-      ],
-      "youtube_video_ids": [
-        "XR7Ev14vUh8"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 127,
@@ -1664,12 +1632,8 @@
       "genero": "pop, dance-pop, electro pop",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:3pYDZTJM2tVBUhIRifWVzI",
-      "youtube_audio_ids": [
-        "RBWvGcpOtYQ"
-      ],
-      "youtube_video_ids": [
-        "RBWvGcpOtYQ"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 139,
@@ -1736,8 +1700,7 @@
       "spotify_uri": "spotify:track:0L7zm6afBEtrNKo6C6Gj08",
       "youtube_audio_ids": [
         "nM__lPTWThU",
-        "kO_EdmtR5Ck",
-        "4s1gBIVOTtk"
+        "kO_EdmtR5Ck"
       ],
       "youtube_video_ids": [
         "nM__lPTWThU"
@@ -1750,12 +1713,8 @@
       "genero": "metal,thrash metal,rock,rock pesado,heavy metal",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:2MuWTIM3b0YEAskbeeFE1i",
-      "youtube_audio_ids": [
-        "ShRdwJ_vhLs"
-      ],
-      "youtube_video_ids": [
-        "ShRdwJ_vhLs"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 145,
@@ -1840,7 +1799,7 @@
         "BOTIIw76qiE"
       ],
       "youtube_video_ids": [
-        "BOTIIw76qiE"
+        "fWvKvOViM3g"
       ]
     },
     {
@@ -1851,12 +1810,10 @@
       "rango_tier": "A",
       "spotify_uri": "spotify:track:3dPQuX8Gs42Y7b454ybpMR",
       "youtube_audio_ids": [
-        "_u8PqRsy0B8",
-        "0J2QdDbelmY"
+        "_u8PqRsy0B8"
       ],
       "youtube_video_ids": [
-        "_u8PqRsy0B8",
-        "0J2QdDbelmY"
+        "_u8PqRsy0B8"
       ]
     },
     {
@@ -1898,7 +1855,6 @@
         "1y7NGqfZteg"
       ],
       "youtube_video_ids": [
-        "1y7NGqfZteg",
         "DXizWrXcw1g"
       ]
     },
@@ -1919,12 +1875,8 @@
       "genero": "EDM",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:4lhqb6JvbHId48OUJGwymk",
-      "youtube_audio_ids": [
-        "u5629SQRYj4"
-      ],
-      "youtube_video_ids": [
-        "u5629SQRYj4"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 158,
@@ -1934,12 +1886,10 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:2P4OICZRVAQcYAV2JReRfj",
       "youtube_audio_ids": [
-        "3iCtDFTSmTg",
-        "1u2IBjSCStU"
+        "3iCtDFTSmTg"
       ],
       "youtube_video_ids": [
-        "3iCtDFTSmTg",
-        "1u2IBjSCStU"
+        "3iCtDFTSmTg"
       ]
     },
     {
@@ -2054,6 +2004,7 @@
         "-9l5t3MWss8"
       ],
       "youtube_video_ids": [
+        "KC7Vq-0L0BU",
         "-9l5t3MWss8"
       ]
     },
@@ -2064,12 +2015,8 @@
       "genero": "pop latino,pop colombiano,rock en español",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:129lYDVKnWtlJc2PZJviuA",
-      "youtube_audio_ids": [
-        "kMIaYXxLnUA"
-      ],
-      "youtube_video_ids": [
-        "kMIaYXxLnUA"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 169,
@@ -2119,7 +2066,7 @@
       "rango_tier": "A",
       "spotify_uri": "spotify:track:7CpbhqKUedOIrcvc94p60Y",
       "youtube_audio_ids": [
-        "BP4vD81Mi38"
+        "04F4xlWSFh0"
       ],
       "youtube_video_ids": [
         "04F4xlWSFh0"
@@ -2214,7 +2161,7 @@
         "koJlIGDImiU"
       ],
       "youtube_video_ids": [
-        "orQiqV0iFmw"
+        "koJlIGDImiU"
       ]
     },
     {
@@ -2296,7 +2243,7 @@
         "vUplIirnaqI"
       ],
       "youtube_video_ids": [
-        "JME8I9Y1J7E"
+        "vUplIirnaqI"
       ]
     },
     {
@@ -2330,12 +2277,8 @@
       "genero": "rock en español,rock latino",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:3M1H1CWjrSq7nxABHc8EXv",
-      "youtube_audio_ids": [
-        "sl4GO6pgRas"
-      ],
-      "youtube_video_ids": [
-        "sl4GO6pgRas"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 191,
@@ -2436,8 +2379,12 @@
       "genero": "mariachi,ranchera,pop latino,bolero",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:6L4fL5BzvvkDLTHs67Uqo6",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "ZTPVeup5UFk"
+      ],
+      "youtube_video_ids": [
+        "ZTPVeup5UFk"
+      ]
     },
     {
       "id": 200,
@@ -2446,12 +2393,8 @@
       "genero": "metal",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:5d8Wq39QLT6OQWsY9paz5n",
-      "youtube_audio_ids": [
-        "qG6_d9tpR84"
-      ],
-      "youtube_video_ids": [
-        "qG6_d9tpR84"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 201,
@@ -2460,8 +2403,12 @@
       "genero": "mariachi,ranchera,pop latino,bolero",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:4tfawx7oL39IUS0GyOlmcP",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "MXlwuZ_nEk0"
+      ],
+      "youtube_video_ids": [
+        "MXlwuZ_nEk0"
+      ]
     },
     {
       "id": 202,
@@ -2474,7 +2421,7 @@
         "PSuLP1wUFmM"
       ],
       "youtube_video_ids": [
-        "PSuLP1wUFmM"
+        "ky4CdN0x58A"
       ]
     },
     {
@@ -2488,7 +2435,7 @@
         "PXDlU0YDQ6U"
       ],
       "youtube_video_ids": [
-        "G6Kspj3OO0s"
+        "PXDlU0YDQ6U"
       ]
     },
     {
@@ -2512,8 +2459,12 @@
       "genero": "pop",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:5N3hjp1WNayUPZrA8kJmJP",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "cF1Na4AIecM"
+      ],
+      "youtube_video_ids": [
+        "cF1Na4AIecM"
+      ]
     },
     {
       "id": 206,
@@ -2522,8 +2473,12 @@
       "genero": "pop",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:42UBPzRMh5yyz0EDPr6fr1",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "aSugSGCC12I"
+      ],
+      "youtube_video_ids": [
+        "aSugSGCC12I"
+      ]
     },
     {
       "id": 207,
@@ -2608,12 +2563,8 @@
       "genero": "pop",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:6KU8g98m1tcrUXRNjPQeOI",
-      "youtube_audio_ids": [
-        "cUlwCmE2UZM"
-      ],
-      "youtube_video_ids": [
-        "cUlwCmE2UZM"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 214,
@@ -2646,8 +2597,14 @@
       "genero": "pop, indie pop, rock, baroque pop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:7atOpwxr1aIeRlyGEPNn0C",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "k9JZXiQifHQ",
+        "Zl5xZ_LLA1c"
+      ],
+      "youtube_video_ids": [
+        "k9JZXiQifHQ",
+        "Zl5xZ_LLA1c"
+      ]
     },
     {
       "id": 217,
@@ -2768,8 +2725,12 @@
       "genero": "metal alternativo",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:663Karu2rvKLdnY0eo1n3M",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "2v0xrVU0tFk"
+      ],
+      "youtube_video_ids": [
+        "2v0xrVU0tFk"
+      ]
     },
     {
       "id": 228,
@@ -2812,8 +2773,12 @@
       "genero": "rock, pop rock, alternative rock",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:4wZmqtO8lD36q0yzQ1Mugo",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "J9gKyRmic20"
+      ],
+      "youtube_video_ids": [
+        "J9gKyRmic20"
+      ]
     },
     {
       "id": 232,
@@ -2940,12 +2905,8 @@
       "genero": "alternative rock, rock, indie pop",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:3k8qSv5e8ALW6tA9cpY9mm",
-      "youtube_audio_ids": [
-        "ul_FeUyV7HM"
-      ],
-      "youtube_video_ids": [
-        "ul_FeUyV7HM"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 242,
@@ -2988,8 +2949,14 @@
       "genero": "EDM",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:0ct6r3EGTcMLPtrXHDvVjc",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "UtF6Jej8yb4",
+        "OW2D7sDHr04"
+      ],
+      "youtube_video_ids": [
+        "UtF6Jej8yb4",
+        "OW2D7sDHr04"
+      ]
     },
     {
       "id": 246,
@@ -3043,10 +3010,12 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:4Ouhoi2lAhrLJKFzUqEzwl",
       "youtube_audio_ids": [
-        "eGR1iDuKabU"
+        "eGR1iDuKabU",
+        "Bag1gUxuU0g"
       ],
       "youtube_video_ids": [
-        "eGR1iDuKabU"
+        "eGR1iDuKabU",
+        "Bag1gUxuU0g"
       ]
     },
     {
@@ -3166,12 +3135,8 @@
       "genero": "metal alternativo",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:3tzjY4CqAxrUB9ZtxGlUJm",
-      "youtube_audio_ids": [
-        "jhC1pI76Rqo"
-      ],
-      "youtube_video_ids": [
-        "jhC1pI76Rqo"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 261,
@@ -3191,10 +3156,10 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:1VNWaY3uNfoeWqb5U8x2QX",
       "youtube_audio_ids": [
-        "tCaKff6OGSg"
+        "DnGdoEa1tPg"
       ],
       "youtube_video_ids": [
-        "tCaKff6OGSg"
+        "DnGdoEa1tPg"
       ]
     },
     {
@@ -3242,8 +3207,12 @@
       "genero": "salsa,merengue,son cubano,bolero",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:336Xdyzllb9WbJIC8XF90t",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "LrVjKqXjjpM"
+      ],
+      "youtube_video_ids": [
+        "LrVjKqXjjpM"
+      ]
     },
     {
       "id": 267,
@@ -3267,8 +3236,7 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:365qHjGtMkyrYznMEvqwTE",
       "youtube_audio_ids": [
-        "ZXpbfpuPnxQ",
-        "12p5H2dlZ_c"
+        "ZXpbfpuPnxQ"
       ],
       "youtube_video_ids": [
         "tqKJ3pwIok4"
@@ -3366,10 +3334,12 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:3scW7pt0vlhkCCgCNv5YR9",
       "youtube_audio_ids": [
-        "gtckSqaXCk8"
+        "gtckSqaXCk8",
+        "w74JzRt7xUI"
       ],
       "youtube_video_ids": [
-        "gtckSqaXCk8"
+        "gtckSqaXCk8",
+        "w74JzRt7xUI"
       ]
     },
     {
@@ -3543,12 +3513,8 @@
       "genero": "salsa,merengue",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:3LxcxP23val8en6VNc4xgz",
-      "youtube_audio_ids": [
-        "Dqt8x19rlGU"
-      ],
-      "youtube_video_ids": [
-        "Dqt8x19rlGU"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 295,
@@ -3686,7 +3652,7 @@
       "rango_tier": "B",
       "spotify_uri": "spotify:track:21jGcNKet2qwijlDFuPiPb",
       "youtube_audio_ids": [
-        "wXhTHyIgQ_U"
+        "PxOFlyritdI"
       ],
       "youtube_video_ids": [
         "wXhTHyIgQ_U"
@@ -3863,12 +3829,8 @@
       "genero": "salsa,merengue",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:6GsxCYC9UaL0J8b8MVrRqX",
-      "youtube_audio_ids": [
-        "7KxkMLAZlzw"
-      ],
-      "youtube_video_ids": [
-        "7KxkMLAZlzw"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 325,
@@ -3877,8 +3839,12 @@
       "genero": "salsa,merengue,música tropical",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:2CoJyyRafWmjttvLcUH70Z",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "EhM6qKx-ECI"
+      ],
+      "youtube_video_ids": [
+        "EhM6qKx-ECI"
+      ]
     },
     {
       "id": 326,
@@ -4383,12 +4349,8 @@
       "genero": "música tropical,cumbia,chicha,electrocumbia,merengue",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:2iOXvCGxOqsTw5YQbn5gTY",
-      "youtube_audio_ids": [
-        "F64dprITENk"
-      ],
-      "youtube_video_ids": [
-        "F64dprITENk"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 373,
@@ -4516,8 +4478,7 @@
         "2LdMMk8V3V8"
       ],
       "youtube_video_ids": [
-        "NmJHH026X0c",
-        "2LdMMk8V3V8"
+        "NmJHH026X0c"
       ]
     },
     {
@@ -4561,8 +4522,12 @@
       "genero": "música tropical,cumbia,cumbia sonidera",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:262lt4F9zGANVTEVCjqahf",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "BCO_3-eW5fs"
+      ],
+      "youtube_video_ids": [
+        "BCO_3-eW5fs"
+      ]
     },
     {
       "id": 387,
@@ -4581,8 +4546,12 @@
       "genero": "salsa,merengue,música tropical",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:5N8HRh3pKXakJrdxQKMi1j",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "FN5oLBXiNvM"
+      ],
+      "youtube_video_ids": [
+        "FN5oLBXiNvM"
+      ]
     },
     {
       "id": 389,
@@ -4591,8 +4560,12 @@
       "genero": "salsa,merengue,música tropical",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:3MWG3PlPfv4XBDtdioywkE",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "8R7hdWtKrnk"
+      ],
+      "youtube_video_ids": [
+        "8R7hdWtKrnk"
+      ]
     },
     {
       "id": 390,
@@ -4657,8 +4630,12 @@
       "genero": "salsa,música tropical,merengue",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:1omVicbAzUfEbWrkwgk9NC",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "Fc5GsQ7m6xE"
+      ],
+      "youtube_video_ids": [
+        "Fc5GsQ7m6xE"
+      ]
     },
     {
       "id": 395,
@@ -4835,12 +4812,8 @@
       "genero": "salsa",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:2YtWJzOcIHGC7uNbANUtPE",
-      "youtube_audio_ids": [
-        "vdzKp-7XH6g"
-      ],
-      "youtube_video_ids": [
-        "vdzKp-7XH6g"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 410,
@@ -5201,8 +5174,12 @@
       "genero": "pop",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:5hfpYZ8eQ5BXTAuKPKMKT4",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "Bke7L0E8hu4"
+      ],
+      "youtube_video_ids": [
+        "Bke7L0E8hu4"
+      ]
     },
     {
       "id": 441,
@@ -5226,10 +5203,12 @@
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:2yss0n7KmvmSr4EHvjfFpn",
       "youtube_audio_ids": [
-        "EcgznLf1iXQ"
+        "EcgznLf1iXQ",
+        "zh8dTyc-FCs"
       ],
       "youtube_video_ids": [
-        "EcgznLf1iXQ"
+        "EcgznLf1iXQ",
+        "zh8dTyc-FCs"
       ]
     },
     {
@@ -5283,8 +5262,7 @@
         "d2xp4CtZWKg"
       ],
       "youtube_video_ids": [
-        "Rx0mYN32Kps",
-        "d2xp4CtZWKg"
+        "Rx0mYN32Kps"
       ]
     },
     {
@@ -5295,12 +5273,10 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:6poribUG9PSY1eudyCjJTS",
       "youtube_audio_ids": [
-        "NhgTOlpoJ70",
-        "i4HkGHU085w"
+        "snsTmi9N9Gs"
       ],
       "youtube_video_ids": [
-        "NhgTOlpoJ70",
-        "i4HkGHU085w"
+        "snsTmi9N9Gs"
       ]
     },
     {
@@ -5403,11 +5379,12 @@
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:5yxIenY5kSLlgTr3XGYw9p",
       "youtube_audio_ids": [
-        "Ugf-zyK9TyU"
+        "aCjxP58Ydik",
+        "OvzJZTkWYoY"
       ],
       "youtube_video_ids": [
-        "D2hUTo_U73s",
-        "5X-Mrc2l1d0"
+        "aCjxP58Ydik",
+        "OvzJZTkWYoY"
       ]
     },
     {
@@ -5427,12 +5404,8 @@
       "genero": "hip hop, pop, dance-pop",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:4hfIVhq0F0zFUcrbecsYmo",
-      "youtube_audio_ids": [
-        "mRaQAdynxto"
-      ],
-      "youtube_video_ids": [
-        "mRaQAdynxto"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 460,
@@ -5479,12 +5452,8 @@
       "genero": "vallenato",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:36pm9bV6AOmkDanRAJs15Q",
-      "youtube_audio_ids": [
-        "NOprE5Z3zZg"
-      ],
-      "youtube_video_ids": [
-        "NOprE5Z3zZg"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 464,
@@ -5503,12 +5472,8 @@
       "genero": "electronic, dance, edm",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:7F2HkBsshPlY2jDFbHpUvQ",
-      "youtube_audio_ids": [
-        "4YHyvoUsLM8"
-      ],
-      "youtube_video_ids": [
-        "4YHyvoUsLM8"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 466,
@@ -5556,11 +5521,9 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:4AJflRLCvU0qtZQnVUq5l1",
       "youtube_audio_ids": [
-        "8wxhVAypQ_w",
         "GsVcUzP_O_8"
       ],
       "youtube_video_ids": [
-        "8wxhVAypQ_w",
         "GsVcUzP_O_8"
       ]
     },
@@ -5660,10 +5623,10 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:2II03llydk4YnkBBvoYB3B",
       "youtube_audio_ids": [
-        "Y5ngwW_k4Ao"
+        "XS088Opj9o0"
       ],
       "youtube_video_ids": [
-        "Y5ngwW_k4Ao"
+        "XS088Opj9o0"
       ]
     },
     {
@@ -5683,12 +5646,8 @@
       "genero": "rock,rock pesado,rock clásico,rock and roll",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:0sfdiwck2xr4PteGOdyOfz",
-      "youtube_audio_ids": [
-        "xNhn1KOqq8g"
-      ],
-      "youtube_video_ids": [
-        "xNhn1KOqq8g"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 480,
@@ -5697,8 +5656,12 @@
       "genero": "pop, pop rock, adult contemporary",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:013AWvizllIUEC2FOBzOnh",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "WQnAxOQxQIU"
+      ],
+      "youtube_video_ids": [
+        "WQnAxOQxQIU"
+      ]
     },
     {
       "id": 481,
@@ -5750,10 +5713,10 @@
       "rango_tier": "A",
       "spotify_uri": "spotify:track:4xkOaSrkexMciUUogZKVTS",
       "youtube_audio_ids": [
-        "CTSGy9CiZT0"
+        "mc1wltzJjGs"
       ],
       "youtube_video_ids": [
-        "CTSGy9CiZT0"
+        "mc1wltzJjGs"
       ]
     },
     {
@@ -5777,8 +5740,12 @@
       "genero": "nu metal,rap metal,metal alternativo,rock",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:5egqKwgK5r5rvGD1LrtR7J",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "jZSPAp8kCl4"
+      ],
+      "youtube_video_ids": [
+        "jZSPAp8kCl4"
+      ]
     },
     {
       "id": 487,
@@ -5798,7 +5765,7 @@
       "rango_tier": "A",
       "spotify_uri": "spotify:track:75IN3CtuZwTHTnZvYM4qnJ",
       "youtube_audio_ids": [
-        "de-o9DtWtxY"
+        "Lj3Drd2gtBM"
       ],
       "youtube_video_ids": [
         "Lj3Drd2gtBM"
@@ -5850,12 +5817,10 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:0dRhSF9LV0HR8Jwd3MMMKJ",
       "youtube_audio_ids": [
-        "4CKjDzxSxN8",
-        "8YzabSdk7ZA"
+        "4CKjDzxSxN8"
       ],
       "youtube_video_ids": [
-        "4CKjDzxSxN8",
-        "8YzabSdk7ZA"
+        "4CKjDzxSxN8"
       ]
     },
     {
@@ -5865,8 +5830,12 @@
       "genero": "pop, country pop",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:5YgsVg1aqaWVveioOpHOV4",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "7pRJ_KxbQr8"
+      ],
+      "youtube_video_ids": [
+        "7pRJ_KxbQr8"
+      ]
     },
     {
       "id": 494,
@@ -5894,6 +5863,7 @@
         "_OIPDU8kCNo"
       ],
       "youtube_video_ids": [
+        "wN5QDeUozSc",
         "_OIPDU8kCNo"
       ]
     },
@@ -5924,12 +5894,8 @@
       "genero": "pop suave",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:2nrSQK3ooS0sOSecOvh5Aq",
-      "youtube_audio_ids": [
-        "UX6K7waag5Q"
-      ],
-      "youtube_video_ids": [
-        "UX6K7waag5Q"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 499,
@@ -6010,8 +5976,12 @@
       "genero": "punk,proto-punk",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:4KcH1ZRV2W1q7Flq0QqC76",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "skdE0KAFCEA"
+      ],
+      "youtube_video_ids": [
+        "skdE0KAFCEA"
+      ]
     },
     {
       "id": 506,
@@ -6030,12 +6000,8 @@
       "genero": "eurodance,hip house,dance",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:21qnJAMtzC6S5SESuqQLEK",
-      "youtube_audio_ids": [
-        "9EcjWd-O4jI"
-      ],
-      "youtube_video_ids": [
-        "9EcjWd-O4jI"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 508,
@@ -6048,7 +6014,6 @@
         "LaTGrV58wec"
       ],
       "youtube_video_ids": [
-        "9s5nvmHKXPM",
         "LaTGrV58wec"
       ]
     },
@@ -6060,7 +6025,7 @@
       "rango_tier": "A",
       "spotify_uri": "spotify:track:1iHRoTfLG3JPHc6pZ2VAOR",
       "youtube_audio_ids": [
-        "0tbUw19z1z8"
+        "iPOmFUid3vA"
       ],
       "youtube_video_ids": [
         "iPOmFUid3vA"
@@ -6270,17 +6235,16 @@
       "rango_tier": "B",
       "spotify_uri": "spotify:track:5AUByBgSqf3a9Sgtp142D2",
       "youtube_audio_ids": [
+        "AhlzE7q1r0Y",
         "RCwbZh4Hx2M",
-        "GzzWEYsOPbQ",
         "f2XH_40yn_g",
-        "YbH1eOlaNPw",
-        "AhlzE7q1r0Y"
+        "GzzWEYsOPbQ"
       ],
       "youtube_video_ids": [
+        "AhlzE7q1r0Y",
         "RCwbZh4Hx2M",
-        "GzzWEYsOPbQ",
         "f2XH_40yn_g",
-        "YbH1eOlaNPw"
+        "GzzWEYsOPbQ"
       ]
     },
     {
@@ -6320,12 +6284,8 @@
       "genero": "new age",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:5v3q2WR5ooRrQlwY7jWXcC",
-      "youtube_audio_ids": [
-        "r78QV5Cwiq0"
-      ],
-      "youtube_video_ids": [
-        "r78QV5Cwiq0"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 531,
@@ -6426,8 +6386,12 @@
       "genero": "R&B",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:3dhvQUA0NyrAea4vQ7X6Gn",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "7V2GzYcRK9E"
+      ],
+      "youtube_video_ids": [
+        "7V2GzYcRK9E"
+      ]
     },
     {
       "id": 539,
@@ -6446,12 +6410,8 @@
       "genero": "nu metal,rap metal,metal alternativo,rock",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:737yse38y2hsWQeNRrLaMY",
-      "youtube_audio_ids": [
-        "lrbL1s9qwBs"
-      ],
-      "youtube_video_ids": [
-        "lrbL1s9qwBs"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 541,
@@ -6567,7 +6527,8 @@
         "VNg3MxYKSi0"
       ],
       "youtube_video_ids": [
-        "93ASUImTedo"
+        "93ASUImTedo",
+        "VNg3MxYKSi0"
       ]
     },
     {
@@ -6578,14 +6539,10 @@
       "rango_tier": "B",
       "spotify_uri": "spotify:track:623rRTKwGmgjH6sjE9uWLh",
       "youtube_audio_ids": [
-        "l1o7FiV4VKQ",
-        "OTxzX99JXdk",
-        "HNBuLFUlUa8"
+        "l1o7FiV4VKQ"
       ],
       "youtube_video_ids": [
-        "l1o7FiV4VKQ",
-        "OTxzX99JXdk",
-        "HNBuLFUlUa8"
+        "l1o7FiV4VKQ"
       ]
     },
     {
@@ -6595,12 +6552,8 @@
       "genero": "new jack swing",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:2EI8uljBPaI23VUr2tv4eS",
-      "youtube_audio_ids": [
-        "UGT_9ah_YFo"
-      ],
-      "youtube_video_ids": [
-        "UGT_9ah_YFo"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 553,
@@ -6946,12 +6899,8 @@
       "genero": "pop latino",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:2SHu2n8MmP3ym3LpuyTrUf",
-      "youtube_audio_ids": [
-        "ceSvwmGMeng"
-      ],
-      "youtube_video_ids": [
-        "ceSvwmGMeng"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 583,
@@ -7016,7 +6965,7 @@
         "JUoAGusuj-4"
       ],
       "youtube_video_ids": [
-        "GGGTsxL13R0"
+        "JUoAGusuj-4"
       ]
     },
     {
@@ -7051,7 +7000,8 @@
         "dwDns8x3Jb4"
       ],
       "youtube_video_ids": [
-        "K0HSD_i2DvA"
+        "EkOqPv-1eCI",
+        "dwDns8x3Jb4"
       ]
     },
     {
@@ -7071,12 +7021,8 @@
       "genero": "house francés,electrónica,electro",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:3H3cOQ6LBLSvmcaV7QkZEu",
-      "youtube_audio_ids": [
-        "4RMDKn5E1NI"
-      ],
-      "youtube_video_ids": [
-        "4RMDKn5E1NI"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 593,
@@ -7188,10 +7134,9 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:2JoZzpdeP2G6Csfdq5aLXP",
       "youtube_audio_ids": [
-        "FgWiTy-qcKk"
+        "kKKx2Q6CoDE"
       ],
       "youtube_video_ids": [
-        "kKKx2Q6CoDE",
         "FgWiTy-qcKk",
         "XpqqjU7u5Yc"
       ]
@@ -7371,12 +7316,8 @@
       "genero": "europop,eurodance,nightcore",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:5YJtMNWKe55yr49cyJgxva",
-      "youtube_audio_ids": [
-        "OdV__XlTUoU"
-      ],
-      "youtube_video_ids": [
-        "OdV__XlTUoU"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 620,
@@ -7385,12 +7326,8 @@
       "genero": "R&B,electro house",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:1hDYcjBSsAShpTSekSyyzC",
-      "youtube_audio_ids": [
-        "Mawb2hWsvyY"
-      ],
-      "youtube_video_ids": [
-        "Mawb2hWsvyY"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 621,
@@ -7437,12 +7374,8 @@
       "genero": "soul,soul clásico,east coast hip hop,hip hop vieja escuela,hip hop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:2C0KFbb4v9CNWR5c9jWcKC",
-      "youtube_audio_ids": [
-        "9W44NWYwa1g"
-      ],
-      "youtube_video_ids": [
-        "9W44NWYwa1g"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 625,
@@ -7509,12 +7442,8 @@
       "genero": "grupera,ranchera,mariachi,pop latino",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:1Vy7WUJubV9JEoebuJ9dfe",
-      "youtube_audio_ids": [
-        "rMFH76ZtlBs"
-      ],
-      "youtube_video_ids": [
-        "rMFH76ZtlBs"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 631,
@@ -7557,12 +7486,8 @@
       "genero": "grupera,ranchera,mariachi,pop latino",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:3l1ZanpJ3jFQZMqATizqfE",
-      "youtube_audio_ids": [
-        "gH8oCh1nn88"
-      ],
-      "youtube_video_ids": [
-        "gH8oCh1nn88"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 635,
@@ -7615,8 +7540,12 @@
       "genero": "ranchera,mariachi,música mexicana,norteño,bolero,banda",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:6j5LtifAnuTjTYvml61yFZ",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "b393RtiIA18"
+      ],
+      "youtube_video_ids": [
+        "b393RtiIA18"
+      ]
     },
     {
       "id": 640,
@@ -7673,12 +7602,8 @@
       "genero": "EDM,house francés,electropop",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:0DanGj9TtgZIjJnHdTbW9v",
-      "youtube_audio_ids": [
-        "j0h2u87JwyA"
-      ],
-      "youtube_video_ids": [
-        "j0h2u87JwyA"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 645,
@@ -7858,10 +7783,10 @@
       "rango_tier": "C",
       "spotify_uri": "spotify:track:2bskkv8iBlw9KJwXtckZmp",
       "youtube_audio_ids": [
-        "Y949lQBp5zk"
+        "AQ4TW5Z8eu0"
       ],
       "youtube_video_ids": [
-        "Y949lQBp5zk"
+        "AQ4TW5Z8eu0"
       ]
     },
     {
@@ -7871,8 +7796,12 @@
       "genero": "pop, folk pop, dance-pop",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:2aI21FnmY7TJVKeMaoQZ0t",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "7JFtfM9rVvQ"
+      ],
+      "youtube_video_ids": [
+        "7JFtfM9rVvQ"
+      ]
     },
     {
       "id": 662,
@@ -7933,12 +7862,8 @@
       "genero": "hip hop vieja escuela,g-funk,rap gangster,hip hop,West Coast hip hop,rap",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:503OTo2dSqe7qk76rgsbep",
-      "youtube_audio_ids": [
-        "_CL6n0FJZpk"
-      ],
-      "youtube_video_ids": [
-        "_CL6n0FJZpk"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 667,
@@ -7977,14 +7902,8 @@
       "genero": "rap,hip hop",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:4woTEX1wYOTGDqNXuavlRC",
-      "youtube_audio_ids": [
-        "8kYkciD9VjU",
-        "K_8yRH2KPVo"
-      ],
-      "youtube_video_ids": [
-        "8kYkciD9VjU",
-        "K_8yRH2KPVo"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 671,
@@ -8049,7 +7968,7 @@
         "1EcE8pB4Po8"
       ],
       "youtube_video_ids": [
-        "-9kJgYCCPVw"
+        "1EcE8pB4Po8"
       ]
     },
     {
@@ -8069,8 +7988,12 @@
       "genero": "nu metal,rap metal,metal alternativo,rock",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:697M5JB8FDIyRXEXgl1pBZ",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "HVV3X6PrL1k"
+      ],
+      "youtube_video_ids": [
+        "HVV3X6PrL1k"
+      ]
     },
     {
       "id": 678,
@@ -8079,12 +8002,8 @@
       "genero": "rock clásico,rock",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:5Ih9gbqyxCzTJ43nuSuKnC",
-      "youtube_audio_ids": [
-        "89dGC8de0CA"
-      ],
-      "youtube_video_ids": [
-        "89dGC8de0CA"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 679,
@@ -8138,10 +8057,10 @@
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:1Lhwn4PqeGpM4LTVUowW76",
       "youtube_audio_ids": [
-        "MiE1inuK5tE"
+        "jXvFBt8MV0s"
       ],
       "youtube_video_ids": [
-        "MiE1inuK5tE"
+        "jXvFBt8MV0s"
       ]
     },
     {
@@ -8325,12 +8244,8 @@
       "genero": "pop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:7jk7gqyEonmVVYahZN5zhW",
-      "youtube_audio_ids": [
-        "lVhJ_A8XUgc"
-      ],
-      "youtube_video_ids": [
-        "lVhJ_A8XUgc"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 700,
@@ -8384,10 +8299,12 @@
       "rango_tier": "B",
       "spotify_uri": "spotify:track:46eapXC7SqOeClZoRNkHCa",
       "youtube_audio_ids": [
-        "oW0VovnyjPY"
+        "oW0VovnyjPY",
+        "FlNUyI2xg8k"
       ],
       "youtube_video_ids": [
-        "oW0VovnyjPY"
+        "oW0VovnyjPY",
+        "FlNUyI2xg8k"
       ]
     },
     {
@@ -8411,12 +8328,8 @@
       "genero": "glam metal,rock",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:2RChe0r2cMoyOvuKobZy44",
-      "youtube_audio_ids": [
-        "9BMwcO6_hyA"
-      ],
-      "youtube_video_ids": [
-        "9BMwcO6_hyA"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 707,
@@ -8425,12 +8338,8 @@
       "genero": "synth-pop, new wave, rock",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:1hZJcuz9iMoz6tLkFlIaUy",
-      "youtube_audio_ids": [
-        "Bx51eegLTY8"
-      ],
-      "youtube_video_ids": [
-        "Bx51eegLTY8"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 708,
@@ -8460,10 +8369,10 @@
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:4jnFqNWeJCeCRHc4HCdxfd",
       "youtube_audio_ids": [
-        "nLO6zgaR-X0"
+        "efSrnEycW9Y"
       ],
       "youtube_video_ids": [
-        "nLO6zgaR-X0"
+        "efSrnEycW9Y"
       ]
     },
     {
@@ -8474,11 +8383,9 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:3850dYVgOFIXJh5U4BFEWH",
       "youtube_audio_ids": [
-        "mQiau5rmx-Q",
         "EDwb9jOVRtU"
       ],
       "youtube_video_ids": [
-        "mQiau5rmx-Q",
         "EDwb9jOVRtU"
       ]
     },
@@ -8561,12 +8468,8 @@
       "genero": "alternative rock, pop rock",
       "rango_tier": "C",
       "spotify_uri": "spotify:track:1Cwsd5xI8CajJz795oy4XF",
-      "youtube_audio_ids": [
-        "DL7-CKirWZE"
-      ],
-      "youtube_video_ids": [
-        "DL7-CKirWZE"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 719,
@@ -8705,12 +8608,8 @@
       "genero": "pop, dance, disco, rock",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:6mYrhCAGWzTdF8QnKuchXM",
-      "youtube_audio_ids": [
-        "9n3A_-HRFfc"
-      ],
-      "youtube_video_ids": [
-        "9n3A_-HRFfc"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 731,
@@ -8902,12 +8801,10 @@
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:3AoeaZs8dFemFJr3JdzOL0",
       "youtube_audio_ids": [
-        "qRBzEMuyvmw",
-        "jT2jScq4vLQ"
+        "qRBzEMuyvmw"
       ],
       "youtube_video_ids": [
-        "qRBzEMuyvmw",
-        "jT2jScq4vLQ"
+        "qRBzEMuyvmw"
       ]
     },
     {
@@ -8955,12 +8852,8 @@
       "genero": "pop, r&b, soul, gospel",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:4eHbdreAnSOrDDsFfc4Fpm",
-      "youtube_audio_ids": [
-        "bI-dNuo4b48"
-      ],
-      "youtube_video_ids": [
-        "bI-dNuo4b48"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 751,
@@ -9038,10 +8931,10 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:2FRnf9qhLbvw8fu4IBXx78",
       "youtube_audio_ids": [
-        "E8gmARGvPlI"
+        "rdBF5seCfwg"
       ],
       "youtube_video_ids": [
-        "E8gmARGvPlI"
+        "rdBF5seCfwg"
       ]
     },
     {
@@ -9052,11 +8945,9 @@
       "rango_tier": "B",
       "spotify_uri": "spotify:track:3MrRksHupTVEQ7YbA0FsZK",
       "youtube_audio_ids": [
-        "SOpHXtlnuIw",
         "9jK-NcRmVcw"
       ],
       "youtube_video_ids": [
-        "SOpHXtlnuIw",
         "9jK-NcRmVcw"
       ]
     },
@@ -9085,7 +8976,6 @@
         "g3YiE3T6WC4"
       ],
       "youtube_video_ids": [
-        "g3YiE3T6WC4",
         "YQHsXMglC9A"
       ]
     },
@@ -9134,12 +9024,8 @@
       "genero": "EDM,trance,big room",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:18asYwWugKjjsihZ0YvRxO",
-      "youtube_audio_ids": [
-        "dicyQW0OV-g"
-      ],
-      "youtube_video_ids": [
-        "dicyQW0OV-g"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 765,
@@ -9159,10 +9045,10 @@
       "rango_tier": "A",
       "spotify_uri": "spotify:track:6WK9dVrRABMkUXFLNlgWFh",
       "youtube_audio_ids": [
-        "wQ5z84vnIvg"
+        "aGSKrC7dGcY"
       ],
       "youtube_video_ids": [
-        "wQ5z84vnIvg"
+        "aGSKrC7dGcY"
       ]
     },
     {
@@ -9230,12 +9116,8 @@
       "genero": "salsa,merengue",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:3SzJ4qlIjYkSO7bh0oKTXA",
-      "youtube_audio_ids": [
-        "L-AushSSq2I"
-      ],
-      "youtube_video_ids": [
-        "L-AushSSq2I"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 773,
@@ -9342,12 +9224,8 @@
       "genero": "pop",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:6Qb7YsAqH4wWFUMbGsCpap",
-      "youtube_audio_ids": [
-        "ZjBZ8MUnB0E"
-      ],
-      "youtube_video_ids": [
-        "ZjBZ8MUnB0E"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 783,
@@ -9396,12 +9274,8 @@
       "genero": "art pop,pop",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:2VxeLyX666F8uXCJ0dZF8B",
-      "youtube_audio_ids": [
-        "qALzmvFcQsg"
-      ],
-      "youtube_video_ids": [
-        "qALzmvFcQsg"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 787,
@@ -9424,12 +9298,8 @@
       "genero": "cumbia,música tropical,merengue",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:0zNOfy6mtcjY2auOPUJKlh",
-      "youtube_audio_ids": [
-        "v8tF6NAst00"
-      ],
-      "youtube_video_ids": [
-        "v8tF6NAst00"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 789,
@@ -9461,8 +9331,7 @@
       "youtube_audio_ids": [
         "pco91kroVgQ",
         "_bHhpufKRjs",
-        "0Avgak4kB5o",
-        "FdOLwwjBvQc"
+        "0Avgak4kB5o"
       ],
       "youtube_video_ids": [
         "pco91kroVgQ"
@@ -9475,12 +9344,8 @@
       "genero": "hip hop,East Coast hip hop,rap",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:0TwBtDAWpkpM3srywFVOV5",
-      "youtube_audio_ids": [
-        "ViwtNLUqkMY"
-      ],
-      "youtube_video_ids": [
-        "ViwtNLUqkMY"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 793,
@@ -9518,8 +9383,7 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:2WgyOP8Z1D6GQYumCwH4Dk",
       "youtube_audio_ids": [
-        "R-NsWyKIX7w",
-        "0QKkjx2-t04"
+        "ly4cmIG-qis"
       ],
       "youtube_video_ids": [
         "ly4cmIG-qis"
@@ -9570,12 +9434,8 @@
       "genero": "art pop,pop",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:7ju97lgwC2rKQ6wwsf9no9",
-      "youtube_audio_ids": [
-        "lwOBANWyOz4"
-      ],
-      "youtube_video_ids": [
-        "lwOBANWyOz4"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 800,
@@ -9584,12 +9444,8 @@
       "genero": "indie pop, psychedelic pop, alternative",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:3USxtqRwSYz57Ewm6wWRMp",
-      "youtube_audio_ids": [
-        "mRD0-GxqHVo"
-      ],
-      "youtube_video_ids": [
-        "mRD0-GxqHVo"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 801,
@@ -9602,7 +9458,7 @@
         "RB1VkwBWlhI"
       ],
       "youtube_video_ids": [
-        "C-NmSaJ1bhM"
+        "RB1VkwBWlhI"
       ]
     },
     {
@@ -9622,12 +9478,8 @@
       "genero": "heavy metal,metal,rock pesado,rock",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:3wFGRek61NIF330UwJCI52",
-      "youtube_audio_ids": [
-        "BjntGhaN_0c"
-      ],
-      "youtube_video_ids": [
-        "BjntGhaN_0c"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 804,
@@ -9664,12 +9516,8 @@
       "genero": "reggae,roots reggae",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:5O4erNlJ74PIF6kGol1ZrC",
-      "youtube_audio_ids": [
-        "1ti2YCFgCoI"
-      ],
-      "youtube_video_ids": [
-        "1ti2YCFgCoI"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 807,
@@ -9712,14 +9560,8 @@
       "genero": "rock clásico,rock,rock pesado",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:5CQ30WqJwcep0pYcV4AMNc",
-      "youtube_audio_ids": [
-        "QkF3oxziUI4",
-        "X791IzOwt3Q"
-      ],
-      "youtube_video_ids": [
-        "QkF3oxziUI4",
-        "X791IzOwt3Q"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 811,
@@ -9818,12 +9660,8 @@
       "genero": "vallenato",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:4ZsUAPb0WTkHcsMelO7lut",
-      "youtube_audio_ids": [
-        "dRPXysU8zZM"
-      ],
-      "youtube_video_ids": [
-        "dRPXysU8zZM"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 819,
@@ -9880,12 +9718,8 @@
       "genero": "art pop,pop",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:2LHNTC9QZxsL3nWpt8iaSR",
-      "youtube_audio_ids": [
-        "srR86q5nutM"
-      ],
-      "youtube_video_ids": [
-        "srR86q5nutM"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 824,
@@ -9952,12 +9786,8 @@
       "genero": "art pop,pop",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:4TCL0qqKyqsMZml0G3M9IM",
-      "youtube_audio_ids": [
-        "3waLqMAETsU"
-      ],
-      "youtube_video_ids": [
-        "3waLqMAETsU"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 830,
@@ -9980,7 +9810,7 @@
         "6kERNDIFLDM"
       ],
       "youtube_video_ids": [
-        "1mB0tP1I-14"
+        "6kERNDIFLDM"
       ]
     },
     {
@@ -9990,12 +9820,8 @@
       "genero": "nu metal,rap metal,metal alternativo,rock",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:3dxiWIBVJRlqh9xk144rf4",
-      "youtube_audio_ids": [
-        "fcrE5F-EsNE"
-      ],
-      "youtube_video_ids": [
-        "fcrE5F-EsNE"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 833,
@@ -10043,10 +9869,12 @@
       "rango_tier": "A",
       "spotify_uri": "spotify:track:7HacCTm33hZYYN8DXpCYuG",
       "youtube_audio_ids": [
-        "X9_n8jakvWU"
+        "X9_n8jakvWU",
+        "27XxTFKA9mU"
       ],
       "youtube_video_ids": [
-        "X9_n8jakvWU"
+        "X9_n8jakvWU",
+        "27XxTFKA9mU"
       ]
     },
     {
@@ -10119,11 +9947,9 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:0NJdtoQ3RX5ckBjJlNXhlP",
       "youtube_audio_ids": [
-        "fSIUFAC8SCI",
         "zpzdgmqIHOQ"
       ],
       "youtube_video_ids": [
-        "fSIUFAC8SCI",
         "zpzdgmqIHOQ"
       ]
     },
@@ -10162,12 +9988,8 @@
       "genero": "britpop",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:5YciOakY5dB5dULkiLdCaf",
-      "youtube_audio_ids": [
-        "dhZUsNJ-LQU"
-      ],
-      "youtube_video_ids": [
-        "dhZUsNJ-LQU"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 846,
@@ -10177,10 +9999,12 @@
       "rango_tier": "A",
       "spotify_uri": "spotify:track:4jwPNgd0ux1wE4TgETVIT3",
       "youtube_audio_ids": [
-        "iS1g8G_njx8"
+        "iS1g8G_njx8",
+        "YIsmBEqfnOo"
       ],
       "youtube_video_ids": [
-        "iS1g8G_njx8"
+        "iS1g8G_njx8",
+        "YIsmBEqfnOo"
       ]
     },
     {
@@ -10314,8 +10138,12 @@
       "genero": "edm",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:0ByMNEPAPpOR5H69DVrTNy",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "y86KE_Geicg"
+      ],
+      "youtube_video_ids": [
+        "y86KE_Geicg"
+      ]
     },
     {
       "id": 858,
@@ -10324,8 +10152,12 @@
       "genero": "nu metal,rap metal,metal alternativo,rock",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:3xXBsjrbG1xQIm1xv1cKOt",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "3kaUvGSLMew"
+      ],
+      "youtube_video_ids": [
+        "3kaUvGSLMew"
+      ]
     },
     {
       "id": 859,
@@ -10350,11 +10182,11 @@
       "spotify_uri": "spotify:track:3PYdxIDuBIuJSDGwfptFx4",
       "youtube_audio_ids": [
         "3vN-rYO8vWQ",
-        "swvjAqCELis"
+        "sWzULJmPNbw"
       ],
       "youtube_video_ids": [
         "3vN-rYO8vWQ",
-        "swvjAqCELis"
+        "sWzULJmPNbw"
       ]
     },
     {
@@ -10393,7 +10225,9 @@
       "rango_tier": "B",
       "spotify_uri": "spotify:track:6DCZcSspjsKoFjzjrWoCdn",
       "youtube_audio_ids": [
-        "dLllsuSz6HU"
+        "6krG2gKsZC8",
+        "OBHVSYBFVSs",
+        "XYYPYsqryhU"
       ],
       "youtube_video_ids": [
         "o2YYGN5hy40"
@@ -10446,12 +10280,8 @@
       "genero": "eurodance",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:7DRm8WnYYJcNgovTZVZDwl",
-      "youtube_audio_ids": [
-        "i7bKeff7ep0"
-      ],
-      "youtube_video_ids": [
-        "i7bKeff7ep0"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 869,
@@ -10474,8 +10304,12 @@
       "genero": "eurodance,europop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:5XVjNRubJUW0iPhhSWpLCj",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "Lgs9QUtWc3M"
+      ],
+      "youtube_video_ids": [
+        "Lgs9QUtWc3M"
+      ]
     },
     {
       "id": 871,
@@ -10494,12 +10328,8 @@
       "genero": "hip hop, rap, pop rap",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:1B75hgRqe7A4fwee3g3Wmu",
-      "youtube_audio_ids": [
-        "otCpCn0l4Wo"
-      ],
-      "youtube_video_ids": [
-        "otCpCn0l4Wo"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 873,
@@ -10538,12 +10368,8 @@
       "genero": "r&b",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:0Hf4aIJpsN4Os2f0y0VqWl",
-      "youtube_audio_ids": [
-        "5jlI4uzZGjU"
-      ],
-      "youtube_video_ids": [
-        "5jlI4uzZGjU"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 877,
@@ -10563,10 +10389,12 @@
       "rango_tier": "B",
       "spotify_uri": "spotify:track:1TEjSXPdAakDotj2Wji3PU",
       "youtube_audio_ids": [
-        "bB_RWLwJ240"
+        "lBIc8G76D7I",
+        "LcJkcTgcXCc"
       ],
       "youtube_video_ids": [
-        "bB_RWLwJ240"
+        "lBIc8G76D7I",
+        "LcJkcTgcXCc"
       ]
     },
     {
@@ -10576,12 +10404,8 @@
       "genero": "R&B,neosoul",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:6IwKcFdiRQZOWeYNhUiWIv",
-      "youtube_audio_ids": [
-        "rywUS-ohqeE"
-      ],
-      "youtube_video_ids": [
-        "rywUS-ohqeE"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 880,
@@ -10600,8 +10424,12 @@
       "genero": "house, electronic, dance",
       "rango_tier": "C",
       "spotify_uri": "spotify:track:0CJ1quCQhVX9Ax2jYwwovA",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "LP-xAipYRAI"
+      ],
+      "youtube_video_ids": [
+        "LP-xAipYRAI"
+      ]
     },
     {
       "id": 882,
@@ -10610,12 +10438,8 @@
       "genero": "hip hop vieja escuela,East Coast hip hop,hip hop",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:5D2mYZuzcgjpchVY1pmTPh",
-      "youtube_audio_ids": [
-        "SRcnnId15BA"
-      ],
-      "youtube_video_ids": [
-        "SRcnnId15BA"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 883,
@@ -10672,8 +10496,12 @@
       "genero": "pop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:6I9VzXrHxO9rA9A5euc8Ak",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "LOZuxwVk7TU"
+      ],
+      "youtube_video_ids": [
+        "LOZuxwVk7TU"
+      ]
     },
     {
       "id": 888,
@@ -10682,12 +10510,8 @@
       "genero": "pop, indie pop, soft rock",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:6tNQ70jh4OwmPGpYy6R2o9",
-      "youtube_audio_ids": [
-        "Oa_RSwwpPaA"
-      ],
-      "youtube_video_ids": [
-        "Oa_RSwwpPaA"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 889,
@@ -10711,12 +10535,10 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:4HXOBjwv2RnLpGG4xWOO6N",
       "youtube_audio_ids": [
-        "1Uw6ZkbsAH8",
-        "W7Rs_o__33A"
+        "1Uw6ZkbsAH8"
       ],
       "youtube_video_ids": [
-        "1Uw6ZkbsAH8",
-        "W7Rs_o__33A"
+        "1Uw6ZkbsAH8"
       ]
     },
     {
@@ -10741,10 +10563,10 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:2U8g9wVcUu9wsg6i7sFSv8",
       "youtube_audio_ids": [
-        "fyMhvkC3A84"
+        "0OoYrF5QI90"
       ],
       "youtube_video_ids": [
-        "fyMhvkC3A84"
+        "0OoYrF5QI90"
       ]
     },
     {
@@ -10754,12 +10576,8 @@
       "genero": "alternative rock, rock, pop rock",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:3RiPr603aXAoi4GHyXx0uy",
-      "youtube_audio_ids": [
-        "YykjpeuMNEk"
-      ],
-      "youtube_video_ids": [
-        "YykjpeuMNEk"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 894,
@@ -10782,12 +10600,8 @@
       "genero": "pop, r&b, funk, soul",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:0KKkJNfGyhkQ5aFogxQAPU",
-      "youtube_audio_ids": [
-        "JucvYrdSIcM"
-      ],
-      "youtube_video_ids": [
-        "JucvYrdSIcM"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 896,
@@ -10796,12 +10610,8 @@
       "genero": "pop suave",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:1zwMYTA5nlNjZxYrvBB2pV",
-      "youtube_audio_ids": [
-        "KjSPqVlpl2E"
-      ],
-      "youtube_video_ids": [
-        "KjSPqVlpl2E"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 897,
@@ -10834,12 +10644,8 @@
       "genero": "synthpop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:4S1VYqwfkLit9mKVY3MXoo",
-      "youtube_audio_ids": [
-        "4RgtH4qWUwU"
-      ],
-      "youtube_video_ids": [
-        "4RgtH4qWUwU"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 900,
@@ -10848,8 +10654,12 @@
       "genero": "rock,glam metal,rock pesado",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:0G21yYKMZoHa30cYVi1iA8",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "o1tj2zJ2Wvg"
+      ],
+      "youtube_video_ids": [
+        "NhRlg_dupzw"
+      ]
     },
     {
       "id": 901,
@@ -10882,8 +10692,12 @@
       "genero": "pop suave",
       "rango_tier": "C",
       "spotify_uri": "spotify:track:52gvlDnre9craz9dKGObp8",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "3O1_3zBUKM8"
+      ],
+      "youtube_video_ids": [
+        "3O1_3zBUKM8"
+      ]
     },
     {
       "id": 904,
@@ -10906,8 +10720,12 @@
       "genero": "hip hop,East Coast hip hop,rap",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:49FYlytm3dAAraYgpoJZux",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "KUoPz0xYEoI"
+      ],
+      "youtube_video_ids": [
+        "KUoPz0xYEoI"
+      ]
     },
     {
       "id": 906,
@@ -10974,12 +10792,8 @@
       "genero": "jazz rap,East Coast hip hop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:0d28khcov6AiegSCpG5TuT",
-      "youtube_audio_ids": [
-        "HyHNuVaZJ-k"
-      ],
-      "youtube_video_ids": [
-        "HyHNuVaZJ-k"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 912,
@@ -11116,12 +10930,8 @@
       "genero": "eurodance",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:7JkZ2hQdDonRURJjlMuh8q",
-      "youtube_audio_ids": [
-        "dEOmR6b0IqM"
-      ],
-      "youtube_video_ids": [
-        "dEOmR6b0IqM"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 923,
@@ -11154,8 +10964,12 @@
       "genero": "pop rock, synth-pop, rock",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:4ByEFOBuLXpCqvO1kw8Wdm",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "2wf-MNzSbpA"
+      ],
+      "youtube_video_ids": [
+        "2wf-MNzSbpA"
+      ]
     },
     {
       "id": 926,
@@ -11346,12 +11160,8 @@
       "genero": "punk,pop punk",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:5vfjUAhefN7IjHbTvVCT4Z",
-      "youtube_audio_ids": [
-        "MuFOIl5AJuY"
-      ],
-      "youtube_video_ids": [
-        "MuFOIl5AJuY"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 942,
@@ -11440,7 +11250,8 @@
         "CfihYWRWRTQ"
       ],
       "youtube_video_ids": [
-        "CfihYWRWRTQ"
+        "CfihYWRWRTQ",
+        "I-nJq9KsrDs"
       ]
     },
     {
@@ -11451,12 +11262,10 @@
       "rango_tier": "A",
       "spotify_uri": "spotify:track:4yBiZFLXn0n9AUJ5sWO88k",
       "youtube_audio_ids": [
-        "vU05Eksc_iM",
-        "8agvx7RaCzw"
+        "vU05Eksc_iM"
       ],
       "youtube_video_ids": [
-        "vU05Eksc_iM",
-        "8agvx7RaCzw"
+        "vU05Eksc_iM"
       ]
     },
     {
@@ -11563,7 +11372,7 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:08mG3Y1vljYA6bvDt4Wqkj",
       "youtube_audio_ids": [
-        "pAgnJDJN4VA"
+        "9vWNauaZAgg"
       ],
       "youtube_video_ids": [
         "pAgnJDJN4VA"
@@ -11591,10 +11400,12 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:57bgtoPSgt236HzfBOd8kj",
       "youtube_audio_ids": [
-        "v2AC41dglnM"
+        "v2AC41dglnM",
+        "hO8c6r3ZqhA"
       ],
       "youtube_video_ids": [
-        "v2AC41dglnM"
+        "v2AC41dglnM",
+        "hO8c6r3ZqhA"
       ]
     },
     {
@@ -11728,12 +11539,8 @@
       "genero": "europop,disco italiano,eurodance,synthpop,house tropical",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:0gjt2QEOGrlu4pk8jfyRgk",
-      "youtube_audio_ids": [
-        "NmKOHqeYOB4"
-      ],
-      "youtube_video_ids": [
-        "NmKOHqeYOB4"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 971,
@@ -11956,7 +11763,7 @@
         "55wZaTkes1c"
       ],
       "youtube_video_ids": [
-        "gw2BcKcWXEg"
+        "55wZaTkes1c"
       ]
     },
     {
@@ -11966,12 +11773,8 @@
       "genero": "dancehall",
       "rango_tier": "C",
       "spotify_uri": "spotify:track:62pSYErgGri97X9aIyBzHm",
-      "youtube_audio_ids": [
-        "8aK2KHb4bbs"
-      ],
-      "youtube_video_ids": [
-        "8aK2KHb4bbs"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 990,
@@ -12008,12 +11811,8 @@
       "genero": "nu metal,rap metal,metal alternativo,rock",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:5dhnFKVNR2x9BYqQ6FPpQh",
-      "youtube_audio_ids": [
-        "zn6W4voyWcc"
-      ],
-      "youtube_video_ids": [
-        "zn6W4voyWcc"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 993,
@@ -12023,12 +11822,12 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:57F80059mWaWFvWG3tBTbO",
       "youtube_audio_ids": [
-        "o_RVfq2eT1w",
-        "BJd3Btzpp2I"
+        "BJd3Btzpp2I",
+        "o_RVfq2eT1w"
       ],
       "youtube_video_ids": [
-        "o_RVfq2eT1w",
-        "BJd3Btzpp2I"
+        "BJd3Btzpp2I",
+        "o_RVfq2eT1w"
       ]
     },
     {
@@ -12087,10 +11886,10 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:6zSpb8dQRaw0M1dK8PBwQz",
       "youtube_audio_ids": [
-        "e-S1k9-soT4"
+        "qod03PVTLqk"
       ],
       "youtube_video_ids": [
-        "e-S1k9-soT4"
+        "qod03PVTLqk"
       ]
     },
     {
@@ -12114,12 +11913,8 @@
       "genero": "edm",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:1NpW5kyvO4XrNJ3rnfcNy3",
-      "youtube_audio_ids": [
-        "bpOR_HuHRNs"
-      ],
-      "youtube_video_ids": [
-        "bpOR_HuHRNs"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1001,
@@ -12162,12 +11957,8 @@
       "genero": "post-grunge",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:0gmbgwZ8iqyMPmXefof8Yf",
-      "youtube_audio_ids": [
-        "1cQh1ccqu8M"
-      ],
-      "youtube_video_ids": [
-        "1cQh1ccqu8M"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1005,
@@ -12354,7 +12145,7 @@
         "gS86jipcKzw"
       ],
       "youtube_video_ids": [
-        "gS86jipcKzw"
+        "NUTGr5t3MoY"
       ]
     },
     {
@@ -12435,11 +12226,9 @@
       "rango_tier": "B",
       "spotify_uri": "spotify:track:0Cy7wt6IlRfBPHXXjmZbcP",
       "youtube_audio_ids": [
-        "AJtDXIazrMo",
         "XsHRxbSfVSY"
       ],
       "youtube_video_ids": [
-        "AJtDXIazrMo",
         "XsHRxbSfVSY"
       ]
     },
@@ -12478,12 +12267,8 @@
       "genero": "pop rock, alternative rock, indie rock",
       "rango_tier": "C",
       "spotify_uri": "spotify:track:4uyDe8SeM0Nsgzp9KMtXWn",
-      "youtube_audio_ids": [
-        "ri9R_19y4sk"
-      ],
-      "youtube_video_ids": [
-        "ri9R_19y4sk"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1030,
@@ -12550,12 +12335,8 @@
       "genero": "pop suave,pop acústico",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:1EzrEOXmMH3G43AXT1y7pA",
-      "youtube_audio_ids": [
-        "zkHkwHzcj4g"
-      ],
-      "youtube_video_ids": [
-        "zkHkwHzcj4g"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1036,
@@ -12606,8 +12387,12 @@
       "genero": "pop suave",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:53DB6LJV9B8sz0p1s6tlGS",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "UhQz-0QVmQ0"
+      ],
+      "youtube_video_ids": [
+        "UhQz-0QVmQ0"
+      ]
     },
     {
       "id": 1040,
@@ -12644,7 +12429,7 @@
         "qazdQrPty2M"
       ],
       "youtube_video_ids": [
-        "-3c2x0w-SF8"
+        "qazdQrPty2M"
       ]
     },
     {
@@ -12708,12 +12493,8 @@
       "genero": "R&B",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:1jUA4rb6ZCv4gby4YU53xq",
-      "youtube_audio_ids": [
-        "A0BoBjtX3RM"
-      ],
-      "youtube_video_ids": [
-        "A0BoBjtX3RM"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1049,
@@ -12742,12 +12523,8 @@
       "genero": "EDM",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:5UqCQaDshqbIk3pkhy4Pjg",
-      "youtube_audio_ids": [
-        "oWFIb6MSjqs"
-      ],
-      "youtube_video_ids": [
-        "oWFIb6MSjqs"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1052,
@@ -12756,12 +12533,8 @@
       "genero": "EDM",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:0nrRP2bk19rLc0orkWPQk2",
-      "youtube_audio_ids": [
-        "PIqCyv4ch3k"
-      ],
-      "youtube_video_ids": [
-        "PIqCyv4ch3k"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1053,
@@ -12770,8 +12543,12 @@
       "genero": "EDM",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:5YPMEOJ58kfl56VHxTgwx3",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "5dbEhBKGOtY"
+      ],
+      "youtube_video_ids": [
+        "5dbEhBKGOtY"
+      ]
     },
     {
       "id": 1054,
@@ -12791,10 +12568,10 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:7MmG8p0F9N3C4AXdK6o6Eb",
       "youtube_audio_ids": [
-        "J9NQFACZYEU"
+        "MjEYCUJuh-g"
       ],
       "youtube_video_ids": [
-        "J9NQFACZYEU"
+        "MjEYCUJuh-g"
       ]
     },
     {
@@ -12948,12 +12725,8 @@
       "genero": "soul,soul clásico,east coast hip hop,hip hop vieja escuela,hip hop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:71koAFCnGnugRdGIDfS7f4",
-      "youtube_audio_ids": [
-        "4O8bW9gaVhE"
-      ],
-      "youtube_video_ids": [
-        "4O8bW9gaVhE"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1069,
@@ -12962,8 +12735,12 @@
       "genero": "soul,soul clásico,east coast hip hop,hip hop vieja escuela,hip hop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:2bfGNzdiRa1jXZRdfssSzR",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "acC78rbVkCw"
+      ],
+      "youtube_video_ids": [
+        "acC78rbVkCw"
+      ]
     },
     {
       "id": 1070,
@@ -13028,12 +12805,8 @@
       "genero": "alternative rock, electropop, indie pop",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:6i0V12jOa3mr6uu4WYhUBr",
-      "youtube_audio_ids": [
-        "CMGHX-LQnLY"
-      ],
-      "youtube_video_ids": [
-        "CMGHX-LQnLY"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1075,
@@ -13110,12 +12883,8 @@
       "genero": "pop latino",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:3UI9I3e1g1y5T3SMfdgfGO",
-      "youtube_audio_ids": [
-        "qExd-3oCTl4"
-      ],
-      "youtube_video_ids": [
-        "rHO5GIzKSyg"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1081,
@@ -13124,12 +12893,8 @@
       "genero": "house francés,electrónica,electro",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:1cQ3LIkZE68pMSnPhZWXLu",
-      "youtube_audio_ids": [
-        "xe_iCkFsQKE"
-      ],
-      "youtube_video_ids": [
-        "xe_iCkFsQKE"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1082,
@@ -13213,12 +12978,10 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:6b8Be6ljOzmkOmFslEb23P",
       "youtube_audio_ids": [
-        "UqyT8IEBkvY",
-        "XUWWX2xZOdo"
+        "UqyT8IEBkvY"
       ],
       "youtube_video_ids": [
-        "UqyT8IEBkvY",
-        "XUWWX2xZOdo"
+        "UqyT8IEBkvY"
       ]
     },
     {
@@ -13293,7 +13056,8 @@
       "rango_tier": "C",
       "spotify_uri": "spotify:track:7mitXLIMCflkhZiD34uEQI",
       "youtube_audio_ids": [
-        "AyYBCyDa_Lk"
+        "AyYBCyDa_Lk",
+        "KQ6zr6kCPj8"
       ],
       "youtube_video_ids": [
         "KQ6zr6kCPj8"
@@ -13320,12 +13084,8 @@
       "genero": "hip hop, pop, dance-pop",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:2ygMBIctKIAfbEBcT9065L",
-      "youtube_audio_ids": [
-        "BfRL-W5MP6o"
-      ],
-      "youtube_video_ids": [
-        "BfRL-W5MP6o"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1099,
@@ -13440,12 +13200,8 @@
       "genero": "nu metal,rap metal,metal alternativo,rock",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:104buTcnP2AsxqB7U1FIZ4",
-      "youtube_audio_ids": [
-        "5dmQ3QWpy1Q"
-      ],
-      "youtube_video_ids": [
-        "5dmQ3QWpy1Q"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1108,
@@ -13521,12 +13277,10 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:2N2yrmodOnVF10mKvItC9P",
       "youtube_audio_ids": [
-        "zRIbf6JqkNc",
-        "aA3_Ad8Q958"
+        "zRIbf6JqkNc"
       ],
       "youtube_video_ids": [
-        "zRIbf6JqkNc",
-        "aA3_Ad8Q958"
+        "zRIbf6JqkNc"
       ]
     },
     {
@@ -13536,8 +13290,12 @@
       "genero": "rap,hip hop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:48RrDBpOSSl1aLVCalGl5C",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "ZDXXi19_7iE"
+      ],
+      "youtube_video_ids": [
+        "ZDXXi19_7iE"
+      ]
     },
     {
       "id": 1115,
@@ -13556,8 +13314,12 @@
       "genero": "pop punk,punk,skate punk",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:1ibeKVCiXORhvUpMmtsQWq",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "By7ctqcWxyM"
+      ],
+      "youtube_video_ids": [
+        "By7ctqcWxyM"
+      ]
     },
     {
       "id": 1117,
@@ -13580,8 +13342,12 @@
       "genero": "pop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:38iU2jg98IZZEIJPrP7aWD",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "qzU9OrZlKb8"
+      ],
+      "youtube_video_ids": [
+        "qzU9OrZlKb8"
+      ]
     },
     {
       "id": 1119,
@@ -13591,10 +13357,10 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:5cCAZS9VhLGEDV4NCfieeg",
       "youtube_audio_ids": [
-        "T-sxSd1uwoU"
+        "FfM-0ot2Tmk"
       ],
       "youtube_video_ids": [
-        "T-sxSd1uwoU"
+        "FfM-0ot2Tmk"
       ]
     },
     {
@@ -13643,10 +13409,10 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:2iJuuzV8P9Yz0VSurttIV5",
       "youtube_audio_ids": [
-        "kYtGl1dX5qI"
+        "2BuLyX6JcPY"
       ],
       "youtube_video_ids": [
-        "kYtGl1dX5qI"
+        "2BuLyX6JcPY"
       ]
     },
     {
@@ -13670,7 +13436,7 @@
         "6jg5EGFn7Q0"
       ],
       "youtube_video_ids": [
-        "6jg5EGFn7Q0"
+        "C-u5WLJ9Yk4"
       ]
     },
     {
@@ -13708,8 +13474,12 @@
       "genero": "synth-pop, pop rock, new wave",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:2gGdO0zLa9W8ce1Ig0BzFK",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "KFS9c852M_k"
+      ],
+      "youtube_video_ids": [
+        "7YvAYIJSSZY"
+      ]
     },
     {
       "id": 1129,
@@ -13729,7 +13499,7 @@
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:1fLlRApgzxWweF1JTf8yM5",
       "youtube_audio_ids": [
-        "0xyxtzD54rM"
+        "qiZdZAnn6KU"
       ],
       "youtube_video_ids": [
         "0xyxtzD54rM"
@@ -13742,8 +13512,12 @@
       "genero": "pop",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:5J4ZkQpzMUFojo1CtAZYpn",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "Rryuq7R5WYo"
+      ],
+      "youtube_video_ids": [
+        "Rryuq7R5WYo"
+      ]
     },
     {
       "id": 1132,
@@ -13791,10 +13565,10 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:6O20JhBJPePEkBdrB5sqRx",
       "youtube_audio_ids": [
-        "rFj59sYMq1Q"
+        "wnZ5xpstpzc"
       ],
       "youtube_video_ids": [
-        "rFj59sYMq1Q"
+        "wnZ5xpstpzc"
       ]
     },
     {
@@ -13804,14 +13578,8 @@
       "genero": "EDM",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:6qn9YLKt13AGvpq9jfO8py",
-      "youtube_audio_ids": [
-        "tg00YEETFzg",
-        "GchEVSx9XEA"
-      ],
-      "youtube_video_ids": [
-        "tg00YEETFzg",
-        "GchEVSx9XEA"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1137,
@@ -13879,10 +13647,10 @@
       "rango_tier": "B",
       "spotify_uri": "spotify:track:2iuZJX9X9P0GKaE93xcPjk",
       "youtube_audio_ids": [
-        "_g8dkiYHCpw"
+        "09R8_2nJtjg"
       ],
       "youtube_video_ids": [
-        "_g8dkiYHCpw"
+        "09R8_2nJtjg"
       ]
     },
     {
@@ -13916,8 +13684,14 @@
       "genero": "electronic, edm, electropop",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:1dNIEtp7AY3oDAKCGg2XkH",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "FM7MFYoylVs",
+        "owTWCbq_nSk"
+      ],
+      "youtube_video_ids": [
+        "FM7MFYoylVs",
+        "owTWCbq_nSk"
+      ]
     },
     {
       "id": 1146,
@@ -13970,12 +13744,8 @@
       "genero": "pop latino",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:09QfIIP4NUx4A3thmovb2o",
-      "youtube_audio_ids": [
-        "QjiirpL4S2s"
-      ],
-      "youtube_video_ids": [
-        "QjiirpL4S2s"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1151,
@@ -14062,12 +13832,8 @@
       "genero": "EDM",
       "rango_tier": "A",
       "spotify_uri": "spotify:track:7fLzbEOBOae9lUnOwr7Tse",
-      "youtube_audio_ids": [
-        "Q6vyMk0a-pE"
-      ],
-      "youtube_video_ids": [
-        "Q6vyMk0a-pE"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1159,
@@ -14114,12 +13880,8 @@
       "genero": "pop",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:1r299qCKBLgUS9XJ9m1kEx",
-      "youtube_audio_ids": [
-        "suRsxpoAc5w"
-      ],
-      "youtube_video_ids": [
-        "suRsxpoAc5w"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1163,
@@ -14128,8 +13890,12 @@
       "genero": "pop",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:4gbVRS8gloEluzf0GzDOFc",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "xj6fHiF8Osg"
+      ],
+      "youtube_video_ids": [
+        "xj6fHiF8Osg"
+      ]
     },
     {
       "id": 1164,
@@ -14148,12 +13914,8 @@
       "genero": "nu metal,rap metal,metal alternativo,rock",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:18lR4BzEs7e3qzc0KVkTpU",
-      "youtube_audio_ids": [
-        "0JvyJ2ruXbE"
-      ],
-      "youtube_video_ids": [
-        "0JvyJ2ruXbE"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1166,
@@ -14162,12 +13924,8 @@
       "genero": "nu metal,rap metal,metal alternativo,rock",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:69ZEgPX0hxWXJIqkTlYz41",
-      "youtube_audio_ids": [
-        "7KDVzMQ2MVY"
-      ],
-      "youtube_video_ids": [
-        "jpt7RJUGpdE"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1167,
@@ -14190,8 +13948,12 @@
       "genero": "europop,disco italiano,eurodance,synthpop",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:0Zn63G0XTiqXwr1KSmARWz",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "jGuwK51bs_I"
+      ],
+      "youtube_video_ids": [
+        "jGuwK51bs_I"
+      ]
     },
     {
       "id": 1169,
@@ -14270,8 +14032,12 @@
       "genero": "funk rock,rock alternativo,rock",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:3ZOEytgrvLwQaqXreDs2Jx",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "8DyziWtkfBw"
+      ],
+      "youtube_video_ids": [
+        "8DyziWtkfBw"
+      ]
     },
     {
       "id": 1176,
@@ -14304,8 +14070,12 @@
       "genero": "pop, r&b, dance-pop, urbano",
       "rango_tier": "C",
       "spotify_uri": "spotify:track:5G6KreV4UFfAQd8UPtt3ra",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "q2ebfco2Oas"
+      ],
+      "youtube_video_ids": [
+        "q2ebfco2Oas"
+      ]
     },
     {
       "id": 1179,
@@ -14314,12 +14084,8 @@
       "genero": "pop, r&b, dance-pop, urbano",
       "rango_tier": "C",
       "spotify_uri": "spotify:track:7xkQdy0cy5ymoWT7nedvLz",
-      "youtube_audio_ids": [
-        "pBI3lc18k8Q"
-      ],
-      "youtube_video_ids": [
-        "pBI3lc18k8Q"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1180,
@@ -14329,10 +14095,10 @@
       "rango_tier": "S",
       "spotify_uri": "spotify:track:30XU4suKzCeoCK9YFzdufg",
       "youtube_audio_ids": [
-        "WNlaVJcJ0x8"
+        "wV1FrqwZyKw"
       ],
       "youtube_video_ids": [
-        "WNlaVJcJ0x8"
+        "wV1FrqwZyKw"
       ]
     },
     {
@@ -14342,8 +14108,12 @@
       "genero": "art pop,pop",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:53jnnqFSRGMDB9ADrNriCA",
-      "youtube_audio_ids": [],
-      "youtube_video_ids": []
+      "youtube_audio_ids": [
+        "VFwmKL5OL-Q"
+      ],
+      "youtube_video_ids": [
+        "VFwmKL5OL-Q"
+      ]
     },
     {
       "id": 1182,
@@ -14366,7 +14136,7 @@
         "hfgsJAeSeOc"
       ],
       "youtube_video_ids": [
-        "hfgsJAeSeOc"
+        "AyjK1QCU8Gk"
       ]
     },
     {
@@ -14390,12 +14160,8 @@
       "genero": "europop,disco italiano,eurodance,synthpop",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:5burXYqqO8z0GEnltThZKw",
-      "youtube_audio_ids": [
-        "A5C8AC6V2KQ"
-      ],
-      "youtube_video_ids": [
-        "A5C8AC6V2KQ"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1186,
@@ -14438,12 +14204,8 @@
       "genero": "funk rock,rock alternativo,rock",
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:48UPSzbZjgc449aqz8bxox",
-      "youtube_audio_ids": [
-        "YlUKcNNmywk"
-      ],
-      "youtube_video_ids": [
-        "YlUKcNNmywk"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1190,
@@ -14453,10 +14215,10 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:3IHHqmfKJHyI0obINUdg1W",
       "youtube_audio_ids": [
-        "RVoSdTt0g7w"
+        "du8-xsNd_zk"
       ],
       "youtube_video_ids": [
-        "RVoSdTt0g7w"
+        "du8-xsNd_zk"
       ]
     },
     {
@@ -14467,7 +14229,7 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:6nTiIhLmQ3FWhvrGafw2zj",
       "youtube_audio_ids": [
-        "kqkGY9jsBOw"
+        "Ee_uujKuJMI"
       ],
       "youtube_video_ids": [
         "Ee_uujKuJMI"
@@ -14504,12 +14266,8 @@
       "genero": "pop suave",
       "rango_tier": "S",
       "spotify_uri": "spotify:track:0tgVpDi06FyKpA1z0VMD4v",
-      "youtube_audio_ids": [
-        "ZVe1nz9F_pQ"
-      ],
-      "youtube_video_ids": [
-        "ZVe1nz9F_pQ"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1195,
@@ -14553,8 +14311,7 @@
         "jwV_3cCNapk"
       ],
       "youtube_video_ids": [
-        "nYnLVWXmRm8",
-        "jwV_3cCNapk"
+        "nYnLVWXmRm8"
       ]
     },
     {
@@ -14565,10 +14322,12 @@
       "rango_tier": "B",
       "spotify_uri": "spotify:track:3NZJlJemX3mzjf56MqC5ML",
       "youtube_audio_ids": [
-        "JEETGl-Z7p8"
+        "xl6c2e20HD0",
+        "JaVHZlDkji8"
       ],
       "youtube_video_ids": [
-        "JEETGl-Z7p8"
+        "xl6c2e20HD0",
+        "JaVHZlDkji8"
       ]
     },
     {
@@ -14603,10 +14362,10 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:0VjIjW4GlUZAMYd2vXMi3b",
       "youtube_audio_ids": [
-        "XP38dEU2JhI"
+        "OxJJEh9PApg"
       ],
       "youtube_video_ids": [
-        "4NRXx6U8ABQ"
+        "OxJJEh9PApg"
       ]
     },
     {
@@ -14688,12 +14447,8 @@
       "genero": "nu metal,rap metal,metal alternativo,rock",
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:0sp00HSXkQyqTa6QqM0O8V",
-      "youtube_audio_ids": [
-        "OMKjpULigik"
-      ],
-      "youtube_video_ids": [
-        "OMKjpULigik"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1210,
@@ -14703,7 +14458,7 @@
       "rango_tier": "S+",
       "spotify_uri": "spotify:track:3fjmSxt0PskST13CSdBUFx",
       "youtube_audio_ids": [
-        "zsCD5XCu6CM"
+        "hVZaj5-34fU"
       ],
       "youtube_video_ids": [
         "zsCD5XCu6CM"
@@ -14775,10 +14530,10 @@
       "rango_tier": "A+",
       "spotify_uri": "spotify:track:4YbTN5rhQ62tsWgfcQvm2U",
       "youtube_audio_ids": [
-        "srcuXVd3D8U"
+        "F6Ns_uiu-yg"
       ],
       "youtube_video_ids": [
-        "srcuXVd3D8U"
+        "F6Ns_uiu-yg"
       ]
     },
     {
@@ -14788,12 +14543,8 @@
       "genero": "europop,disco italiano,eurodance,synthpop",
       "rango_tier": "B",
       "spotify_uri": "spotify:track:2aEuA8PSqLa17Y4hKPj5rr",
-      "youtube_audio_ids": [
-        "eNvUS-6PTbs"
-      ],
-      "youtube_video_ids": [
-        "eNvUS-6PTbs"
-      ]
+      "youtube_audio_ids": [],
+      "youtube_video_ids": []
     },
     {
       "id": 1218,
