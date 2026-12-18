@@ -5,18 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎧 Consola Oficial Auto-DJ — Club TEMPO REAL</title>
     <link rel="manifest" href="./manifest-consola.json">
+    <link rel="icon" type="image/png" href="./logo.png">
+    <link rel="apple-touch-icon" href="./logo.png">
     <meta name="theme-color" content="#050a14">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Auto-DJ TEMPO REAL">
-    <link rel="icon" type="image/png" href="./logo.png">
-    <link rel="apple-touch-icon" href="./logo.png">
-
-
-        document.getElementById("btn_entrar_consola").addEventListener("click", function() {
-            document.getElementById("welcome_overlay").classList.add("oculto");
-        });
-
-
     <style>
         * {
             box-sizing: border-box;
@@ -27,6 +20,78 @@
             color: #e0f7fa;
             margin: 0;
             padding: 20px;
+        }
+        #welcome_overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #0c192e 0%, #02050a 100%);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #welcome_overlay.oculto {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .welcome-card {
+            background: rgba(9, 19, 34, 0.9);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            border-radius: 22px;
+            padding: 32px 28px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
+            animation: floatLogo 3s ease-in-out infinite;
+        }
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+        .welcome-logo-img {
+            width: 220px;
+            max-width: 100%;
+            border-radius: 14px;
+            margin: 0 auto 18px auto;
+            display: block;
+        }
+        .welcome-title {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #00f0ff, #00ffa3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 6px 0;
+        }
+        .welcome-sub {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #80deea;
+            margin: 0 0 24px 0;
+            text-transform: uppercase;
+        }
+        #btn_entrar_consola {
+            background: linear-gradient(135deg, #00f0ff, #00ffa3);
+            color: #050a14;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            box-shadow: 0 0 22px rgba(0, 255, 163, 0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        #btn_entrar_consola:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.7);
         }
         .container {
             max-width: 1120px;
@@ -161,12 +226,29 @@
     </style>
 </head>
 <body>
-
     <div id="welcome_overlay">
-        <img src="./logo.png" alt="TEMPO REAL — Pure Music Only" class="welcome-logo">
-        <button type="button" id="btn_entrar_consola">🎧 INGRESAR A LA CONSOLA</button>
+        <div class="welcome-card">
+            <img src="./logo.png" alt="TEMPO REAL" class="welcome-logo-img" onerror="this.style.display='none'; document.getElementById('svg_logo_fallback').style.display='block';">
+            <svg id="svg_logo_fallback" width="120" height="120" viewBox="0 0 120 120" style="display:none; margin:0 auto 16px auto;">
+                <defs>
+                    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00f0ff"/>
+                        <stop offset="100%" stop-color="#00ffa3"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="54" fill="none" stroke="url(#neonGrad)" stroke-width="4"/>
+                <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(0,240,255,0.3)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <rect x="36" y="48" width="6" height="24" rx="3" fill="#00f0ff"/>
+                <rect x="47" y="34" width="6" height="52" rx="3" fill="#00ffa3"/>
+                <rect x="58" y="26" width="6" height="68" rx="3" fill="#00f0ff"/>
+                <rect x="69" y="40" width="6" height="40" rx="3" fill="#00ffa3"/>
+                <rect x="80" y="52" width="6" height="16" rx="3" fill="#00f0ff"/>
+            </svg>
+            <div class="welcome-title">TEMPO REAL</div>
+            <div class="welcome-sub">Pure Music Only</div>
+            <button type="button" id="btn_entrar_consola">🎧 INGRESAR A LA CONSOLA</button>
+        </div>
     </div>
-
 
     <div class="container">
         <h1>🎛️ CONSOLA MULTIMEDIA OFICIAL AUTO-DJ — CLUB TEMPO REAL</h1>
@@ -187,6 +269,7 @@
 
             <div class="control-box">
                 <label class="control-label" for="rango_dd">🏆 Jerarquía Tier</label>
+
                 <select id="rango_dd">
                     <option value="TODOS" selected>TODOS</option>
                     <option value="S+">S+</option>
@@ -228,9 +311,7 @@
 
     <script>
         const ARCHIVO_JSON_PRINCIPAL = "playlist_aprobada.json";
-        const ARCHIVOS_JSON_RESPALDO = [
-            "playlist_curada.json"
-        ];
+        const ARCHIVOS_JSON_RESPALDO = ["playlist_curada.json"];
 
         let todasLasPistas = [];
         let pistasFiltradas = [];
@@ -242,6 +323,10 @@
 
         const slash = String.fromCharCode(47);
         const dot = String.fromCharCode(46);
+
+        document.getElementById("btn_entrar_consola").addEventListener("click", function() {
+            document.getElementById("welcome_overlay").classList.add("oculto");
+        });
 
         function extraerTrackId(uri) {
             const u = String(uri || "").trim();
@@ -390,6 +475,7 @@
 
             const pista = pistasFiltradas[idxSel];
             const cancion = pista.titulo || "";
+
             const artista = pista.artista || "";
             const rango = pista.rango_tier || "N/A";
             const genero = pista.genero || "";
@@ -441,8 +527,9 @@
                             <svg id="vec_pause" width="20" height="20" viewBox="0 0 24 24" fill="#050a14"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                         </button>
                         <div style="flex:1;">
-
-
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                <span style="color:#00ffa3; font-size:12px; font-weight:bold; display:flex; align-items:center; gap:6px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ffa3"><rect class="eq-bar" x="2" y="10" width="3" height="10" rx="1"/><rect class="eq-bar" x="7" y="5" width="3" height="15" rx="1"/><rect class="eq-bar" x="12" y="8" width="3" height="12" rx="1"/><rect class="eq-bar" x="17" y="3" width="3" height="17" rx="1"/></svg>
                                     AUDIO DE ESTUDIO • DERECHOS CONTENT ID ACTIVOS
                                 </span>
                                 <span id="vec_time" style="color:#80deea; font-size:12px; font-family:monospace;">00:00 / 00:00</span>
@@ -538,6 +625,7 @@
         }
 
         function actualizarTierPorArtista(artistaSel) {
+
             const rangoDd = document.getElementById("rango_dd");
             const orden = ["S+", "S", "A+", "A", "B", "C"];
             if (!artistaSel || artistaSel === "TODOS") {
@@ -646,7 +734,6 @@
                             spCtrl = ctrl;
                             isCreatingSp = false;
                             try { ctrl.play(); } catch (e) {}
-
                             ctrl.addListener("playback_update", function(e) {
                                 if (e && e.data && e.data.duration > 0 && e.data.position >= (e.data.duration - 1200) && !yaSaltoSp) {
                                     yaSaltoSp = true;
@@ -745,6 +832,7 @@
                 try {
                     const c = ytPlayer.getCurrentTime() || 0, d = ytPlayer.getDuration() || 0;
                     if (d > 0) {
+
                         const bar = document.getElementById("vec_bar_fill");
                         const timeTxt = document.getElementById("vec_time");
                         if (bar) bar.style.width = Math.min(100, (c / d) * 100) + "%";
@@ -932,58 +1020,6 @@
                 alert("📲 Para instalar la app:\n• En Chrome/Edge (PC o Android): Toca el menú (⋮) -> 'Instalar aplicación' o 'Agregar a pantalla principal'.\n• En Safari (iPhone): Toca Compartir -> 'Agregar a inicio'.");
             }
         });
-
-
-
-        #welcome_overlay {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, #091322 0%, #02050a 100%);
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 24px;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
-        }
-        #welcome_overlay.oculto {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .welcome-logo {
-            width: 100%;
-            max-width: 380px;
-            border-radius: 18px;
-            margin-bottom: 24px;
-            box-shadow: 0 0 35px rgba(0, 240, 255, 0.25);
-            animation: floatLogo 3s ease-in-out infinite;
-        }
-        @keyframes floatLogo {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-        #btn_entrar_consola {
-            background: linear-gradient(135deg, #00f0ff, #00ffa3);
-            color: #050a14;
-            border: none;
-            padding: 14px 32px;
-            border-radius: 30px;
-            font-size: 16px;
-            font-weight: 900;
-            letter-spacing: 0.8px;
-            cursor: pointer;
-            box-shadow: 0 0 22px rgba(0, 255, 163, 0.45);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        #btn_entrar_consola:hover {
-            transform: scale(1.04);
-            box-shadow: 0 0 30px rgba(0, 240, 255, 0.7);
-        }
-
     </script>
 </body>
 </html>
-
