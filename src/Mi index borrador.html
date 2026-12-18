@@ -954,6 +954,11 @@
         }
 
         async function inicializarConsola() {
+            if (window.PLAYLIST_EMBEBIDA) {
+                cargarDatosEnConsola(window.PLAYLIST_EMBEBIDA);
+                return;
+            }
+
             let data = null;
             const candidatos = [ARCHIVO_JSON_PRINCIPAL, ...ARCHIVOS_JSON_RESPALDO];
             for (const archivo of candidatos) {
@@ -971,34 +976,13 @@
 
             if (data) {
                 cargarDatosEnConsola(data);
-                return;
+            } else {
+                document.getElementById("visor_html").innerHTML = `
+                <div style="background:#091322; border:1px dashed #00f0ff; border-radius:12px; padding:18px; color:#80deea; text-align:center;">
+                    🎛️ <b>Consola lista — Club TEMPO REAL.</b><br>
+                    <span style="font-size:13px;">Compila este archivo desde el Bloque 6 para incrustar el catálogo automáticamente.</span>
+                </div>`;
             }
-
-            document.getElementById("visor_html").innerHTML = `
-            <div style="background:#091322; border:1px solid #00f0ff; border-radius:12px; padding:18px; color:#e0f7fa;">
-                <div style="color:#ff8c00; font-weight:bold; margin-bottom:8px;">
-                    ⚠️ No se pudo leer <b>${ARCHIVO_JSON_PRINCIPAL}</b> automáticamente.
-                </div>
-                <div style="font-size:13px; color:#80deea; margin-bottom:12px;">
-                    Selecciona tu archivo <b>.json</b> aquí para iniciar la consola al instante:
-                </div>
-                <input type="file" id="input_json_manual" accept=".json" style="background:#050a14; color:#00ffa3; border:1px solid #00ffa3; padding:8px; border-radius:8px; cursor:pointer;">
-            </div>`;
-
-            document.getElementById("input_json_manual").addEventListener("change", function(e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function(ev) {
-                    try {
-                        const parsed = JSON.parse(ev.target.result);
-                        cargarDatosEnConsola(parsed);
-                    } catch (err) {
-                        alert("❌ El archivo seleccionado no es un JSON válido.");
-                    }
-                };
-                reader.readAsText(file);
-            });
         }
 
         inicializarConsola();
