@@ -231,27 +231,13 @@
 <body>
     <div id="welcome_overlay">
         <div class="welcome-card">
-            <img src="./logo.png" alt="TEMPO REAL" class="welcome-logo-img" onerror="this.style.display='none'; document.getElementById('svg_logo_fallback').style.display='block';">
-            <svg id="svg_logo_fallback" width="120" height="120" viewBox="0 0 120 120" style="display:none; margin:0 auto 16px auto;">
-                <defs>
-                    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#00f0ff"/>
-                        <stop offset="100%" stop-color="#00ffa3"/>
-                    </linearGradient>
-                </defs>
-                <circle cx="60" cy="60" r="54" fill="none" stroke="url(#neonGrad)" stroke-width="4"/>
-                <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(0,240,255,0.3)" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <rect x="36" y="48" width="6" height="24" rx="3" fill="#00f0ff"/>
-                <rect x="47" y="34" width="6" height="52" rx="3" fill="#00ffa3"/>
-                <rect x="58" y="26" width="6" height="68" rx="3" fill="#00f0ff"/>
-                <rect x="69" y="40" width="6" height="40" rx="3" fill="#00ffa3"/>
-                <rect x="80" y="52" width="6" height="16" rx="3" fill="#00f0ff"/>
-            </svg>
+            <img src="./logo.png" alt="TEMPO REAL" class="welcome-logo-img">
             <div class="welcome-title">TEMPO REAL</div>
             <div class="welcome-sub">Pure Music Only</div>
-            <button type="button" id="btn_entrar_consola">🎧 INGRESAR A LA CONSOLA</button>
+            <button type="button" id="btn_entrar_consola">🎧 INGRESAR A LA CONSOLA 🎸</button>
         </div>
     </div>
+
 
     <div class="container">
         <h1>🎛️ CONSOLA MULTIMEDIA OFICIAL AUTO-DJ — CLUB TEMPO REAL</h1>
