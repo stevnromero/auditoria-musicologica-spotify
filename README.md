@@ -79,7 +79,6 @@ Además del análisis exploratorio, el sistema integra un ecosistema web complet
 | :--- | :--- |
 | **Estrategia FO** *(Fortalezas + Oportunidades)* | Utilizar herramientas de análisis de datos, clasificación automatizada por rangos (*Tier Lists* de `S+` a `D`) y la Consola Auto-DJ PWA para estructurar bibliotecas personales que integren música clásica, bandas sonoras y clásicos históricos, preservando su vigencia frente a las modas pasajeras. |
 | **Estrategia FA** *(Fortalezas + Amenazas)* | Aplicar protocolos algorítmicos estrictos de curaduría consciente y blindaje anti-karaoke en listas propias para proteger la experiencia auditiva contra la contaminación comercial, pistas corruptas y el ruido estridente. |
-
 | **Estrategia DO** *(Debilidades + Oportunidades)* | Automatizar la clasificación, depuración, auditoría de enlaces y compilación web mediante scripts en Python (`auditor_musical.py`), cuadernos analíticos (`.ipynb`) e inteligencia artificial (`Gemini`), eliminando la revisión manual repetitiva. |
 | **Estrategia DA** *(Debilidades + Amenazas)* | Mantener un margen controlado de excepciones culturales, familiares y de infancia (salsa clásica, folclor tradicional, música ranchera clásica y hip hop clásico de videojuegos/cine) para conservar el equilibrio entre el rigor musical y la convivencia social. |
 
