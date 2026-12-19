@@ -504,9 +504,10 @@
             if (modoActual === "🎧 Audio Original") {
                 const vidAudio = obtenerIdsUnicos(pista.youtube_audio_ids, pista.youtube_video_ids);
                 cuerpo = `
-                <div style="position:fixed; left:-9999px; top:0; width:200px; height:200px; opacity:0.01; pointer-events:none;">
+                <div style="width:1px; height:1px; overflow:hidden; opacity:0.99; position:absolute; pointer-events:none;">
                     <div id="yt_media_slot" data-vid="${vidAudio}" data-mode="audio"></div>
                 </div>
+
                 <div id="vec_audio_console" style="margin-top:14px; background:linear-gradient(145deg,#0c192e,#060d1a); border:1px solid #00f0ff; border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:16px; box-shadow:inset 0 1px 2px rgba(0,240,255,0.25);">
                     <button id="vec_btn_toggle" type="button" style="width:46px; height:46px; border-radius:50%; border:none; background:linear-gradient(135deg,#00f0ff,#00ffa3); cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 0 14px rgba(0,240,255,0.5);">
                         <svg id="vec_play" width="20" height="20" viewBox="0 0 24 24" fill="#050a14" style="display:none;"><polygon points="6,4 20,12 6,20"/></svg>
@@ -769,28 +770,21 @@
                                     e.target.setVolume(100);
                                     e.target.playVideo();
                                 } catch (err) {}
-                                timerArranque = setTimeout(function() {
-                                    try {
-                                        const st = ytPlayer && typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
-                                        if (st === -1) probarSiguienteVideo();
-                                    } catch (err) { saltarSiguientePista(); }
-                                }, 12000);
                             },
                             "onError": function() {
                                 probarSiguienteVideo();
                             },
                             "onStateChange": function(e) {
-                                if (e.data === 1 || e.data === 2 || e.data === 3 || e.data === 5) {
-                                    if (timerArranque) clearTimeout(timerArranque);
+                                if (e.data === 5) {
+                                    try { e.target.playVideo(); } catch (err) {}
                                 }
-
                                 if (e.data === 1) {
                                     var infoV = ytPlayer.getVideoData ? ytPlayer.getVideoData() : {};
                                     var titV = (infoV.title || "").toLowerCase();
                                     var durV = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
-                                    var minSegV = (modeTag === "video") ? 125 : 90;
+                                    var minSegV = (modeTag === "video") ? 60 : 30;
 
-                                    if (titV.length > 0 && ((durV > 0 && durV < minSegV) || titV.includes("#"))) {
+                                    if (titV.length > 0 && durV > 0 && durV < minSegV) {
                                         probarSiguienteVideo();
                                         return;
                                     }
@@ -811,6 +805,7 @@
                                 }
                             }
                         }
+
                     });
                 }
             }
