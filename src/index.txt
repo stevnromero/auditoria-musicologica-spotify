@@ -377,28 +377,90 @@
             });
         }
 
-        async function obtenerLetraCancion(artista, cancion) {
-            const artLimpio = String(artista).split(";")[0].split(",")[0].trim();
-            const canLimpia = String(cancion).replace(/\(.*?\)|\[.*?\]|- .*?remaster.*/gi, "").trim() || cancion;
-            const clave = `${artLimpio}_${canLimpia}`.toLowerCase();
+        function _limpiarTextoAlnum(txt) {
+            return String(txt || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        }
+
+        function _limpiarTituloCancion(cancion) {
+            const txt = String(cancion || "").trim();
+            let limpio = txt.replace(
+                /[\(\[]\s*(?:\d{4}\s*)?(?:remaster\w*|radio\s*edit|radio\s*mix|single\s*version|album\s*version|mono|stereo|live\b.*?|instrumental|edit|bonus\s*track|feat\.?.*?|ft\.?.*?|with\s+.*?|deluxe\b.*?|explicit|clean|version\b.*?|versión\b.*?|from\s+.*?)\s*[\)\]]/gi,
+                ""
+            );
+            limpio = limpio.replace(
+                /\s+-\s+(?:\d{4}\s*)?(?:remaster\w*|radio\s*edit|radio\s*mix|single\s*version|album\s*version|mono|stereo|live\b.*|instrumental|edit|bonus\s*track).*$/gi,
+                ""
+            ).trim();
+            return limpio || txt;
+        }
+
+        async function obtenerLetraCancion(artista, cancion, duracionSeg = 0) {
+            const artPrincipal = String(artista).split(";")[0].split(",")[0].replace(/\(.*?\)|\[.*?\]/g, "").trim();
+            let canLimpia = _limpiarTituloCancion(cancion);
+            canLimpia = canLimpia.replace(/\s+\b(feat\.?|ft\.?|with)\b.*$/gi, "").trim();
+            const durSeg = Number(duracionSeg || 0);
+            const clave = `${artPrincipal}_${canLimpia}_${durSeg}`.toLowerCase();
+
             if (cacheLyrics[clave]) return cacheLyrics[clave];
 
+            const artAlnum = _limpiarTextoAlnum(artPrincipal);
+            const canAlnum = _limpiarTextoAlnum(canLimpia);
+            const qArt = encodeURIComponent(artPrincipal);
+            const qCan = encodeURIComponent(canLimpia);
+
+            let mejorLetra = "";
+            let mejorPuntaje = -999;
+
             try {
-                const qArt = encodeURIComponent(artLimpio);
-                const qCan = encodeURIComponent(canLimpia);
-                const url = "https:" + slash + slash + "lrclib" + dot + "net" + slash + "api" + slash + "get?artist_name=" + qArt + "&track_name=" + qCan;
-                const resp = await fetch(url);
+                const urlSearch = "https:" + slash + slash + "lrclib" + dot + "net" + slash + "api" + slash + "search?artist_name=" + qArt + "&track_name=" + qCan;
+                const resp = await fetch(urlSearch);
                 if (resp.ok) {
-                    const data = await resp.json();
-                    if (data.plainLyrics) {
-                        cacheLyrics[clave] = data.plainLyrics.split("\n").join("<br>");
-                        return cacheLyrics[clave];
+                    const resultados = await resp.json();
+                    for (const item of (resultados || [])) {
+                        const letraCand = String(item.plainLyrics || "").trim();
+                        if (!letraCand) continue;
+
+                        const rArtRaw = String(item.artistName || "").split(";")[0].split(",")[0].trim();
+                        const rTitRaw = _limpiarTituloCancion(item.trackName || "");
+                        const rArt = _limpiarTextoAlnum(rArtRaw);
+                        const rTit = _limpiarTextoAlnum(rTitRaw);
+
+                        if (!rArt || (artAlnum !== rArt && !artAlnum.includes(rArt) && !rArt.includes(artAlnum))) continue;
+                        if (rTit !== canAlnum) continue;
+
+                        const rDur = Number(item.duration || 0);
+                        const dif = (durSeg > 0 && rDur > 0) ? Math.abs(rDur - durSeg) : 0;
+                        if (durSeg > 0 && rDur > 0 && dif > 25) continue;
+
+                        const puntaje = (rArt === artAlnum ? 100 : 50) - dif;
+                        if (puntaje > mejorPuntaje) {
+                            mejorPuntaje = puntaje;
+                            mejorLetra = letraCand;
+                        }
+                    }
+                }
+
+                if (!mejorLetra) {
+                    let urlGet = "https:" + slash + slash + "lrclib" + dot + "net" + slash + "api" + slash + "get?artist_name=" + qArt + "&track_name=" + qCan;
+                    if (durSeg > 0) urlGet += "&duration=" + durSeg;
+                    const respGet = await fetch(urlGet);
+                    if (respGet.ok) {
+                        const itemGet = await respGet.json();
+                        const rArtG = _limpiarTextoAlnum(String(itemGet.artistName || "").split(";")[0].split(",")[0]);
+                        const rTitG = _limpiarTextoAlnum(_limpiarTituloCancion(itemGet.trackName || ""));
+                        if ((artAlnum.includes(rArtG) || rArtG.includes(artAlnum)) && rTitG === canAlnum) {
+                            mejorLetra = String(itemGet.plainLyrics || "").trim();
+                        }
                     }
                 }
             } catch (e) {}
-            cacheLyrics[clave] = "<i>Pista instrumental o letra no disponible en la base pública.</i>";
+
+            cacheLyrics[clave] = mejorLetra
+                ? mejorLetra.split("\n").join("<br>")
+                : "<i>Pista instrumental o letra oficial exacta no disponible para esta versión.</i>";
             return cacheLyrics[clave];
         }
+
 
         async function renderizarFichaArtista(artistaSel) {
             const tarjeta = document.getElementById("tarjeta_html");
@@ -502,7 +564,7 @@
 
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const vidAudio = obtenerIdsUnicos(pista.youtube_audio_ids, pista.youtube_video_ids);
+                const vidAudio = obtenerIdsUnicos(pista.youtube_audio_ids, []);
                 cuerpo = `
                 <div style="width:1px; height:1px; overflow:hidden; opacity:0.99; position:absolute; pointer-events:none;">
                     <div id="yt_media_slot" data-vid="${vidAudio}" data-mode="audio"></div>
@@ -543,7 +605,7 @@
 
             visor.innerHTML = header + cuerpo + bloqueLyrics + "</div>";
 
-            const letra = await obtenerLetraCancion(artista, cancion);
+            const letra = await obtenerLetraCancion(artista, cancion, pista.duracion_seg);
             const lyrBox = document.getElementById("lyrics_content");
             if (lyrBox) lyrBox.innerHTML = letra;
         }
