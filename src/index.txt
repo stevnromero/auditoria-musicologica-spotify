@@ -6,7 +6,7 @@
     <title>Consola Oficial Auto-DJ — Club TEMPO REAL</title>
     <link rel="manifest" href="./manifest-consola.json">
     
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23050a14' stroke='%2300f0ff' stroke-width='6'/%3E%3Crect x='36' y='48' width='6' height='24' rx='3' fill='%2300f0ff'/%3E%3Crect x='47' y='34' width='6' height='52' rx='3' fill='%2300ffa3'/%3E%3Crect x='58' y='26' width='6' height='68' rx='3' fill='%2300f0ff'/%3E%3Crect x='69' y='40' width='6' height='40' rx='3' fill='%2300ffa3'/%3E%3Crect x='80' y='52' width='6' height='16' rx='3' fill='%2300f0ff'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23050a14' stroke='%2300f0ff' stroke-width='6'/%3E%3Crect x='36' y='48' width='6' height='24' rx='3' fill='%2300f0ff'/%3E%3Crect x='47' y='34' width='6' height='52' rx='3' fill='%2300ffa3'/%3E%3Crect x='58' y='26' width='6' height='68' rx='3' fill='%2300f0ff'/%3E%3Crect x='69' y='40' width='6' height='40' rx='3' fill='%2300ffa3'/%3E%3Crect x='80' y='52' width='6' height='16' rx='3' fill='%2300f0ff'/%3E%3C/svg%3E">
     <link rel="alternate icon" type="image/png" href="./logo.png">
     <link rel="apple-touch-icon" href="./logo.png">
 
@@ -238,11 +238,11 @@
         </div>
     </div>
 
-
     <div class="container">
         <h1>🎛️ CONSOLA MULTIMEDIA OFICIAL AUTO-DJ — CLUB TEMPO REAL</h1>
         <div class="top-actions">
             <a href="./chat.html" class="btn-chat">💬 Ir al Chat Grupal IA</a>
+            <button type="button" id="btn_conectar_spotify" class="btn-install" style="background:#1DB954; color:#050a14;">🟢 Conectar Spotify Premium</button>
             <button type="button" id="btn_instalar_app" class="btn-install">📲 Instalar App en Celular / PC</button>
         </div>
 
@@ -258,7 +258,6 @@
 
             <div class="control-box">
                 <label class="control-label" for="rango_dd">🏆 Jerarquía Tier</label>
-
                 <select id="rango_dd">
                     <option value="TODOS" selected>TODOS</option>
                     <option value="S+">S+</option>
@@ -301,6 +300,169 @@
     <script>
         const ARCHIVO_JSON_PRINCIPAL = "playlist_aprobada.json";
         const ARCHIVOS_JSON_RESPALDO = ["playlist_curada.json"];
+	const slash = String.fromCharCode(47);
+	const dot = String.fromCharCode(46);
+        // =========================================================================
+        // 🟢 MOTOR SPOTIFY WEB PLAYBACK SDK (REPRODUCCIÓN 100% COMPLETA PREMIUM)
+        // =========================================================================
+        const SPOTIFY_CLIENT_ID = "c8a25a22429d485fa9f30f5620cefc41";
+        const SPOTIFY_REDIRECT_URI = window.location.origin + window.location.pathname;
+        const SPOTIFY_SCOPES = "streaming user-read-email user-read-private user-modify-playback-state user-read-playback-state";
+
+        let spToken = localStorage.getItem("sp_access_token") || "";
+        let spDeviceId = "";
+        let spWebPlayer = null;
+        let spYaSaltoPista = false;
+
+        function _generarRandomString(length) {
+            const possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            const values = crypto.getRandomValues(new Uint8Array(length));
+            return values.reduce((acc, x) => acc + possible[x % possible.length], "");
+        }
+
+        async function _sha256(plain) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(plain);
+            return window.crypto.subtle.digest("SHA-256", data);
+        }
+
+        function _base64encode(input) {
+            return btoa(String.fromCharCode(...new Uint8Array(input)))
+                .replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+        }
+
+        async function iniciarLoginSpotify() {
+            if (!SPOTIFY_CLIENT_ID || SPOTIFY_CLIENT_ID.includes("PEGA_AQUI")) {
+                alert("⚠️ Primero pega tu Client ID de Spotify Developer Dashboard en la constante SPOTIFY_CLIENT_ID.");
+                return;
+            }
+            const codeVerifier = _generarRandomString(64);
+            localStorage.setItem("sp_code_verifier", codeVerifier);
+            const hashed = await _sha256(codeVerifier);
+            const codeChallenge = _base64encode(hashed);
+
+            const authUrl = new URL("https:" + slash + slash + "accounts" + dot + "spotify" + dot + "com" + slash + "authorize");
+            authUrl.search = new URLSearchParams({
+                response_type: "code",
+                client_id: SPOTIFY_CLIENT_ID,
+                scope: SPOTIFY_SCOPES,
+                code_challenge_method: "S256",
+                code_challenge: codeChallenge,
+                redirect_uri: SPOTIFY_REDIRECT_URI
+            }).toString();
+
+            window.location.href = authUrl.toString();
+        }
+
+        async function procesarCallbackSpotify() {
+            const params = new URLSearchParams(window.location.search);
+            const code = params.get("code");
+            if (!code) return;
+
+            const codeVerifier = localStorage.getItem("sp_code_verifier");
+            try {
+                const resp = await fetch("https:" + slash + slash + "accounts" + dot + "spotify" + dot + "com" + slash + "api" + slash + "token", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: new URLSearchParams({
+                        client_id: SPOTIFY_CLIENT_ID,
+                        grant_type: "authorization_code",
+                        code: code,
+                        redirect_uri: SPOTIFY_REDIRECT_URI,
+                        code_verifier: codeVerifier
+                    })
+                });
+                const data = await resp.json();
+                if (data.access_token) {
+                    spToken = data.access_token;
+                    localStorage.setItem("sp_access_token", spToken);
+                    window.history.replaceState({}, document.title, SPOTIFY_REDIRECT_URI);
+                }
+            } catch (e) {
+                console.error("Error obteniendo token Spotify:", e);
+            }
+        }
+
+        function inicializarSpotifyWebPlaybackSDK() {
+            if (!spToken) return;
+            const btnSp = document.getElementById("btn_conectar_spotify");
+            if (btnSp) {
+                btnSp.textContent = "✅ Spotify Premium Conectado";
+                btnSp.style.background = "#00ffa3";
+            }
+
+            if (!document.getElementById("spotify_sdk_script")) {
+                const sdkScript = document.createElement("script");
+                sdkScript.id = "spotify_sdk_script";
+                sdkScript.src = "https:" + slash + slash + "sdk" + dot + "scdn" + dot + "co" + slash + "spotify-player" + dot + "js";
+                sdkScript.async = true;
+                document.body.appendChild(sdkScript);
+            }
+
+            window.onSpotifyWebPlaybackSDKReady = () => {
+                spWebPlayer = new Spotify.Player({
+                    name: "Consola Club TEMPO REAL",
+                    getOAuthToken: cb => { cb(spToken); },
+                    volume: 1.0
+                });
+
+                spWebPlayer.addListener("ready", ({ device_id }) => {
+                    spDeviceId = device_id;
+                    console.log("🎧 Reproductor Web Spotify listo:", device_id);
+                });
+
+                spWebPlayer.addListener("authentication_error", () => {
+                    localStorage.removeItem("sp_access_token");
+                    spToken = "";
+                    if (btnSp) btnSp.textContent = "🔄 Reconectar Spotify Premium";
+                });
+
+                spWebPlayer.addListener("player_state_changed", state => {
+                    if (!state) return;
+                    const ip = document.getElementById("vec_play");
+                    const ipa = document.getElementById("vec_pause");
+                    const bars = document.querySelectorAll(".eq-bar");
+                    if (ip && ipa) {
+                        ip.style.display = state.paused ? "block" : "none";
+                        ipa.style.display = state.paused ? "none" : "block";
+                    }
+                    bars.forEach(b => {
+                        b.style.animationPlayState = state.paused ? "paused" : "running";
+                    });
+
+                    // Detecta fin exacto de la canción para disparar Auto-DJ sin saltos ciegos
+                    if (state.paused && state.position === 0 && state.track_window.previous_tracks.length > 0 && !spYaSaltoPista) {
+                        spYaSaltoPista = true;
+                        saltarSiguientePista();
+                    }
+                });
+
+                spWebPlayer.connect();
+            };
+        }
+
+        async function reproducirEnSpotifySDK(spotifyUri) {
+            if (!spToken || !spDeviceId || !spotifyUri) return false;
+            spYaSaltoPista = false;
+            try {
+                const resp = await fetch("https:" + slash + slash + "api" + dot + "spotify" + dot + "com" + slash + "v1" + slash + "me" + slash + "player" + slash + "play?device_id=" + spDeviceId, {
+
+
+                    method: "PUT",
+                    headers: {
+                        "Authorization": `Bearer ${spToken}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ uris: [spotifyUri] })
+                });
+                return resp.ok || resp.status === 204;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        document.getElementById("btn_conectar_spotify").addEventListener("click", iniciarLoginSpotify);
+        procesarCallbackSpotify().then(() => inicializarSpotifyWebPlaybackSDK());
 
         let todasLasPistas = [];
         let pistasFiltradas = [];
@@ -310,8 +472,6 @@
         const cacheFotosArtistas = {};
         const cacheLyrics = {};
 
-        const slash = String.fromCharCode(47);
-        const dot = String.fromCharCode(46);
 
         document.getElementById("btn_entrar_consola").addEventListener("click", function() {
             document.getElementById("welcome_overlay").classList.add("oculto");
@@ -340,6 +500,8 @@
                     if (resuelto) return;
                     resuelto = true;
                     delete window[cbName];
+
+
                     if (script.parentNode) script.parentNode.removeChild(script);
 
                     if (urlFoto) {
@@ -461,7 +623,6 @@
             return cacheLyrics[clave];
         }
 
-
         async function renderizarFichaArtista(artistaSel) {
             const tarjeta = document.getElementById("tarjeta_html");
             if (!artistaSel || artistaSel === "TODOS") {
@@ -526,7 +687,6 @@
 
             const pista = pistasFiltradas[idxSel];
             const cancion = pista.titulo || "";
-
             const artista = pista.artista || "";
             const rango = pista.rango_tier || "N/A";
             const genero = pista.genero || "";
@@ -548,12 +708,6 @@
                     </div>
                 </div>`;
 
-            const avisoSinYt = `
-            <div style="margin-top:14px; background:#0c192e; border:1px solid #ff8c00; border-radius:12px; padding:14px; color:#ffd166; font-size:13px; text-align:center;">
-                ⚠️ <b>No se encontró fuente oficial incrustable en YouTube para esta pista.</b><br>
-                <span style="font-size:12px; color:#e0f7fa;">Pulsa <b>🎲 Siguiente Aleatoria</b> o elige otra canción.</span>
-            </div>`;
-
             const bloqueLyrics = `
             <details style="margin-top:14px; background:#050a14; border:1px solid rgba(0,240,255,0.25); border-radius:10px; padding:10px 14px;">
                 <summary style="cursor:pointer; color:#00f0ff; font-weight:bold; font-size:13px;">📜 Ver Letra / Lyrics Oficial</summary>
@@ -564,13 +718,10 @@
 
             let cuerpo = "";
             if (modoActual === "🎧 Audio Original") {
-                const vidAudio = obtenerIdsUnicos(pista.youtube_audio_ids, []);
+                const usarSdkSpotify = Boolean(spToken && spDeviceId && pista.spotify_uri);
+                const vidAudio = usarSdkSpotify ? "" : obtenerIdsUnicos(pista.youtube_audio_ids, []);
                 cuerpo = `
-<div style="width:200px; height:200px; position:fixed; bottom:0; right:0; clip-path:inset(50%); opacity:0.99; pointer-events:none;">
-    <div id="yt_media_slot" data-vid="${vidAudio}" data-mode="audio"></div>
-</div>
-
-
+                ${usarSdkSpotify ? "" : `<div style="width:200px; height:200px; position:fixed; bottom:0; right:0; clip-path:inset(50%); opacity:0.99; pointer-events:none;"><div id="yt_media_slot" data-vid="${vidAudio}" data-mode="audio"></div></div>`}
 
                 <div id="vec_audio_console" style="margin-top:14px; background:linear-gradient(145deg,#0c192e,#060d1a); border:1px solid #00f0ff; border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:16px; box-shadow:inset 0 1px 2px rgba(0,240,255,0.25);">
                     <button id="vec_btn_toggle" type="button" style="width:46px; height:46px; border-radius:50%; border:none; background:linear-gradient(135deg,#00f0ff,#00ffa3); cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 0 14px rgba(0,240,255,0.5);">
@@ -581,7 +732,7 @@
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                             <span style="color:#00ffa3; font-size:12px; font-weight:bold; display:flex; align-items:center; gap:6px;">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ffa3"><rect class="eq-bar" x="2" y="10" width="3" height="10" rx="1"/><rect class="eq-bar" x="7" y="5" width="3" height="15" rx="1"/><rect class="eq-bar" x="12" y="8" width="3" height="12" rx="1"/><rect class="eq-bar" x="17" y="3" width="3" height="17" rx="1"/></svg>
-                                ${vidAudio ? "AUDIO DE ESTUDIO • DERECHOS CONTENT ID ACTIVOS" : "BUSCANDO SIGUIENTE PISTA LICENCIADA..."}
+                                ${usarSdkSpotify ? "AUDIO COMPLETO (100%) • SPOTIFY PREMIUM SDK" : (vidAudio ? "AUDIO DE ESTUDIO • DERECHOS CONTENT ID ACTIVOS" : "CONECTANDO RESPALDO DE ESTUDIO...")}
                             </span>
                             <span id="vec_time" style="color:#80deea; font-size:12px; font-family:monospace;">00:00 / 00:00</span>
                         </div>
@@ -590,7 +741,11 @@
                         </div>
                     </div>
                 </div>`;
-               if (!vidAudio) setTimeout(() => activarRespaldoDeezer(artista, cancion), 300);
+                if (usarSdkSpotify) {
+                    setTimeout(() => reproducirEnSpotifySDK(pista.spotify_uri), 150);
+                } else if (!vidAudio) {
+                    setTimeout(() => activarRespaldoDeezer(artista, cancion), 300);
+                }
             } else if (modoActual === "🟢 Spotify Oficial") {
                 cuerpo = `
                 <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="margin-top:14px; min-height:152px; border-radius:12px; overflow:hidden;"></div>
@@ -603,7 +758,6 @@
                 </div>`;
                 if (!vidOficial) setTimeout(() => saltarSiguientePista(), 900);
             }
-
 
             visor.innerHTML = header + cuerpo + bloqueLyrics + "</div>";
 
@@ -670,6 +824,8 @@
                 const opt = document.createElement("option");
                 opt.value = a;
                 opt.textContent = a;
+
+
                 artistaDd.appendChild(opt);
             });
 
@@ -677,7 +833,6 @@
         }
 
         function actualizarTierPorArtista(artistaSel) {
-
             const rangoDd = document.getElementById("rango_dd");
             const orden = ["S+", "S", "A+", "A", "B", "C"];
             if (!artistaSel || artistaSel === "TODOS") {
@@ -720,6 +875,9 @@
         function detenerTodoAudio() {
             if (timerArranque) clearTimeout(timerArranque);
             isCreatingSp = false;
+            if (spWebPlayer) {
+                try { spWebPlayer.pause(); } catch (e) {}
+            }
             if (ytPlayer) {
                 try { ytPlayer.stopVideo(); } catch (e) {}
                 try { ytPlayer.destroy(); } catch (e) {}
@@ -812,8 +970,19 @@
             }
         }
 
-
         setInterval(function() {
+            if (spWebPlayer && spDeviceId && modoActual === "🎧 Audio Original") {
+                spWebPlayer.getCurrentState().then(st => {
+                    if (st && st.duration > 0) {
+                        const c = st.position / 1000, d = st.duration / 1000;
+                        const bar = document.getElementById("vec_bar_fill");
+                        const timeTxt = document.getElementById("vec_time");
+                        if (bar) bar.style.width = Math.min(100, (c / d) * 100) + "%";
+                        if (timeTxt) timeTxt.textContent = fmt(c) + " / " + fmt(d);
+                    }
+                }).catch(() => {});
+            }
+
             const spSlot = document.getElementById("sp_embed_slot");
             if (spSlot && window.SpotifyAPI && !isCreatingSp) {
                 const uri = spSlot.getAttribute("data-uri");
@@ -865,13 +1034,13 @@
                         videoId: listaVids[0],
                         playerVars: {
                             "autoplay": 1,
+
                             "mute": 1,
                             "controls": 1,
                             "rel": 0,
                             "fs": 1,
                             "playsinline": 1
                         },
-
                         events: {
                             "onReady": function(e) {
                                 try {
@@ -914,7 +1083,6 @@
                                 }
                             }
                         }
-
                     });
                 }
             }
@@ -923,7 +1091,6 @@
                 try {
                     const c = ytPlayer.getCurrentTime() || 0, d = ytPlayer.getDuration() || 0;
                     if (d > 0) {
-
                         const bar = document.getElementById("vec_bar_fill");
                         const timeTxt = document.getElementById("vec_time");
                         if (bar) bar.style.width = Math.min(100, (c / d) * 100) + "%";
@@ -933,21 +1100,30 @@
             }
         }, 400);
 
-        document.addEventListener("click", function(e) {
-            if (e.target.closest("#vec_btn_toggle") && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
-                const st = ytPlayer.getPlayerState();
-                if (st === 1) {
-                    ytPlayer.pauseVideo();
-                } else {
-                    try { ytPlayer.unMute(); ytPlayer.setVolume(100); } catch (err) {}
-                    ytPlayer.playVideo();
+        document.addEventListener("click", async function(e) {
+            if (e.target.closest("#vec_btn_toggle")) {
+                if (spWebPlayer && spDeviceId && modoActual === "🎧 Audio Original") {
+                    spWebPlayer.togglePlay();
+                    return;
+                }
+                if (ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+                    const st = ytPlayer.getPlayerState();
+                    if (st === 1) ytPlayer.pauseVideo();
+                    else { try { ytPlayer.unMute(); ytPlayer.setVolume(100); } catch (err) {} ytPlayer.playVideo(); }
                 }
             }
             const track = e.target.closest("#vec_track");
-            if (track && ytPlayer && typeof ytPlayer.getDuration === "function") {
+            if (track) {
                 const rect = track.getBoundingClientRect();
                 const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                ytPlayer.seekTo((ytPlayer.getDuration() || 0) * ratio, true);
+                if (spWebPlayer && spDeviceId && modoActual === "🎧 Audio Original") {
+                    const st = await spWebPlayer.getCurrentState();
+                    if (st && st.duration > 0) spWebPlayer.seek(Math.floor(st.duration * ratio));
+                    return;
+                }
+                if (ytPlayer && typeof ytPlayer.getDuration === "function") {
+                    ytPlayer.seekTo((ytPlayer.getDuration() || 0) * ratio, true);
+                }
             }
         });
 
@@ -1044,6 +1220,8 @@
             filtrarCanciones(false, false);
         }
 
+
+
         async function inicializarConsola() {
             if (window.PLAYLIST_EMBEBIDA) {
                 cargarDatosEnConsola(window.PLAYLIST_EMBEBIDA);
@@ -1081,6 +1259,10 @@
         if ("serviceWorker" in navigator) {
             navigator.serviceWorker.register("./sw.js").catch(() => {});
         }
+
+
+
+
         let eventoInstalacion = null;
         window.addEventListener("beforeinstallprompt", (e) => {
             e.preventDefault();
@@ -1098,3 +1280,6 @@
     </script>
 </body>
 </html>
+
+
+
