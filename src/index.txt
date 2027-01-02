@@ -990,35 +990,6 @@
         }
 
 
-        function activarRespaldoSpotifyEnVideo(pista) {
-            const trackId = extraerTrackId(pista?.spotify_uri);
-            const wrap = document.getElementById("yt_video_wrapper");
-            if (!wrap) return;
-
-            if (timerArranque) clearTimeout(timerArranque);
-            if (ytPlayer) {
-                try { ytPlayer.stopVideo(); } catch (e) {}
-                try { ytPlayer.destroy(); } catch (e) {}
-                ytPlayer = null;
-            }
-            currentUri = null;
-            isCreatingSp = false;
-
-            if (trackId) {
-                wrap.style.minHeight = "185px";
-                wrap.style.display = "block";
-                wrap.style.borderColor = "#1DB954";
-                wrap.innerHTML = `
-                <div style="width:100%;">
-                    <div style="color:#1DB954; font-size:12px; font-weight:bold; margin-bottom:8px;">
-                        🟢 TRANSMISIÓN OFICIAL SPOTIFY API • LICENCIA VERIFICADA (SIN VIDEO EMBEBIBLE EN YT)
-                    </div>
-                    <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="min-height:152px; border-radius:12px; overflow:hidden;"></div>
-                </div>`;
-            }
-        }
-
-
         function probarSiguienteVideo() {
             if (timerArranque) clearTimeout(timerArranque);
             idxVid++;
@@ -1084,7 +1055,6 @@
                         function(ctrl) {
                             spCtrl = ctrl;
                             isCreatingSp = false;
-                            try { ctrl.play(); } catch (e) {}
                             ctrl.addListener("playback_update", function(e) {
                                 if (e && e.data && e.data.duration > 0 && e.data.position >= (e.data.duration - 1200) && !yaSaltoSp) {
                                     yaSaltoSp = true;
@@ -1093,6 +1063,7 @@
                             });
                         }
                     );
+
                 }
             } else if (!spSlot) {
                 currentUri = null;
