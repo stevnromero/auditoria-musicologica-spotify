@@ -961,7 +961,7 @@
 
 
 
-        async function activarRespaldoSpotifyEnVideo(pista) {
+        function activarRespaldoSpotifyEnVideo(pista) {
             const trackId = extraerTrackId(pista?.spotify_uri);
             const wrap = document.getElementById("yt_video_wrapper");
             if (!wrap) return;
@@ -975,37 +975,6 @@
             currentUri = null;
             isCreatingSp = false;
 
-            // 1. Si el usuario conectó Spotify Premium SDK -> reproducción 100% completa en consola vectorial
-            if (spToken && spDeviceId && pista?.spotify_uri) {
-                wrap.style.minHeight = "auto";
-                wrap.style.display = "block";
-                wrap.style.borderColor = "#1DB954";
-                wrap.innerHTML = `
-                <div style="width:100%;">
-                    <div style="color:#1DB954; font-size:12px; font-weight:bold; margin-bottom:10px;">
-                        🟢 SPOTIFY PREMIUM SDK (100% COMPLETA) • RESPALDO OFICIAL LICENCIADO
-                    </div>
-                    <div style="background:linear-gradient(145deg,#0c192e,#060d1a); border:1px solid #1DB954; border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:16px;">
-                        <button id="vec_btn_toggle" type="button" style="width:46px; height:46px; border-radius:50%; border:none; background:linear-gradient(135deg,#1DB954,#00ffa3); cursor:pointer; display:flex; align-items:center; justify-content:center;">
-                            <svg id="vec_play" width="20" height="20" viewBox="0 0 24 24" fill="#050a14" style="display:none;"><polygon points="6,4 20,12 6,20"/></svg>
-                            <svg id="vec_pause" width="20" height="20" viewBox="0 0 24 24" fill="#050a14"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                        </button>
-                        <div style="flex:1;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                                <span style="color:#00ffa3; font-size:12px; font-weight:bold;">MÁSTER OFICIAL SPOTIFY • SIN INTERRUPCIONES</span>
-                                <span id="vec_time" style="color:#80deea; font-size:12px; font-family:monospace;">00:00 / 00:00</span>
-                            </div>
-                            <div id="vec_track" style="width:100%; height:8px; background:#10233f; border-radius:6px; cursor:pointer; overflow:hidden;">
-                                <div id="vec_bar_fill" style="width:0%; height:100%; background:linear-gradient(90deg,#1DB954,#00ffa3); transition:width 0.2s;"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>`;
-                const ok = await reproducirEnSpotifySDK(pista.spotify_uri);
-                if (ok) return;
-            }
-
-            // 2. Respaldo oficial universal con Spotify IFrame API (nunca falla ni salta de canción)
             if (trackId) {
                 wrap.style.minHeight = "185px";
                 wrap.style.display = "block";
@@ -1013,12 +982,42 @@
                 wrap.innerHTML = `
                 <div style="width:100%;">
                     <div style="color:#1DB954; font-size:12px; font-weight:bold; margin-bottom:8px;">
-                        🟢 TRANSMISIÓN OFICIAL SPOTIFY • LICENCIA VERIFICADA (VIDEO NO DISPONIBLE EN YT)
+                        🟢 TRANSMISIÓN OFICIAL SPOTIFY API • LICENCIA VERIFICADA (SIN VIDEO EMBEBIBLE EN YT)
                     </div>
                     <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="min-height:152px; border-radius:12px; overflow:hidden;"></div>
                 </div>`;
             }
         }
+
+
+        function activarRespaldoSpotifyEnVideo(pista) {
+            const trackId = extraerTrackId(pista?.spotify_uri);
+            const wrap = document.getElementById("yt_video_wrapper");
+            if (!wrap) return;
+
+            if (timerArranque) clearTimeout(timerArranque);
+            if (ytPlayer) {
+                try { ytPlayer.stopVideo(); } catch (e) {}
+                try { ytPlayer.destroy(); } catch (e) {}
+                ytPlayer = null;
+            }
+            currentUri = null;
+            isCreatingSp = false;
+
+            if (trackId) {
+                wrap.style.minHeight = "185px";
+                wrap.style.display = "block";
+                wrap.style.borderColor = "#1DB954";
+                wrap.innerHTML = `
+                <div style="width:100%;">
+                    <div style="color:#1DB954; font-size:12px; font-weight:bold; margin-bottom:8px;">
+                        🟢 TRANSMISIÓN OFICIAL SPOTIFY API • LICENCIA VERIFICADA (SIN VIDEO EMBEBIBLE EN YT)
+                    </div>
+                    <div id="sp_embed_slot" data-uri="spotify:track:${trackId}" style="min-height:152px; border-radius:12px; overflow:hidden;"></div>
+                </div>`;
+            }
+        }
+
 
         function probarSiguienteVideo() {
             if (timerArranque) clearTimeout(timerArranque);
